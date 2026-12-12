@@ -1,0 +1,47 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { SITE, abs } from '../../lib/site';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const tools = await getCollection('tools');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, tools } }));
+}
+interface Props { post: CollectionEntry<'blog'>; tools: CollectionEntry<'tools'>[] }
+const { post, tools } = Astro.props;
+const { Content } = await render(post);
+const path = `/blog/${post.id}/`;
+const date = post.data.date.toISOString().slice(0, 10);
+const mentioned = post.data.tools.map((s) => tools.find((t) => t.data.slug === s)).filter((t) => !!t);
+const article = {
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: date,
+  dateModified: date,
+  url: abs(path),
+  mainEntityOfPage: abs(path),
+  image: abs(`/og/blog/${post.id}.png`),
+  author: { '@id': `${SITE.url}/#org` },
+  publisher: { '@id': `${SITE.url}/#org` },
+  about: mentioned.map((t) => ({ '@id': `${abs(`/tools/${t!.data.slug}/`)}#software` })),
+};
+---
+<Base title={post.data.title.length <= 50 ? `${post.data.title} | Standard Beagle` : post.data.title} description={post.data.description} path={path} ogImage={`/og/blog/${post.id}.png`} ogType="article"
+  crumbs={[{ name: 'Changelog', path: '/blog/' }, { name: post.data.title, path }]} jsonLd={[article]}>
+  <article class="wrap section">
+    <header>
+      <p class="post-meta"><time datetime={date}>{date}</time></p>
+      <h1>{post.data.title}</h1>
+      <p class="lead">{post.data.description}</p>
+    </header>
+    <div class="prose"><Content /></div>
+    {mentioned.length > 0 && (
+      <section aria-labelledby="in-this-post">
+        <h2 id="in-this-post">Tools in this post</h2>
+        <ul class="grid">{mentioned.map((t) => <ToolCard tool={t!} />)}</ul>
+      </section>
+    )}
+  </article>
+</Base>

@@ -1,0 +1,83 @@
+{
+  "slug": "beagle-term",
+  "name": "BeagleTerm",
+  "repo": "https://github.com/standardbeagle/beagle-term",
+  "docsUrl": "https://dev.standardbeagle.com/beagle-term/guide/",
+  "license": "Apache-2.0",
+  "language": "C#",
+  "category": "terminal",
+  "tagline": "A desktop terminal whose sessions outlive the window, locally and on WSL or SSH",
+  "metaDescription": "BeagleTerm is a persistent terminal for Windows and Linux: shells, commands and agent chats keep running on a session server when you close the window.",
+  "primaryKeyword": "persistent terminal sessions on Windows",
+  "secondaryKeywords": [
+    "tmux alternative for Windows",
+    "terminal for WSL and SSH",
+    "terminal for Claude Code",
+    "PowerShell terminal with bash commands",
+    "detach and reattach terminal sessions"
+  ],
+  "keywordNotes": "The guide's own comparison pages frame BeagleTerm against tmux/Zellij (persistence), Windows Terminal/WezTerm (terminals) and Claude Code/Codex CLI (agent hosts), so the keywords follow those comparisons. 'tmux on Windows' is the obvious search for 'sessions that survive closing the window' on Windows. No search-volume data was used.",
+  "pitch": [
+    "BeagleTerm is a desktop terminal whose sessions live on a server process, not in the window. Close the window and your shells, running commands and agent chats are still there when you open it again. Closing a single tab detaches it; the work keeps running and the tab comes back from the Detached list.",
+    "The same model applies to WSL and SSH hosts. /wsl and /workspace user@host open sessions served by a daemon on that machine, which BeagleTerm uploads on first connect and redeploys when the app changes. Files and folders dropped on a listing or the terminal go to the host, and new listening ports on an SSH workspace can be forwarded from the Ports drawer.",
+    "Each command line is tried as bash first and falls back to PowerShell, so ls -la | Select-Object -First 5 still renders as a table. Claude Code, GitHub Copilot and ACP agents run as daemon-owned chats that survive a reload and show up in the dock when they need input."
+  ],
+  "features": [
+    {
+      "title": "Persistent sessions",
+      "text": "A session server owns every terminal, agent chat, desktop layout and command history; the window attaches and detaches. Closing a tab detaches it rather than ending the work."
+    },
+    {
+      "title": "Remoting to WSL and SSH",
+      "text": "/wsl and /workspace user@host open sessions served by a daemon on that host. BeagleTerm uploads the daemon the first time and redeploys it when the app changes; remote hosts must be Linux x64."
+    },
+    {
+      "title": "File drops and port forwarding",
+      "text": "Drop files and folders on a directory listing or the terminal, or use /upload and /sync up. On SSH workspaces the daemon notices new listening TCP ports and offers Forward, Always, Ignore or Never."
+    },
+    {
+      "title": "Live output",
+      "text": "Commands that return objects render as interactive tables, git panels and progress cards instead of text."
+    },
+    {
+      "title": "Cross-platform bash",
+      "text": "Each command line is tried as bash first through PsBash and falls back to PowerShell, and object pipelines such as ls -la | Select-Object -First 5 keep their rich table."
+    },
+    {
+      "title": "Coding agents and a dock",
+      "text": "/claude, /pilot (GitHub Copilot) and /acp (opencode, gemini, goose) run as daemon-owned chats. Long-running terminals show activity, progress and a live miniature in the dock."
+    }
+  ],
+  "install": [
+    {
+      "label": "Install guide",
+      "command": null,
+      "verified_by": "link only: https://dev.standardbeagle.com/beagle-term/guide/install/ (curl: HTTP 200 on 2026-12-12)"
+    }
+  ],
+  "quickstart": "/wsl                       # a session on your default WSL distro\n/workspace user@host       # a session on an SSH host\nls -la | Select-Object -First 5",
+  "requirements": "Windows 11 x64 (self-updating installer) or Linux x64 (.NET 10 runtime, WebKitGTK 4.1); macOS is an unsigned preview. Remote hosts: Linux x64.",
+  "screenshots": [
+    {
+      "file": "beagle-term-1.png",
+      "source": "https://raw.githubusercontent.com/standardbeagle/beagle-term/main/site/guide/src/assets/problem-report-dialog.png",
+      "alt": "BeagleTerm window with a sidebar showing Desktop 1 and a Report a problem dialog open: a problem-kind dropdown, title and description fields, and checkboxes for what to include, with Preview, Copy and Save buttons.",
+      "caption": "The built-in Report a problem dialog"
+    }
+  ],
+  "latestRelease": {
+    "tag": "v1.2.0-beta.1",
+    "date": "2026-12-12"
+  },
+  "related": [
+    "ps-bash",
+    "tman",
+    "agnt",
+    "standardbeagle-tools"
+  ],
+  "cautions": "Install commands deliberately omitted (being reworked in another PR); link to the install guide only. The repo's homepage field points at https://dev.standardbeagle.com/beagle-term/, which returned 404; the guide at /beagle-term/guide/ returns 200 and is used as docsUrl. Releases are published in a separate repo (standardbeagle/beagle-term-releases); latestRelease is the only release there, a pre-release beta (no stable release yet). The only real product screenshot in the repo is the problem-report dialog; the images under docs/design/left-rail are design mockups and were skipped. The live guide says macOS is an untested preview and the current beta has no macOS archive, so macOS is not listed as supported. 'ps-bash' and 'tman' are related through the README (PsBash runs the bash layer; tman is the build/test runner for working on BeagleTerm from source); 'standardbeagle-tools' only because its marketplace carries tman and ps-bash plugins, not because the BeagleTerm README names it - drop it if you want strictly README-backed links.",
+  "order": 1,
+  "featured": false,
+  "platforms": "Windows 11 x64, Linux x64",
+  "installNote": "BeagleTerm ships a self-updating Windows installer and a Linux x64 archive; the install steps change with each release, so they live in one place."
+}

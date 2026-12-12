@@ -1,0 +1,80 @@
+{
+  "slug": "lci",
+  "name": "Lightning Code Index (lci)",
+  "repo": "https://github.com/standardbeagle/lci-cpp",
+  "docsUrl": "https://dev.standardbeagle.com/lci-cpp/",
+  "license": "MIT",
+  "language": "C++",
+  "category": "mcp",
+  "tagline": "Semantic code search for AI assistants: CLI, MCP server and HTTP socket",
+  "metaDescription": "lci is a semantic code search engine for AI assistants: tree-sitter indexing of 13 languages, an MCP server with 15 tools, plus CLI and HTTP over a socket.",
+  "primaryKeyword": "semantic code search MCP server",
+  "secondaryKeywords": [
+    "code search for AI assistants",
+    "tree-sitter code index",
+    "MCP code navigation tools",
+    "call hierarchy CLI",
+    "reduce AI agent context"
+  ],
+  "keywordNotes": "Developers wiring code search into Claude Code or other agents search for 'code search MCP server' and 'semantic code search'; competing tools describe themselves as code-context or codebase-indexing MCP servers. lci's own README frames the goal as cutting the context an assistant reads compared with grep, so the keywords stay on search and context.",
+  "pitch": [
+    "lci (Lightning Code Index) indexes a codebase with tree-sitter and answers search, definition, reference and call-hierarchy questions from an in-memory index. Its stated aim is to make semantic code search fast enough for interactive use and to cut how much an AI assistant has to read compared with grep.",
+    "The same engine is reachable four ways: the lci CLI, lci mcp (an MCP server over stdio with 15 tools), and lci server, a long-running HTTP server over a Unix socket. Any command that needs an index starts a background server for that root and reuses it, with idle, instance-count and memory limits so stale servers do not pile up.",
+    "lci is written in C++ and ships prebuilt binaries for Linux x86_64, Windows x86_64 and Apple Silicon macOS."
+  ],
+  "features": [
+    {
+      "title": "13 languages via tree-sitter",
+      "text": "Go, Python, JavaScript, TypeScript (incl. TSX), Rust, C, C++, Java, C#, PHP, Kotlin, Zig and Ruby, with cross-file import resolution for most of them."
+    },
+    {
+      "title": "MCP server with 15 tools",
+      "text": "lci mcp exposes search, symbol inspection, callers, side effects, git analysis and code_insight to AI assistants; --tools serves only the tools you name."
+    },
+    {
+      "title": "Search, definitions and call trees",
+      "text": "lci search, lci grep, lci def, lci refs and lci tree cover ranked symbol-aware search, literal grep, definition and reference lookup, and function call hierarchies."
+    },
+    {
+      "title": "Codebase overview for agents",
+      "text": "code_insight returns a repository map, entry points, complexity and coupling statistics, module breakdowns and git hotspots in a token-dense format meant for agents."
+    },
+    {
+      "title": "Change review",
+      "text": "lci git-analyze checks working-set changes for duplicates, naming and complexity."
+    },
+    {
+      "title": "Bounded background servers",
+      "text": "Per-root index servers exit when idle, cap how many run at once and how much memory each uses, and stop when their root is deleted; lci servers and lci shutdown manage them."
+    }
+  ],
+  "install": [
+    {
+      "label": "Linux / macOS (install script)",
+      "command": "curl -fsSL https://raw.githubusercontent.com/standardbeagle/lci-cpp/main/install.sh | sh",
+      "verified_by": "Documented in the lci-cpp README and docs Getting Started; install.sh exists on main and queries the GitHub releases/latest API, which returns v0.7.0 with Linux .tar.gz/.deb/.rpm and Darwin .tar.gz assets."
+    },
+    {
+      "label": "Windows (PowerShell)",
+      "command": "irm https://raw.githubusercontent.com/standardbeagle/lci-cpp/main/install.ps1 | iex",
+      "verified_by": "Documented in the README and docs; install.ps1 exists on main; release v0.7.0 carries lci-0.7.0-win64.tar.gz."
+    },
+    {
+      "label": "Update an existing install",
+      "command": "lci update",
+      "verified_by": "Documented in the README 'Updating' section and docs Getting Started."
+    }
+  ],
+  "quickstart": "lci search \"myFunction\"\nlci def MasterIndex\nlci tree run_search\nlci git-analyze",
+  "requirements": "Prebuilt binaries: Linux x86_64 (glibc 2.38+), Windows x86_64, macOS arm64; Intel Macs build from source",
+  "screenshots": [],
+  "latestRelease": {
+    "tag": "v0.7.0",
+    "date": "2026-06-20"
+  },
+  "related": [],
+  "cautions": "This page describes lci-cpp. The older Go repository (standardbeagle/lci, and its npm/pip packages such as @standardbeagle/lci) is retired as of 2026-10-03 and names lci-cpp as its successor; do not point readers at its install commands. The latest published GitHub release is v0.7.0 (2026-06-20), which is what install.sh installs, but git tags run to v0.10.5 (2026-09-28) without releases, and the README refers to behaviour 'from before 0.8.0' (the server instance registry, lci servers/shutdown), so those commands may need a version newer than the latest release; worth confirming before publishing. The repo has a Formula/lci.rb pointing at v0.6.0 with a PLACEHOLDER sha256 and no documented tap, so no Homebrew install is listed. The README makes no performance numbers claim beyond CI benchmark gating, and none were added. No README or docs-site product images exist, so screenshots is empty.",
+  "order": 4,
+  "featured": true,
+  "title": "lci: semantic code search MCP server for AI agents"
+}

@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { tool: CollectionEntry<'tools'>; level?: 'h2' | 'h3' }
+const { tool, level = 'h3' } = Astro.props;
+const t = tool.data;
+const H = level;
+const search = [t.name, t.tagline, t.primaryKeyword, ...t.secondaryKeywords, t.language, t.category].join(' ').toLowerCase();
+---
+<li class="card" data-search={search}>
+  <H><a href={`/tools/${t.slug}/`}>{t.name}</a></H>
+  <p>{t.tagline}</p>
+  <ul class="tags" aria-label="Details">
+    <li>{t.language}</li>
+    {t.license && <li>{t.license}</li>}
+  </ul>
+</li>

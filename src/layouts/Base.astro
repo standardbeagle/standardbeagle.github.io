@@ -1,0 +1,129 @@
+---
+import { SITE, abs } from '../lib/site';
+import Logo from '../components/Logo.astro';
+import '../styles/global.css';
+
+export interface Crumb { name: string; path: string }
+interface Props {
+  title: string;            // the full <title>; unique per page
+  description: string;      // unique meta description, 140-160 chars
+  path: string;             // canonical path, with trailing slash
+  ogImage?: string;         // path of the generated OG image
+  ogType?: 'website' | 'article';
+  jsonLd?: object[];        // extra JSON-LD nodes for this page
+  crumbs?: Crumb[];         // breadcrumb trail after Home
+  noindex?: boolean;
+}
+const { title, description, path, ogImage = '/og/home.png', ogType = 'website', jsonLd = [], crumbs = [], noindex = false } = Astro.props;
+const canonical = abs(path);
+const ogUrl = abs(ogImage);
+
+const org = {
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#org`,
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  logo: { '@type': 'ImageObject', url: abs(SITE.logo.raster), width: 512, height: 512 },
+  sameAs: [SITE.github],
+};
+const website = {
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  url: `${SITE.url}/`,
+  name: 'Standard Beagle developer tools',
+  publisher: { '@id': `${SITE.url}/#org` },
+  inLanguage: 'en',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: { '@type': 'EntryPoint', urlTemplate: `${SITE.url}/tools/?q={search_term_string}` },
+    'query-input': 'required name=search_term_string',
+  },
+};
+const breadcrumb = crumbs.length
+  ? {
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Home', path: '/' }, ...crumbs].map((c, i) => ({
+        '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path),
+      })),
+    }
+  : null;
+const graph = { '@context': 'https://schema.org', '@graph': [org, website, ...(breadcrumb ? [breadcrumb] : []), ...jsonLd] };
+const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex
+      ? <meta name="robots" content="noindex, follow" />
+      : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+    {SITE.googleNoindex && <meta name="googlebot" content="noindex, follow" />}
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#070b08" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6faf7" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Standard Beagle changelog" href="/blog/rss.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    <meta name="twitter:image:alt" content={title} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="/" aria-label="Standard Beagle developer tools, home"><Logo /></a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="/tools/" aria-current={current('/tools/')}>Tools</a></li>
+            <li><a href="/blog/" aria-current={current('/blog/')}>Changelog</a></li>
+            <li><a href={SITE.github} rel="me">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    {crumbs.length > 0 && (
+      <nav class="wrap crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          {crumbs.map((c, i) => (
+            <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <p>Standard Beagle builds open-source developer tools. Source, issues and releases are on <a href={SITE.github}>GitHub</a>.</p>
+        <ul>
+          <li><a href="/tools/">All tools</a></li>
+          <li><a href="/blog/">Changelog</a></li>
+          <li><a href="/blog/rss.xml">RSS</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+---
+// One copyable install step. A one-line shell command gets a "$" prompt; a config snippet (multi-line,
+// or JSON) does not, because it is pasted into a file rather than typed. The copy button is progressive:
+// without JS the text is still selectable.
+interface Props { command: string; label?: string }
+const { command, label } = Astro.props;
+const isShell = !command.includes('\n') && !command.trimStart().startsWith('{');
+---
+{label && <p class="cmd-label">{label}</p>}
+<div class="cmd">
+  <pre><code class:list={[{ shell: isShell }]}>{command}</code></pre>
+  <button class="copy" type="button" data-copy={command} aria-label={`Copy ${label ?? 'command'}`} hidden>Copy</button>
+</div>

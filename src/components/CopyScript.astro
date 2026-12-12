@@ -1,0 +1,11 @@
+<script is:inline>
+  for (const b of document.querySelectorAll('button[data-copy]')) {
+    if (!navigator.clipboard) continue;
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+      catch { b.textContent = 'Select'; }
+      setTimeout(() => (b.textContent = 'Copy'), 1600);
+    });
+  }
+</script>

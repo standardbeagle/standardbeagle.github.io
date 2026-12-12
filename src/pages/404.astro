@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { projects } from '../lib/projects.mjs';
+// Served by GitHub Pages for every unmatched path on the host, including under a project site that
+// has no 404 of its own — so it links to the project sites, not only to this site's pages.
+const tools = await getCollection('tools');
+const homes = projects.filter((p) => p.homeServes !== false);
+const nameFor = (path: string) => tools.find((t) => t.data.docsUrl?.endsWith(path))?.data.name ?? path.replaceAll('/', '');
+---
+<Base title="Page not found | Standard Beagle" description="That page is not on dev.standardbeagle.com. Start from the tools index, or jump to a project's documentation." path="/404.html" noindex>
+  <div class="wrap section">
+    <p class="eyebrow">404</p>
+    <h1>That page is not here</h1>
+    <p class="lead">The link may be out of date, or the project may keep its docs somewhere else. <a href="/tools/">Browse every tool</a>, or go straight to a project's documentation:</p>
+    <ul class="tags" style="font-size:1rem">
+      {homes.map((p) => <li><a href={p.path}>{nameFor(p.path)}</a></li>)}
+    </ul>
+  </div>
+</Base>

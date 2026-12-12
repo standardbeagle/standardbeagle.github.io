@@ -1,0 +1,62 @@
+{
+  "slug": "virtual-router",
+  "name": "Virtual Router",
+  "repo": "https://github.com/standardbeagle/beagle-core",
+  "docsUrl": "https://dev.standardbeagle.com/beagle-core/",
+  "license": null,
+  "language": "TypeScript",
+  "category": "library",
+  "tagline": "Memory-only, hook-based routing for React that never touches the browser URL",
+  "metaDescription": "Virtual Router is memory-only routing for React: hooks like usePath and useNavigate, back/forward history, and connectors for React Router, Next.js, TanStack.",
+  "primaryKeyword": "memory router React",
+  "secondaryKeywords": [
+    "React in-memory routing",
+    "nested router inside React Router",
+    "React router without URL changes",
+    "embedded widget routing React",
+    "Next.js component routing"
+  ],
+  "keywordNotes": "Developers who need routing inside a widget, modal or embedded app without changing the URL search for 'memory router React' (React Router calls its version MemoryRouter). The connector angle answers 'router inside React Router / Next.js' searches, where a second URL-owning router conflicts with the first.",
+  "pitch": [
+    "Virtual Router keeps routes in React component state instead of the browser URL. Wrap a subtree in PathProvider and it gets its own path, routes, links and history. The parent app's routing stays untouched.",
+    "Everything goes through hooks (usePath, useNavigate, useParams, useSearchParams, useNavigation), and back/forward history is built in.",
+    "When the subtree lives inside an app that already owns the URL, a connector for React Router, Next.js or TanStack Router keeps the two in sync under a base path. Internal links then update the browser URL, and URL changes update the virtual path."
+  ],
+  "features": [
+    {
+      "title": "Memory-only routing",
+      "text": "Routes live entirely in component state, so navigation never changes the browser URL."
+    },
+    {
+      "title": "Hook-based API",
+      "text": "usePath, useNavigate, useParams, useSearchParams and useNavigation cover reading the path, navigating, route parameters and query strings."
+    },
+    {
+      "title": "Framework connectors",
+      "text": "Embed Virtual Router inside React Router, Next.js (App Router) or TanStack Router apps. The connector syncs the parent router's path with the virtual router under a base path."
+    },
+    {
+      "title": "Navigation history",
+      "text": "Back/forward navigation with history tracking is built in."
+    }
+  ],
+  "install": [
+    {
+      "label": "npm",
+      "command": "npm install @standardbeagle/virtual-router",
+      "verified_by": "README Installation and docs Getting Started document it; `npm view @standardbeagle/virtual-router` returns 1.2.0, repository github.com/standardbeagle/beagle-core"
+    }
+  ],
+  "quickstart": "import { PathProvider, Routes, Route, Link } from '@standardbeagle/virtual-router';\n\nfunction App() {\n  return (\n    <PathProvider path=\"/\">\n      <nav>\n        <Link to=\"/\">Home</Link>\n        <Link to=\"/about\">About</Link>\n      </nav>\n      <Routes>\n        <Route path=\"/\"><HomePage /></Route>\n        <Route path=\"/about\"><AboutPage /></Route>\n      </Routes>\n    </PathProvider>\n  );\n}",
+  "requirements": "React 18.2+ (react-router-dom 6+, Next.js 13+ or @tanstack/react-router 1+ only for the matching connector)",
+  "screenshots": [],
+  "latestRelease": {
+    "tag": "v1.2.0",
+    "date": "2026-02-15"
+  },
+  "related": [],
+  "cautions": "license is null: the README says MIT, but the repo has no LICENSE file, the virtual-router package.json has no license field, npm shows none, and GitHub reports none. The repo also holds a data-router package (@standardbeagle/data-router 1.2.0 on npm) that the README does not mention, so I left it out. v1.2.0 is a git tag, not a GitHub Release; the date is the tag's commit and matches npm's publish time. The peer dependency range is react ^18.2.0, and I made no claim about React 19 support. The repo has no project images.",
+  "order": 17,
+  "featured": false,
+  "title": "Virtual Router: memory-only, hook-based routing for React"
+}

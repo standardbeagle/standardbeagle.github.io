@@ -1,0 +1,69 @@
+{
+  "slug": "slop",
+  "name": "SLOP",
+  "repo": "https://github.com/standardbeagle/slop",
+  "docsUrl": "https://dev.standardbeagle.com/slop/",
+  "license": null,
+  "language": "Go",
+  "category": "agent-infra",
+  "tagline": "Sandboxed scripting language for LLM-written code, with pause, edit and resume",
+  "metaDescription": "SLOP is a sandboxed scripting language for LLM-generated code, with hard limits on calls and cost and JSON checkpoints you can edit and resume from the pause.",
+  "primaryKeyword": "sandboxed scripting language for LLM-generated code",
+  "secondaryKeywords": [
+    "AI agent workflow DSL",
+    "resumable agent scripts",
+    "LLM code execution sandbox",
+    "MCP tool chaining script",
+    "checkpoint and resume agent workflow"
+  ],
+  "keywordNotes": "People searching here want a safe way to run code an LLM wrote, or a DSL for agent workflows; 'sandbox' and 'resume/checkpoint' are the distinguishing terms the README leans on, versus general code-interpreter sandboxes.",
+  "pitch": [
+    "SLOP is a scripting language and runtime for code that LLMs write and run. The language has no filesystem, network, shell, imports or environment access: a script can reach only what the host hands it, such as LLM services, MCP connections and Go services you register.",
+    "Any script can pause. pause(\"name\") writes the whole execution state (source, position, every variable in every scope, the call stack and emitted output) to a plain JSON checkpoint. Edit the code or a variable, then resume from that exact point with no completed work lost, so a chain of MCP calls survives one bad step.",
+    "Runs are bounded by hard limits on iterations, LLM calls, API calls, duration, cost and call depth. The syntax is Python-like, and LLM output is validated against the schema you pass to llm.call."
+  ],
+  "features": [
+    {
+      "title": "Pause, edit, resume",
+      "text": "pause() snapshots the runtime to an editable JSON checkpoint; slop resume continues from that point after you skip a call, patch a result or rewrite the script."
+    },
+    {
+      "title": "Sandboxed by design",
+      "text": "No filesystem, network, shell, imports or environment variables in the language; generated code can call only services the host registered."
+    },
+    {
+      "title": "Hard limits",
+      "text": "Caps on iterations, LLM calls, API calls, duration, cost and call depth, plus per-loop limits like 'for item in items with limit(100)'."
+    },
+    {
+      "title": "Native LLM calls with schema validation",
+      "text": "llm.call(prompt:, schema:) returns output validated against the schema; built-in validators cover JSON, email, URL and UUID."
+    },
+    {
+      "title": "MCP and custom Go services",
+      "text": "Scripts call MCP tools directly, and Go hosts register their own services with RegisterExternalService."
+    },
+    {
+      "title": "Streaming output",
+      "text": "emit() streams results as a script runs."
+    }
+  ],
+  "install": [
+    {
+      "label": "Build from source (Go)",
+      "command": "git clone https://github.com/standardbeagle/slop.git\ncd slop\ngo build -o slop ./cmd/slop",
+      "verified_by": "README Installation section; repo has cmd/slop/main.go; go.mod module github.com/standardbeagle/slop"
+    }
+  ],
+  "quickstart": "# chain MCP tool calls, pause between stages\nrepos = github.search(query: \"mcp servers\")\npause(\"after_fetch\")   # full execution state saved as editable JSON\nresult = llm.call(prompt: \"Summarize: \" + json_stringify(repos), schema: {summary: string})\nemit(result.summary)\n\n# slop run enrich.slop --checkpoint-dir ./checkpoints\n# slop resume ./checkpoints/<checkpoint>.json",
+  "requirements": "Go (README badge says 1.21+; go.mod declares go 1.23.0)",
+  "screenshots": [],
+  "latestRelease": null,
+  "related": [
+    "slop-mcp"
+  ],
+  "cautions": "License: README and badge say MIT, but the repo has no LICENSE file and GitHub reports no license, so license is null. No GitHub releases exist; latest tag is v0.4.0 (commit dated 2026-08-02), so latestRelease is null. Go version conflict: README badge 1.21+ vs go.mod 1.23.0. No npm/pip package (@standardbeagle/slop 404s) and README documents no go install command, so only build-from-source is listed. Left out: '200+ unit tests' (unverified count), the chat-app example's 'Beautiful modern UI' and Vercel AI SDK claims, the 'What Can You Build' marketing list, and 'Modular / reusable agents and modules' (not explained in README). The docs site home page title still reads 'Hello from SLOP' (template default).",
+  "order": 13,
+  "featured": false,
+  "title": "SLOP: a sandboxed scripting language for LLM-written code"
+}

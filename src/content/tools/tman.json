@@ -1,0 +1,84 @@
+{
+  "slug": "tman",
+  "name": "tman",
+  "repo": "https://github.com/standardbeagle/tman",
+  "docsUrl": "https://dev.standardbeagle.com/tman/",
+  "license": "MIT",
+  "language": "C#",
+  "category": "agent-infra",
+  "tagline": "A process supervisor that caps, kills and reaps runaway test runs from AI agents",
+  "metaDescription": "tman supervises test and build processes started by AI coding agents: wall-time and stall kills, memory and CPU caps, dedup locks and orphan reaping.",
+  "primaryKeyword": "kill hung test processes from AI coding agents",
+  "secondaryKeywords": [
+    "process supervisor for Claude Code",
+    "orphan process reaper",
+    "limit memory and CPU of test runs",
+    "prevent duplicate test runs",
+    "Claude Code PreToolUse hook for tests"
+  ],
+  "keywordNotes": "The README leads with agents leaving hung or orphaned test processes behind, and has setup guides for Claude Code, Codex CLI, Gemini CLI, Cursor and others, so the keywords pair the problem (hung tests, orphans, resource caps) with the agent names developers search alongside it. No search-volume data was used.",
+  "pitch": [
+    "LLM agents start test suites and then hang, get distracted, or survive a machine suspend, leaving processes that drain the machine for hours. tman wraps every run it launches with limits and a reaper, so nothing outlives its welcome.",
+    "Runs can be killed on wall time or on a stall (no output and no activity across the whole process tree), capped on memory, or held to a CPU share with a kernel quota so a busy build is throttled rather than killed. Every tman command also reaps children whose runner died, and named runs refuse duplicates or replace the old one.",
+    "tman init writes a per-project .tman.kdl and optional shims so ./test is supervised without changing habits, and tman hook pretooluse routes bare test and build commands from Claude Code through tman. It ships as a single native binary for Linux, macOS and Windows."
+  ],
+  "features": [
+    {
+      "title": "Wall-time and stall kills",
+      "text": "--max-time 10m kills at a hard limit; --stall 30m kills only when the tree is silent and idle, so quiet-but-busy work like go test keeps running."
+    },
+    {
+      "title": "Memory and CPU limits",
+      "text": "Opt-in --max-mem culls the whole tree; --max-cpu holds it to a share of the machine with a kernel quota (cgroup on Linux, Job Object on Windows), and --limit-cpus/--limit-mem are enforced by the kernel."
+    },
+    {
+      "title": "Orphan reaping",
+      "text": "Every tman command kills children whose runner died and prunes expired records; a lock whose runner died is taken over by the next run of that name."
+    },
+    {
+      "title": "Dedup locks and parallel gating",
+      "text": "--name refuses a duplicate run in the same directory, --replace kills the old one first, and --max-parallel queues excess runs instead of stampeding cores."
+    },
+    {
+      "title": "Per-project aliases and shims",
+      "text": "tman init --shims writes a .tman.kdl (auto-detecting npm, pytest, go and make) and repo-root shims, so ./test is supervised transparently."
+    },
+    {
+      "title": "Agent hooks and failure logs",
+      "text": "tman hook pretooluse re-issues bare test and build commands from Claude Code through tman. Every run leaves .tman/<alias>.log, and a failed one a .fail.log with the failure lines extracted."
+    }
+  ],
+  "install": [
+    {
+      "label": "npm",
+      "command": "npm install -g @standardbeagle/tman",
+      "verified_by": "Documented in README; `npm view @standardbeagle/tman` returns the package (version 0.7.17, published 2026-11-25), which lags the latest GitHub release v0.14.0."
+    },
+    {
+      "label": "Shell script (Linux, macOS)",
+      "command": "curl -fsSL https://raw.githubusercontent.com/standardbeagle/tman/main/install.sh | sh",
+      "verified_by": "Documented in README; install.sh answers 200 on main and downloads tman-<os>-<arch>.tar.gz from the latest release; v0.14.0 carries linux-x64, linux-arm64, osx-x64, osx-arm64 and win-x64 assets."
+    }
+  ],
+  "quickstart": "# supervise anything\ntman run --max-time 10m --max-mem 2g -- npm test\n\n# adopt in a project (auto-detects npm / pytest / go / make)\ncd your-project\ntman init --shims --gitignore\n./test        # now supervised: stall backstop, dedup + parallel gating",
+  "requirements": "None at runtime (native binary); building from source needs the .NET 10 SDK",
+  "screenshots": [
+    {
+      "file": "tman-1.png",
+      "source": "https://raw.githubusercontent.com/standardbeagle/tman/main/assets/demo.gif",
+      "alt": "Terminal: tman kills a hanging test at its wall-clock limit, refuses a duplicate run with the same name, and lists runs with their state, age and peak memory",
+      "caption": "A hang killed at its limit, a duplicate refused, and tman list"
+    }
+  ],
+  "latestRelease": {
+    "tag": "v0.14.0",
+    "date": "2026-12-11"
+  },
+  "related": [
+    "beagle-term",
+    "standardbeagle-tools"
+  ],
+  "cautions": "The npm package is at 0.7.17 while GitHub releases are at v0.14.0, so the npm install currently gives an older version; prefer the script or release binaries until npm catches up (or say so on the page). The README's '~3.8 MB native binary' figure was left out because it was not checked against the current release assets. install.ps1 exists in the repo but the README does not document a Windows one-liner, so none is listed (Windows users can take tman-win-x64.zip from releases). The README has a very long reference section (queues, holds, reservations, budgets); only the core features are summarised. related: beagle-term uses tman as its build/test runner (BeagleTerm README); standardbeagle-tools carries a tman plugin in its marketplace.json.",
+  "order": 6,
+  "featured": false
+}

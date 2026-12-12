@@ -1,0 +1,116 @@
+{
+  "slug": "agnt",
+  "name": "agnt",
+  "repo": "https://github.com/standardbeagle/agnt",
+  "docsUrl": "https://dev.standardbeagle.com/agnt/",
+  "license": "Apache-2.0",
+  "language": "Go",
+  "category": "mcp",
+  "tagline": "Shows your AI coding tool the live page, its errors and your build output",
+  "metaDescription": "agnt is an MCP server and local proxy for browser debugging with your AI coding tool: layout checks, real error causes, and build failures with file and line.",
+  "primaryKeyword": "MCP server for browser debugging",
+  "secondaryKeywords": [
+    "browser MCP for Claude Code",
+    "dev server proxy for AI agents",
+    "AI frontend debugging",
+    "layout debugging tool",
+    "Playwright MCP alternative"
+  ],
+  "keywordNotes": "Developers looking for this search for a 'browser MCP' and land on Playwright MCP and Chrome DevTools MCP; the README positions agnt against exactly those, so the keywords pair 'browser debugging' and 'MCP' with the AI tools it names (Claude Code, Cursor).",
+  "pitch": [
+    "agnt is a local CLI that runs your dev server behind a proxy on your machine. You open your app through the proxy, and your AI coding tool sees what that page shows and does: its layout, its errors, its network traffic, and the build and server output behind it.",
+    "Unlike a browser MCP that launches and drives its own browser, agnt works on the tab you are already using, with your data and your sign-in. When your AI tool is idle, agnt types a one-line summary of each new error into its session; through MCP, your AI asks for incidents with get_incidents.",
+    "It works with Claude Code, Codex, opencode, Cursor CLI and Aider in the terminal, and with any MCP client. There is no telemetry, and its listeners bind to 127.0.0.1 by default."
+  ],
+  "features": [
+    {
+      "title": "Layout checks on the live page",
+      "text": "Five kinds of check (click interception, containing-block traps, ignored z-index, clipped descendants, content that spills), each finding naming the element, the cause and a fix."
+    },
+    {
+      "title": "Incident inbox",
+      "text": "Sees the real failed request or JS error behind a generic error message and sends your AI a summary; after a fix, the same request succeeding marks it verified."
+    },
+    {
+      "title": "Build failures with file and line",
+      "text": "agnt runs your dev server, so a failed Vite, webpack or Next.js rebuild becomes an incident with its file and line, retired by the next clean build."
+    },
+    {
+      "title": "Responsive mode",
+      "text": "Drag the edge of the live page to see why it breaks on a phone: each cause of overflow and how many pixels it costs."
+    },
+    {
+      "title": "Chaos mode",
+      "text": "Make chosen requests fail to see what your page tells the user when the backend breaks."
+    },
+    {
+      "title": "Design audit",
+      "text": "Grades the live page on contrast, type and spacing, pins each finding to its element, and measures layout shift."
+    }
+  ],
+  "install": [
+    {
+      "label": "npx (no install)",
+      "command": "npx -y @standardbeagle/agnt",
+      "verified_by": "README Quickstart; npm view @standardbeagle/agnt -> version 0.16.0 (matches GitHub release v0.16.0)"
+    },
+    {
+      "label": "npm",
+      "command": "npm install -g @standardbeagle/agnt",
+      "verified_by": "README Quickstart; npm view @standardbeagle/agnt name version"
+    },
+    {
+      "label": "pip",
+      "command": "pip install agnt",
+      "verified_by": "README Quickstart; PyPI JSON API reports package agnt 0.16.0"
+    },
+    {
+      "label": "Go",
+      "command": "go install github.com/standardbeagle/agnt/cmd/agnt@latest",
+      "verified_by": "README Quickstart; go.mod module github.com/standardbeagle/agnt, cmd/agnt/main.go exists, tag v0.16.0"
+    },
+    {
+      "label": "Claude Code MCP",
+      "command": "claude mcp add agnt -s user -- npx -y @standardbeagle/agnt mcp",
+      "verified_by": "README 'Connect through MCP'; npm package verified above"
+    },
+    {
+      "label": "Claude Code plugin",
+      "command": "/plugin marketplace add standardbeagle/standardbeagle-tools\n/plugin install agnt@standardbeagle-tools",
+      "verified_by": "README 'Claude Code plugin'; standardbeagle-tools .claude-plugin/marketplace.json lists plugin 'agnt'"
+    }
+  ],
+  "quickstart": "# in your project directory\nnpx -y @standardbeagle/agnt               # starts your dev server behind agnt's proxy, then your AI coding tool\nnpx -y @standardbeagle/agnt run claude    # or name one: codex, opencode, cursor-agent, aider\n# open the proxy URL from agnt's status bar, then ask your AI:\n# \"Check this page for layout problems.\"",
+  "requirements": "Node.js 18+ (npx/npm), Python 3.10+ (pip) or Go 1.26+ (go install); macOS, Linux and Windows",
+  "screenshots": [
+    {
+      "file": "agnt-1.png",
+      "source": "https://github.com/standardbeagle/agnt/blob/main/assets/readme-hero-demo.webp",
+      "alt": "A dashboard in the browser beside a Claude session: agnt's layout diagnosis reports 14 layout problems, including an invisible overlay that blocks clicks on nine map pins",
+      "caption": "agnt's layout check finds 14 problems, including an overlay that eats map clicks"
+    },
+    {
+      "file": "agnt-2.webp",
+      "source": "https://github.com/standardbeagle/agnt/blob/main/assets/build-break-still.webp",
+      "alt": "agnt's Build failed card on a checkout page showing a vite build error at src/cart.ts:9:39, received by Claude",
+      "caption": "A failed rebuild shown on the page with its file and line"
+    },
+    {
+      "file": "agnt-3.webp",
+      "source": "https://github.com/standardbeagle/agnt/blob/main/assets/drag-resize-still.webp",
+      "alt": "agnt's responsive mode at 375px: the page is 1140px wide, with numbered causes and the pixels each one costs",
+      "caption": "Responsive mode names each cause of overflow"
+    }
+  ],
+  "latestRelease": {
+    "tag": "v0.16.0",
+    "date": "2026-09-29"
+  },
+  "related": [
+    "slop-mcp",
+    "standardbeagle-tools"
+  ],
+  "cautions": "The demo numbers (14 layout problems, F to A grade, 588 of 765 px) come from scripted demos; the README says the AI steps are scripted but agnt's findings are real measurements. Left them only in screenshot alt text/captions, not as general claims. Channel mode is marked beta and left out. agnt was formerly devtool-mcp (README migration note). The 'related' link to slop-mcp is from the project's CLAUDE.md guidance (agnt may be registered through slop-mcp), not from agnt's README; drop it if a README-only standard is required.",
+  "order": 2,
+  "featured": true
+}

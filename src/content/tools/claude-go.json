@@ -1,0 +1,70 @@
+{
+  "slug": "claude-go",
+  "name": "Claude Go SDK",
+  "repo": "https://github.com/standardbeagle/claude-go",
+  "docsUrl": "https://dev.standardbeagle.com/claude-go/",
+  "license": "MIT",
+  "language": "Go",
+  "category": "library",
+  "tagline": "Go library for driving the Claude Code CLI: streaming and concurrent sessions",
+  "metaDescription": "claude-go is a Go SDK for automating the Claude Code CLI: one-shot queries, concurrent sessions, typed streaming messages, in-process MCP tools and hooks.",
+  "primaryKeyword": "Claude Code Go SDK",
+  "secondaryKeywords": [
+    "automate Claude Code from Go",
+    "Claude Agent SDK for Go",
+    "Claude CLI stream-json Go",
+    "in-process MCP tools Go",
+    "Claude Code hooks Go"
+  ],
+  "keywordNotes": "The official Claude Agent SDK ships for Python and TypeScript, so Go developers search 'Claude Agent SDK Go' or 'Claude Code Go SDK'; the README positions itself as the Go equivalent of the Python SDK. The docs site title uses 'Automate the Claude Code CLI from Go'.",
+  "pitch": [
+    "claude-go is a Go library that runs the Claude Code CLI for you and hands back typed messages. Use claude.Query for a one-shot prompt, or a client to manage sessions, multi-turn conversations and many concurrent sessions from goroutines.",
+    "It parses the CLI's stream-json output into AssistantMessage, UserMessage, ResultMessage and typed content blocks, with a channel-based or Next()-style iterator for real-time streaming.",
+    "You can define tools in Go that Claude calls through an in-process MCP server, and register PreToolUse/PostToolUse hooks to inspect or deny tool calls before they run. It describes itself as the Go equivalent of the Python Claude Agent SDK; it is a community library, not an Anthropic project."
+  ],
+  "features": [
+    {
+      "title": "One-shot or client-based queries",
+      "text": "claude.Query runs a single prompt with no session management; claude.New gives a client with model, permission mode, tool lists, budget and turn limits."
+    },
+    {
+      "title": "Concurrent sessions",
+      "text": "Run several Claude sessions at once from goroutines; the README states sessions are safe to use across goroutines and client.Close shuts them all down."
+    },
+    {
+      "title": "Typed streaming",
+      "text": "QueryIterator streams parsed stream-json messages over channels or via Next(), with typed content blocks and the result's session id and cost."
+    },
+    {
+      "title": "Custom tools as in-process MCP",
+      "text": "Build tools with a fluent Tool(...).Param(...).HandlerFunc(...) API and register them with CreateSDKMCPServer so Claude can call your Go code."
+    },
+    {
+      "title": "Hooks",
+      "text": "Register PreToolUse and PostToolUse callbacks, matched by tool name, that can allow or deny a call with a reason."
+    },
+    {
+      "title": "CLI discovery and typed errors",
+      "text": "Finds the Claude CLI via CLAUDE_CLI_PATH, the working directory, PATH or common install locations, and returns typed errors such as CLINotFoundError."
+    }
+  ],
+  "install": [
+    {
+      "label": "Go",
+      "command": "go get github.com/standardbeagle/claude-go",
+      "verified_by": "Documented in README Installation; go.mod module line is github.com/standardbeagle/claude-go; proxy.golang.org lists v1.0.0 through v1.3.0 (v1.3.0, 2026-03-02)."
+    }
+  ],
+  "quickstart": "messages, err := claude.Query(ctx, \"What is 2+2?\", nil)\nif err != nil {\n    log.Fatal(err)\n}\nfor _, msg := range messages {\n    if text := claude.GetText(msg); text != \"\" {\n        fmt.Println(text)\n    }\n}",
+  "requirements": "Go 1.24+ (go.mod) and the Claude Code CLI installed and authenticated",
+  "screenshots": [],
+  "latestRelease": {
+    "tag": "v1.3.0",
+    "date": "2026-03-02"
+  },
+  "related": [],
+  "cautions": "The README's Requirements say Go 1.21 or later, but go.mod declares go 1.24.0, so requirements uses 1.24. The only GitHub Release is v1.0.0 (2025-07-26); later versions exist only as tags (v1.1.0-v1.3.0), and latestRelease uses v1.3.0 from the Go module proxy, which is what go get resolves. The README's multi-turn example sets an Interactive field that does not appear in its own AgentOptions listing; that example was not reproduced. Not affiliated with Anthropic; avoid wording that implies an official SDK. No product images published.",
+  "order": 15,
+  "featured": false,
+  "title": "claude-go: a Go library for automating the Claude Code CLI"
+}

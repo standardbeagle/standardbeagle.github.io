@@ -1,0 +1,89 @@
+{
+  "slug": "ps-bash",
+  "name": "ps-bash",
+  "repo": "https://github.com/standardbeagle/ps-bash",
+  "docsUrl": "https://dev.standardbeagle.com/ps-bash/",
+  "license": "MIT",
+  "language": "C#",
+  "category": "shell",
+  "tagline": "Bash scripts on Windows, Linux and macOS; in PowerShell, commands return objects",
+  "metaDescription": "ps-bash runs bash scripts on Windows without WSL, Git Bash or Cygwin by transpiling bash to PowerShell; in PowerShell, ls, grep and sort return objects.",
+  "primaryKeyword": "run bash scripts on Windows without WSL",
+  "secondaryKeywords": [
+    "bash for Windows coding agents",
+    "Git Bash alternative for Claude Code",
+    "bash commands in PowerShell",
+    "GNU coreutils for PowerShell",
+    "bash to PowerShell transpiler"
+  ],
+  "keywordNotes": "The README's own headline is 'Run bash scripts on Windows without WSL, Git Bash or Cygwin', and its comparison table names exactly those three, so they anchor the keywords. The agent-shell angle (CLAUDE_CODE_GIT_BASH_PATH) is a distinct search for people whose coding agent emits bash on Windows. No search-volume data was used.",
+  "pitch": [
+    "ps-bash transpiles bash to PowerShell and runs it on a resident PowerShell host. It runs whole scripts, with functions, arrays, traps, set -e, pipefail, here-docs, process substitution and background jobs, and implements the common Unix commands (ls, grep, sort, sed, awk, jq, find, tar and more) as .NET cmdlets that accept GNU flags.",
+    "At a terminal those commands print the text GNU coreutils would. In a PowerShell session they return typed objects: ls -l | grep | sort hands you LsEntry objects you can measure and filter, and grep reading files returns match objects with the file name and line number.",
+    "Coding agents emit bash, and on Windows that usually means Git Bash. ps-bash runs the same bash on a warm host that stays up between commands, and Claude Code can be pointed at it with CLAUDE_CODE_GIT_BASH_PATH. Behaviour is checked against bash 5.2 with a spec suite and differential tests, and known differences are listed."
+  ],
+  "features": [
+    {
+      "title": "Whole bash scripts",
+      "text": "Functions, arrays, traps, set -e, pipefail, here-docs, process substitution and background jobs are supported, transpiled to PowerShell and run on a pool of warm runspaces."
+    },
+    {
+      "title": "Unix commands as cmdlets",
+      "text": "ls, grep, sort, sed, awk, jq, find, tar and others are .NET cmdlets that parse their own GNU flags, so pipelines need no external binaries on Windows."
+    },
+    {
+      "title": "Objects in PowerShell",
+      "text": "With the PsBash module imported, ls -l returns PsBash.LsEntry objects and grep returns match objects; grep and sort pass the original objects through while printing GNU text."
+    },
+    {
+      "title": "A shell for AI coding agents",
+      "text": "The self-contained ps-bash executable can replace Git Bash for Claude Code via CLAUDE_CODE_GIT_BASH_PATH; the docs also cover OpenCode, GitHub Copilot and Docker images."
+    },
+    {
+      "title": "Checked against bash 5.2",
+      "text": "A spec suite of several thousand cases, many imported from the Oils project, plus differential tests compare output and exit status with bash; known differences carry a named expected-failure mark."
+    },
+    {
+      "title": "Two install forms",
+      "text": "A self-contained ps-bash shell (carrying its own .NET runtime and PowerShell SDK) and a PsBash module for an existing PowerShell 7.4+ session share the same commands."
+    }
+  ],
+  "install": [
+    {
+      "label": "Windows (PowerShell 7)",
+      "command": "iwr https://raw.githubusercontent.com/standardbeagle/ps-bash/main/install.ps1 | iex",
+      "verified_by": "Documented in README; install.ps1 answers 200 on main; release v0.15.7 carries ps-bash-v0.15.7-win-x64.zip."
+    },
+    {
+      "label": "Linux / macOS",
+      "command": "curl -fsSL https://raw.githubusercontent.com/standardbeagle/ps-bash/main/install.sh | bash",
+      "verified_by": "Documented in README; install.sh answers 200 on main and installs linux-x64 or osx-arm64 from releases; v0.15.7 carries both archives."
+    },
+    {
+      "label": "PowerShell module (PSGallery)",
+      "command": "Install-Module PsBash",
+      "verified_by": "Documented in README; PowerShell Gallery lists PsBash 0.15.7 (project URL github.com/standardbeagle/ps-bash), matching the latest GitHub release. Import with: Import-Module PsBash -DisableNameChecking"
+    }
+  ],
+  "quickstart": "PS> ls -l demo | grep '\\.ps1$' | sort -k5 -n\nPS> $f = ls -l demo | grep '\\.ps1$' | sort -k5 -n\nPS> $f[0].PSObject.TypeNames[0]\nPsBash.LsEntry\nPS> ($f | Measure-Object SizeBytes -Sum).Sum\n1506",
+  "requirements": "Shell: none (self-contained; Windows x64, Linux x64, macOS arm64). Module: PowerShell 7.4+",
+  "screenshots": [
+    {
+      "file": "ps-bash-1.png",
+      "source": "https://raw.githubusercontent.com/standardbeagle/ps-bash/main/site/assets/demo.gif",
+      "alt": "PowerShell session using ps-bash: ls -la output whose rows are objects with Name and SizeBytes properties, summed with Measure-Object, followed by du, find and cat commands",
+      "caption": "bash commands that return PowerShell objects"
+    }
+  ],
+  "latestRelease": {
+    "tag": "v0.15.7",
+    "date": "2026-12-02"
+  },
+  "related": [
+    "beagle-term",
+    "standardbeagle-tools"
+  ],
+  "cautions": "The README demo GIF shows an older build: it says '68 commands' and lists a PsBash.psm1 script module, while the README now describes compiled .NET cmdlets; the image is real and project-published but dated, and the '68 commands' figure was not used. The README's install-size row cites v0.15.6 figures (about 144 MB unpacked, 3.4 MB module); left out as version-specific. The repo homepage field points at standardbeagle.github.io/ps-bash, which redirects to dev.standardbeagle.com/ps-bash/ (200). install.sh only supports linux-x64 and osx-arm64 (no linux-arm64 or osx-x64 archives). related: beagle-term's README says it runs bash through PsBash; standardbeagle-tools carries a ps-bash plugin in its marketplace.json.",
+  "order": 7,
+  "featured": true
+}

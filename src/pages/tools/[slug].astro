@@ -1,0 +1,153 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Command from '../../components/Command.astro';
+import CopyScript from '../../components/CopyScript.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { SITE, abs, CATEGORIES } from '../../lib/site';
+import { screenshot } from '../../lib/screens';
+
+export async function getStaticPaths() {
+  const tools = await getCollection('tools');
+  return tools.map((tool) => ({ params: { slug: tool.data.slug }, props: { tool, all: tools } }));
+}
+interface Props { tool: CollectionEntry<'tools'>; all: CollectionEntry<'tools'>[] }
+const { tool, all } = Astro.props;
+const t = tool.data;
+const path = `/tools/${t.slug}/`;
+const base = t.title ?? `${t.name}: ${t.primaryKeyword}`;
+const title = base.length <= 50 ? `${base} | Standard Beagle` : base; // keep titles under ~68 chars
+const cat = CATEGORIES[t.category];
+const bySlug = new Map(all.map((e) => [e.data.slug, e]));
+const related = t.related.map((s) => bySlug.get(s)).filter((e): e is CollectionEntry<'tools'> => !!e);
+const sameCategory = all
+  .filter((e) => e.data.category === t.category && e.data.slug !== t.slug && !t.related.includes(e.data.slug))
+  .sort((a, b) => a.data.order - b.data.order);
+const shots = t.screenshots.map((s) => ({ ...s, img: screenshot(s.file) })).filter((s) => s.img);
+const [hero, ...moreShots] = shots;
+const commands = t.install.filter((i) => i.command);
+const linkOnly = t.install.find((i) => !i.command);
+const installHref = linkOnly ? (linkOnly.verified_by.match(/https?:\/\/\S+/)?.[0] ?? t.docsUrl) : null;
+const licenseUrl = t.license ? `https://spdx.org/licenses/${t.license}.html` : undefined;
+
+const app = {
+  '@type': 'SoftwareApplication',
+  '@id': `${abs(path)}#software`,
+  name: t.name,
+  description: t.metaDescription,
+  url: abs(path),
+  applicationCategory: 'DeveloperApplication',
+  ...(t.platforms ? { operatingSystem: t.platforms } : {}),
+  ...(t.latestRelease ? { softwareVersion: t.latestRelease.tag.replace(/^v/, '') } : {}),
+  ...(licenseUrl ? { license: licenseUrl } : {}),
+  ...(t.docsUrl ? { softwareHelp: { '@type': 'CreativeWork', url: t.docsUrl } } : {}),
+  ...(installHref ? { installUrl: installHref } : {}),
+  sameAs: [t.repo, ...(t.docsUrl ? [t.docsUrl] : [])],
+  image: abs(`/og/tools/${t.slug}.png`),
+  ...(hero ? { screenshot: abs(hero.img!.src) } : {}),
+  keywords: [t.primaryKeyword, ...t.secondaryKeywords].join(', '),
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  isAccessibleForFree: true,
+  publisher: { '@id': `${SITE.url}/#org` },
+};
+---
+<Base
+  title={title}
+  description={t.metaDescription}
+  path={path}
+  ogImage={`/og/tools/${t.slug}.png`}
+  crumbs={[{ name: 'Tools', path: '/tools/' }, { name: t.name, path }]}
+  jsonLd={[app]}
+>
+  <article>
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">{cat.label}</p>
+        <h1>{t.name}</h1>
+        <p class="lead">{t.tagline}</p>
+        <div class="actions">
+          {installHref
+            ? <a class="btn btn-primary" href={installHref}>Install {t.name}</a>
+            : <a class="btn btn-primary" href="#install">Install</a>}
+          {t.docsUrl && <a class="btn btn-ghost" href={t.docsUrl}>Read the docs</a>}
+          <a class="btn btn-ghost" href={t.repo}>Source on GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap split section">
+      <div class="prose">
+        {hero && (
+          <figure>
+            <Image src={hero.img!} alt={hero.alt} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 46rem, 100vw" loading="eager" fetchpriority="high" />
+            {hero.caption && <figcaption>{hero.caption}</figcaption>}
+          </figure>
+        )}
+        <h2 id="overview">What {t.name} is</h2>
+        {t.pitch.map((p) => <p>{p}</p>)}
+
+        <h2 id="features">What it does</h2>
+        <ul class="features">
+          {t.features.map((f) => (
+            <li><h3>{f.title}</h3><p>{f.text}</p></li>
+          ))}
+        </ul>
+
+        <h2 id="install">Install {t.name}</h2>
+        {t.requirements && <p class="muted">Requires {t.requirements}.</p>}
+        {commands.map((c) => <Command label={c.label} command={c.command!} />)}
+        {linkOnly && (
+          <p>
+            {t.installNote ?? 'Installers and the steps for each platform are in the install guide.'}{' '}
+            <a href={installHref!}>Open the {t.name} install guide</a>.
+          </p>
+        )}
+        {t.installNote && !linkOnly && <p class="muted">{t.installNote}</p>}
+
+        {t.quickstart && (
+          <>
+            <h2 id="first-run">First run</h2>
+            <pre class="code"><code>{t.quickstart}</code></pre>
+          </>
+        )}
+
+        {moreShots.map((s) => (
+          <figure>
+            <Image src={s.img!} alt={s.alt} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 46rem, 100vw" loading="lazy" />
+            {s.caption && <figcaption>{s.caption}</figcaption>}
+          </figure>
+        ))}
+
+        <p>
+          {t.docsUrl
+            ? <>The full documentation is at <a href={t.docsUrl}>{t.docsUrl.replace('https://', '')}</a>, and the source is on <a href={t.repo}>GitHub</a>.</>
+            : <>The documentation and source are on <a href={t.repo}>GitHub</a>.</>}
+        </p>
+      </div>
+
+      <aside class="aside" aria-labelledby="facts">
+        <h2 id="facts">At a glance</h2>
+        <dl>
+          <dt>Language</dt><dd>{t.language}</dd>
+          <dt>License</dt><dd>{t.license ?? 'Not stated'}</dd>
+          {t.latestRelease && (<><dt>Release</dt><dd>{t.latestRelease.tag} ({t.latestRelease.date})</dd></>)}
+          {t.platforms && (<><dt>Runs on</dt><dd>{t.platforms}</dd></>)}
+          {t.docsUrl && (<><dt>Docs</dt><dd><a href={t.docsUrl}>{t.docsUrl.replace('https://dev.standardbeagle.com', '')}</a></dd></>)}
+          <dt>Source</dt><dd><a href={t.repo}>{t.repo.replace('https://github.com/', '')}</a></dd>
+        </dl>
+      </aside>
+    </div>
+
+    {(related.length > 0 || sameCategory.length > 0) && (
+      <section class="wrap section" aria-labelledby="related">
+        <h2 id="related">{related.length ? `Works with ${t.name}` : `More ${cat.label.toLowerCase()}`}</h2>
+        <ul class="grid">
+          {[...related, ...sameCategory].slice(0, 6).map((r) => <ToolCard tool={r} />)}
+        </ul>
+        <p><a href="/tools/">See every Standard Beagle tool</a></p>
+      </section>
+    )}
+  </article>
+  <CopyScript />
+</Base>
