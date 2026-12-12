@@ -59,6 +59,12 @@
   "requirements": "Windows 11 x64 (self-updating installer) or Linux x64 (.NET 10 runtime, WebKitGTK 4.1); macOS is an unsigned preview. Remote hosts: Linux x64",
   "screenshots": [
     {
+      "file": "beagle-term-window.png",
+      "source": "Captured 2026-12-12 from an isolated BeagleTerm demo instance (scripts/demo-video, instance 'demo', temp HOME); the demo machine's name is shown as the alias buildhost1, and an empty stretch of the terminal pane is cropped out",
+      "alt": "BeagleTerm window. The left rail lists three open desktops named api, docs and agents, and a Closed here section holding release-notes, a closed desktop that can be reopened. The main pane shows a PowerShell session in ~/beagle-demo: a Get-ChildItem pipeline rendered as objects with an X-ray of its stages, git log, and colour-coded git status output, with the command input below and the host alias buildhost1 in the status bar.",
+      "caption": "Named desktops, a closed desktop waiting to be reopened, and a session rendering objects and git output"
+    },
+    {
       "file": "beagle-term-1.png",
       "source": "https://raw.githubusercontent.com/standardbeagle/beagle-term/main/site/guide/src/assets/problem-report-dialog.png",
       "alt": "BeagleTerm window with a sidebar showing Desktop 1 and a Report a problem dialog open: a problem-kind dropdown, title and description fields, and checkboxes for what to include, with Preview, Copy and Save buttons.",
@@ -75,12 +81,12 @@
     "agnt",
     "standardbeagle-tools"
   ],
-  "cautions": "Install commands deliberately omitted (being reworked in another PR); link to the install guide only. The repo's homepage field points at https://dev.standardbeagle.com/beagle-term/, the landing page (it returned 404 until standardbeagle/beagle-term#245 merged on 2026-12-12; rechecked: 200, titled 'A desktop terminal with persistent sessions'). The guide at /beagle-term/guide/ (200) is docsUrl. Releases are published in a separate repo (standardbeagle/beagle-term-releases); latestRelease is the only release there, a pre-release beta (no stable release yet). The only real product screenshot in the repo is the problem-report dialog; the images under docs/design/left-rail are design mockups and were skipped. The live guide says macOS is an untested preview and the current beta has no macOS archive, so macOS is not listed as supported. 'ps-bash' and 'tman' are related through the README (PsBash runs the bash layer; tman is the build/test runner for working on BeagleTerm from source); 'standardbeagle-tools' only because its marketplace carries tman and ps-bash plugins, not because the BeagleTerm README names it - drop it if you want strictly README-backed links.",
+  "cautions": "Install commands deliberately omitted (being reworked in another PR); link to the install guide only. The repo's homepage field points at https://dev.standardbeagle.com/beagle-term/, the landing page (it returned 404 until standardbeagle/beagle-term#245 merged on 2026-12-12; rechecked: 200, titled 'A desktop terminal with persistent sessions'). The guide at /beagle-term/guide/ (200) is docsUrl. Releases are published in a separate repo (standardbeagle/beagle-term-releases); latestRelease is the only release there, a pre-release beta (no stable release yet). The window screenshot was captured from the repo's isolated demo stack (temp HOME, instance 'demo'); the only other real screenshot in the repo is the problem-report dialog, and the images under docs/design/left-rail are design mockups and were skipped. The live guide says macOS is an untested preview and the current beta has no macOS archive, so macOS is not listed as supported. 'ps-bash' and 'tman' are related through the README (PsBash runs the bash layer; tman is the build/test runner for working on BeagleTerm from source); 'standardbeagle-tools' only because its marketplace carries tman and ps-bash plugins, not because the BeagleTerm README names it - drop it if you want strictly README-backed links.",
   "order": 1,
   "featured": false,
   "platforms": "Windows 11 x64, Linux x64",
   "installNote": "BeagleTerm ships a self-updating Windows installer and a Linux x64 archive; the install steps change with each release, so they live in one place.",
   "h1Sub": "Persistent terminal sessions for Windows, WSL and SSH",
-  "heroImage": false,
+  "heroImage": true,
   "homeUrl": "https://dev.standardbeagle.com/beagle-term/"
 }

@@ -208,3 +208,9 @@ pre.code { background: #071c17; color: #e9f5ef; border: 1px solid var(--border);
 .brand-word small { display: block; font-family: var(--sans); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: none; color: var(--dim); }
 .site-footer .foot p, .site-footer { color: #f1faf7; }
 .hero .lead { color: #1f2523; }
+
+/* Home flagship: pitch beside a real BeagleTerm window on wide screens. */
+.flagship-grid { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 64rem) { .flagship-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 36rem); } }
+.flagship-shot { margin: 0; }
+.flagship-shot img { width: 100%; height: auto; box-shadow: 0 12px 32px rgba(8, 49, 42, .18); }
