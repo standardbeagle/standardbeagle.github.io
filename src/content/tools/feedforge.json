@@ -1,0 +1,70 @@
+{
+  "slug": "feedforge",
+  "name": "feedforge",
+  "repo": "https://github.com/standardbeagle/feedforge",
+  "docsUrl": "https://dev.standardbeagle.com/feedforge/",
+  "license": "MIT",
+  "language": "TypeScript",
+  "category": "agent-infra",
+  "tagline": "Self-hosted FeedBurner replacement on Cloudflare Workers, with agent channels",
+  "metaDescription": "feedforge is an open-source FeedBurner alternative on Cloudflare Workers: RSS and Atom feed proxy, podcast support, subscriber stats and agent feed channels.",
+  "primaryKeyword": "FeedBurner alternative",
+  "secondaryKeywords": [
+    "self-hosted RSS feed proxy",
+    "Cloudflare Workers RSS",
+    "podcast feed proxy Podcasting 2.0",
+    "RSS subscriber analytics",
+    "agent notifications over RSS"
+  ],
+  "keywordNotes": "People leaving FeedBurner search for 'FeedBurner alternative' and 'self-hosted FeedBurner', which is also how the README describes the project. 'Cloudflare Workers RSS' reaches developers who want it on the free tier. The agent-channel feature is new territory with no established search phrase, so it is a secondary keyword.",
+  "pitch": [
+    "feedforge is an open-source FeedBurner replacement that runs on Cloudflare's free tier. Point it at your RSS, Atom or RDF feed and you get a stable feed URL served from Cloudflare's edge. Your origin sees one conditional GET per poll interval instead of one request per subscriber.",
+    "It normalizes feeds into valid RSS 2.0 or Atom, repairs malformed XML, keeps podcast and Podcasting 2.0 fields intact, and counts subscribers in Analytics Engine with a reader hash that rotates daily. If the origin goes down, it keeps serving the last good copy.",
+    "It also does something FeedBurner never did: short-lived channels. A script or agent creates a channel through the REST API, posts items as it works, and you follow along in any feed reader."
+  ],
+  "features": [
+    {
+      "title": "Feed proxying",
+      "text": "Parses RSS 2.0, Atom and RDF, repairs malformed XML, and emits valid RSS 2.0 or Atom (?format=atom). If the origin fails, the last good copy is served with an X-Feed-Stale header."
+    },
+    {
+      "title": "Conditional GET both ways",
+      "text": "feedforge sends If-None-Match to your origin and serves ETag/Last-Modified to readers, so an unchanged feed costs a subscriber a 304 instead of the whole body."
+    },
+    {
+      "title": "Podcasting 2.0",
+      "text": "Enclosures, itunes fields, podcast namespace tags and content:encoded survive normalization. Audio bytes are never proxied."
+    },
+    {
+      "title": "Privacy-preserving analytics",
+      "text": "Subscriber estimates and daily reach go into Cloudflare Analytics Engine, keyed by a reader hash that rotates daily."
+    },
+    {
+      "title": "Short-lived agent channels",
+      "text": "A capability-token REST API creates feeds that expire (default 7 days, max 30), so a long-running task can post progress to a feed reader. Only the SHA-256 hash of the write token is stored."
+    },
+    {
+      "title": "Custom domains and refresh webhook",
+      "text": "MyBrand maps your own domain to a feed, and a token-protected refresh webhook makes feedforge re-poll right away."
+    }
+  ],
+  "install": [
+    {
+      "label": "Clone the repository and create the KV namespace",
+      "command": "git clone https://github.com/standardbeagle/feedforge.git && cd feedforge && npm install && npx wrangler kv namespace create FEEDS",
+      "verified_by": "Docs site Getting Started steps 1-2 and README Setup steps 1-2; the repo is public. feedforge is not published to npm (package.json is private; `npm view feedforge` returns 404), so cloning is the only install route."
+    }
+  ],
+  "quickstart": "npm run feeds -- add myblog https://example.com/rss.xml\nnpm run feeds -- list\n# Feed URL: https://<your-worker-domain>/myblog  (Atom: ?format=atom)",
+  "requirements": "A Cloudflare account (the free plan works) and Node.js 22+",
+  "screenshots": [],
+  "latestRelease": null,
+  "related": [],
+  "cautions": "The repo has no tags or releases, so latestRelease is null. The README and docs say to deploy with `npm run deploy`, but that script runs `devkey run cloudflare -- wrangler deploy`, which needs a `devkey` tool neither document mentions. I left deploy out of the install command; a plain `npx wrangler deploy` is presumably the alternative but is not documented. Node 22+ comes from the docs site; the README gives no version. The only image is src/assets/og.png, a social card rather than a product screenshot, so there are no screenshots. The license (MIT) matches the LICENSE file, the README and GitHub.",
+  "order": 14,
+  "featured": false,
+  "title": "feedforge: a FeedBurner alternative on Cloudflare Workers",
+  "h1Sub": "FeedBurner alternative on Cloudflare Workers",
+  "quickstartIntro": "These commands manage the feeds of a deployed Worker; deploying it is covered in the project's setup docs.",
+  "quickstartLabel": "After deployment: add and list feeds"
+}

@@ -1,0 +1,54 @@
+name: Deploy site to GitHub Pages
+
+# Builds the Astro site and publishes dist/ as the user site for dev.standardbeagle.com.
+# Requires Settings → Pages → Source = "GitHub Actions" (the legacy branch source would serve the
+# repository root, which no longer holds a built page).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Weekly rebuild: the root sitemap index lists each project site's child sitemaps, read at build
+    # time, so a project that adds a sitemap is picked up without a commit here.
+    - cron: '17 6 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      # Builds and then runs scripts/check-dist.mjs: one h1 per page, unique titles and descriptions,
+      # canonicals, alt text, internal links and the host files (CNAME, verification files, sitemaps).
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    # Only main deploys; a pull request builds and checks but never publishes.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

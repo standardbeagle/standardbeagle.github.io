@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { CATEGORIES, CATEGORY_ORDER, abs } from '../../lib/site';
+
+const tools = (await getCollection('tools')).sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
+const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: tools.filter((t) => t.data.category === c) })).filter((g) => g.tools.length);
+const list = {
+  '@type': 'ItemList',
+  name: 'Standard Beagle developer tools',
+  itemListElement: groups.flatMap((g) => g.tools).map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/tools/${t.data.slug}/`), name: t.data.name })),
+};
+---
+<Base
+  title={`All ${tools.length} Standard Beagle tools: MCP servers, CLIs and libraries`}
+  description={`All ${tools.length} Standard Beagle developer tools: a persistent terminal, MCP servers, an MCP orchestrator and tester, code search for AI agents, and database APIs.`}
+  path="/tools/"
+  ogImage="/og/tools.png"
+  crumbs={[{ name: 'Tools', path: '/tools/' }]}
+  jsonLd={[list]}
+>
+  <header class="hero">
+    <div class="wrap">
+      <h1>All Standard Beagle developer tools</h1>
+      <p class="lead">
+        Source for every tool is on GitHub, and most are MIT or Apache-2.0 licensed. Each page has what the
+        tool does, how to install it, and where its documentation lives.
+      </p>
+    </div>
+  </header>
+  <div class="wrap section">
+    <form class="search" role="search" action="/tools/" method="get" aria-label="Filter tools">
+      <label for="q" class="search-label">Filter tools</label>
+      <input id="q" name="q" type="search" placeholder="Filter: MCP, terminal, GraphQL…" autocomplete="off" />
+    </form>
+    <p id="filter-status" class="muted filter-status" role="status" aria-live="polite"></p>
+    <p id="no-match" class="muted" hidden>No tool matches that filter. <a href="/tools/">Show all tools</a>.</p>
+    {groups.map((g) => (
+      <section aria-labelledby={`cat-${g.key}`} data-group>
+        <h2 id={`cat-${g.key}`}>{g.label}</h2>
+        <p class="muted">{g.blurb}</p>
+        <ul class="grid">{g.tools.map((t) => <ToolCard tool={t} searchable showInstall />)}</ul>
+      </section>
+    ))}
+  </div>
+  <script is:inline>
+    (() => {
+      const input = document.getElementById('q');
+      const none = document.getElementById('no-match');
+      const apply = () => {
+        const q = input.value.trim().toLowerCase();
+        let shown = 0;
+        for (const g of document.querySelectorAll('[data-group]')) {
+          let n = 0;
+          for (const c of g.querySelectorAll('[data-search]')) {
+            const hay = (c.dataset.search + ' ' + c.textContent).toLowerCase();
+            const hit = !q || q.split(/\s+/).every((w) => hay.includes(w));
+            c.hidden = !hit; if (hit) n++;
+          }
+          g.hidden = n === 0; shown += n;
+        }
+        none.hidden = shown > 0;
+        const url = new URL(location.href);
+        if (q) url.searchParams.set('q', input.value.trim()); else url.searchParams.delete('q');
+        history.replaceState(null, '', url);
+        document.getElementById('filter-status').textContent = q ? `${shown} ${shown === 1 ? 'tool matches' : 'tools match'} “${input.value.trim()}”.` : '';
+      };
+      input.value = new URLSearchParams(location.search).get('q') ?? '';
+      input.addEventListener('input', apply);
+      input.form.addEventListener('submit', (e) => { e.preventDefault(); apply(); });
+      if (input.value) apply();
+    })();
+  </script>
+</Base>

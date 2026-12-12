@@ -1,0 +1,68 @@
+{
+  "slug": "age-schema-client",
+  "name": "ageSchemaClient",
+  "repo": "https://github.com/standardbeagle/ageSchemaClient",
+  "docsUrl": "https://dev.standardbeagle.com/ageSchemaClient/",
+  "license": "MIT",
+  "language": "TypeScript",
+  "category": "database",
+  "tagline": "TypeScript client for Apache AGE graphs with schema validation and bulk loading",
+  "metaDescription": "ageSchemaClient is a TypeScript Apache AGE client for PostgreSQL: fluent Cypher query builder, schema validation and batch loading for graph data at scale.",
+  "primaryKeyword": "Apache AGE TypeScript client",
+  "secondaryKeywords": [
+    "Apache AGE Node.js",
+    "Cypher query builder TypeScript",
+    "PostgreSQL graph database bulk load",
+    "agtype parameters Apache AGE",
+    "graph schema validation"
+  ],
+  "keywordNotes": "People adopting Apache AGE search for a 'Node.js/TypeScript client for Apache AGE' because the official driver is thin. 'Cypher query builder' and 'bulk load' cover the two jobs the README leads with. AGE's parameter limitations (agtype, ag_catalog search path) are a common pain point the README addresses directly.",
+  "pitch": [
+    "ageSchemaClient is a TypeScript library for Apache AGE, the PostgreSQL extension that adds graph queries. You describe your vertices and edges in a schema, and the library uses it to validate data, build Cypher queries and load large batches of graph data.",
+    "AGE has quirks that every client runs into. The library loads the extension on each new connection, keeps ag_catalog on the search path, handles the agtype data type, and passes parameters through temporary tables because AGE handles dynamic parameters poorly.",
+    "Bulk loading comes with transactions, progress tracking and structured errors, so you can load a large graph and see where a failing row went wrong."
+  ],
+  "features": [
+    {
+      "title": "Schema-aware operations",
+      "text": "Define vertex and edge types with typed properties and allowed endpoints, and the library validates graph operations against that schema."
+    },
+    {
+      "title": "Fluent query builder",
+      "text": "Build Cypher queries with chained match, where, parameter and return calls instead of hand-assembling strings."
+    },
+    {
+      "title": "Batch data loading",
+      "text": "Generate SQL for batch operations and load vertices and edges efficiently, with transaction management and progress tracking for large loads."
+    },
+    {
+      "title": "Apache AGE handled for you",
+      "text": "LOAD 'age' runs on each new connection, agtype values are formatted correctly, parameters go through temporary tables, and queries are structured to cut database round-trips."
+    },
+    {
+      "title": "Extensible connection pool",
+      "text": "A pluggable extension system lets the connection pool support more PostgreSQL extensions."
+    }
+  ],
+  "install": [
+    {
+      "label": "npm",
+      "command": "npm install age-schema-client",
+      "verified_by": "README Installation documents it; `npm view age-schema-client` returns version 0.6.0, license MIT, repository github.com/standardbeagle/ageSchemaClient"
+    },
+    {
+      "label": "pnpm",
+      "command": "pnpm add age-schema-client",
+      "verified_by": "README Installation documents it; same npm package as above"
+    }
+  ],
+  "quickstart": null,
+  "requirements": "Node.js 18+ and PostgreSQL with the Apache AGE extension",
+  "screenshots": [],
+  "latestRelease": null,
+  "related": [],
+  "cautions": "The README Quick Start uses an `AgeSchemaClient` facade class, but CHANGELOG [Unreleased] says that class was removed (BREAKING) and the library now exports separate components (PgConnectionManager, QueryBuilder, QueryExecutor, SchemaLoader, SQLGenerator). examples/basic-usage.ts uses those components. I therefore set quickstart to null rather than publish a snippet that may not compile. Versions disagree: npm has 0.6.0 (2025-08-02), package.json on main says 0.5.0, and the docs site's version picker shows 0.3.0. The repo has no tags or GitHub Releases, so latestRelease is null. The README's 'Node.js 16+' conflicts with package.json engines `node >=18`; I used 18. The README's clone URL (github.com/beagle/age-schema-client) is wrong. Three docs-site homepage feature headings are leftover Docusaurus template text ('Easy to Use', 'Focus on What Matters', 'Powered by React'). The only images are Docusaurus defaults, so there are no screenshots. The license comes from package.json and npm (MIT); the repo has no LICENSE file and GitHub reports none. I left out the README claim of browser support because I could not verify it.",
+  "order": 16,
+  "featured": false,
+  "h1Sub": "TypeScript client for Apache AGE"
+}

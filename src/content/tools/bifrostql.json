@@ -1,0 +1,117 @@
+{
+  "slug": "bifrostql",
+  "name": "BifrostQL",
+  "repo": "https://github.com/standardbeagle/BifrostQL",
+  "docsUrl": "https://dev.standardbeagle.com/BifrostQL/",
+  "license": "MIT",
+  "language": "C#",
+  "category": "database",
+  "tagline": "A GraphQL API generated from your existing SQL database at startup",
+  "metaDescription": "BifrostQL turns an existing SQL Server, PostgreSQL, MySQL or SQLite database into a GraphQL API in .NET: one connection string, no schema authoring, no N+1.",
+  "primaryKeyword": "GraphQL API for existing database",
+  "secondaryKeywords": [
+    "database to GraphQL .NET",
+    "auto-generated GraphQL API SQL Server",
+    "PostgreSQL GraphQL API ASP.NET Core",
+    "GraphQL N+1 problem",
+    "multi-tenant GraphQL API"
+  ],
+  "keywordNotes": "Developers looking for this search for 'GraphQL API from existing database' or 'instant GraphQL for SQL Server/Postgres' (the phrasing Hasura, PostGraphile and Directus use). The .NET and ASP.NET Core qualifiers set it apart, since most competitors are not .NET libraries. The project's own docs site title targets 'GraphQL API for Your Existing SQL Database'.",
+  "pitch": [
+    "BifrostQL reads your database schema when the app starts and builds a GraphQL API from it. Every table, column and foreign key becomes a type, a field or a nested relationship, with filtering, pagination, sorting and mutations included. You add two NuGet packages, a connection string and a few lines in Program.cs. There is no code generation and there are no mapping files.",
+    "Each request turns into one SQL statement per table it touches, and all of them go to the database in a single round-trip. Fetching 50 orders with their customers and line items runs three queries, not 101.",
+    "Rules such as tenant isolation, soft delete, audit columns and hidden tables live in metadata written with CSS-like selectors, so common patterns need no custom code. The same pipeline also serves other protocols, including PostgreSQL wire, OData, gRPC and an MCP server for agents."
+  ],
+  "features": [
+    {
+      "title": "Schema in, API out",
+      "text": "Add a table or column, restart, and the field appears with the correct type and validation. Queries, mutations, filtering, pagination and joins are generated from the schema at startup."
+    },
+    {
+      "title": "One query per table",
+      "text": "BifrostQL parses the whole GraphQL request first, generates one SQL statement per table, and sends them all in one batch. Nesting depth doesn't change that: a four-level join is four queries in one round-trip."
+    },
+    {
+      "title": "Relationships from foreign keys",
+      "text": "Foreign keys (composite keys included), matching key names and many-to-many tables become nested GraphQL fields."
+    },
+    {
+      "title": "Full mutation support",
+      "text": "Insert, update, upsert, delete, batch and graph saves are generated from primary key metadata, and each batch or graph save runs in one transaction."
+    },
+    {
+      "title": "Metadata-driven modules",
+      "text": "Tenant isolation, soft delete, audit columns, visibility control and claim-based row filters are set with CSS-like selector rules and glob patterns, with no custom code."
+    },
+    {
+      "title": "Several databases, a CLI and a desktop workbench",
+      "text": "SQL Server, PostgreSQL and MySQL/MariaDB are marked production, and SQLite is experimental. The bifrost CLI handles introspection, config generation and local serving, and a desktop app offers grids, a SQL editor, an ERD, pivots and charts."
+    }
+  ],
+  "install": [
+    {
+      "label": "NuGet (server)",
+      "command": "dotnet add package BifrostQL.Server",
+      "verified_by": "README Quick Start documents it; https://api.nuget.org/v3-flatcontainer/bifrostql.server/index.json lists 145 versions, latest 0.4.989"
+    },
+    {
+      "label": "NuGet (SQL Server dialect)",
+      "command": "dotnet add package BifrostQL.SqlServer",
+      "verified_by": "README Quick Start documents it (alternatives BifrostQL.Ngsql, BifrostQL.MySql, BifrostQL.Sqlite); all four exist on nuget.org at 0.4.989"
+    },
+    {
+      "label": "dotnet tool (CLI)",
+      "command": "dotnet tool install -g BifrostQL.Tool",
+      "verified_by": "README CLI Tool section documents it; https://api.nuget.org/v3-flatcontainer/bifrostql.tool/index.json lists 18 versions, latest 0.4.989"
+    }
+  ],
+  "quickstart": "// appsettings.json\n{\n  \"ConnectionStrings\": {\n    \"bifrost\": \"Server=localhost;Database=mydb;User Id=YOUR_READ_ONLY_LOGIN;Password=YOUR_PASSWORD\"\n  },\n  \"BifrostQL\": { \"Path\": \"/graphql\", \"Playground\": \"/graphiql\", \"DisableAuth\": true }\n}\n\n// Program.cs\nusing BifrostQL.Core.Model;\nusing BifrostQL.Server;\nusing BifrostQL.SqlServer;\n\nDbConnFactoryResolver.Register(BifrostDbProvider.SqlServer,\n    cs => new SqlServerDbConnFactory(cs));\n\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddBifrostQL(o => o.BindStandardConfig(builder.Configuration));\nvar app = builder.Build();\napp.UseBifrostQL();\nawait app.RunAsync();",
+  "requirements": ".NET 9, 10 or 11 (the libraries target net9.0, net10.0 and net11.0)",
+  "screenshots": [
+    {
+      "file": "bifrostql-1.png",
+      "source": "https://dev.standardbeagle.com/BifrostQL/videos/quickstart-poster.png",
+      "alt": "GraphiQL playground with a posts query that nests authors, categories and comments on the left, and the JSON result on the right",
+      "caption": "A nested query in the built-in GraphiQL playground"
+    },
+    {
+      "file": "bifrostql-2.png",
+      "source": "https://dev.standardbeagle.com/BifrostQL/videos/workbench-erd-poster.png",
+      "alt": "BifrostQL workbench showing a table list with row counts and foreign-key badges beside a paginated, sortable grid of author records",
+      "caption": "Browsing tables in the BifrostQL workbench"
+    },
+    {
+      "file": "bifrostql-3.png",
+      "source": "https://dev.standardbeagle.com/BifrostQL/videos/desktop-ui-poster.png",
+      "alt": "BifrostQL desktop app showing an orders grid with customer links, order dates, statuses, totals and per-row order-line counts",
+      "caption": "The BifrostQL desktop app editing an orders table"
+    }
+  ],
+  "latestRelease": {
+    "tag": "v0.4.47",
+    "date": "2026-12-12"
+  },
+  "related": [],
+  "cautions": "The README's 'Current release: tag v0.4.28 = NuGet 0.4.740, npm @bifrostql/react 0.4.0' line is out of date: the newest tag is v0.4.47 and nuget.org/npm both carry 0.4.989, so I left the version numbers out. The GitHub Releases page shows only v0.4.1 (2026-05-19) as 'Latest'. latestRelease uses the newest git tag, v0.4.47, which is not a GitHub Release. BifrostQL.Mcp and BifrostQL.Aws are not on NuGet (the README says so too), so there is no install command for the MCP server. I did not use the N+1 comparison table as a benchmark: it counts queries by construction, not measured performance. The README's MIT license matches LICENSE.txt and the GitHub metadata.",
+  "order": 8,
+  "featured": true,
+  "title": "BifrostQL: a GraphQL API for your existing database",
+  "h1Sub": "GraphQL API for your existing database",
+  "platforms": "Windows, Linux, macOS",
+  "packageVersion": "0.4.989 (NuGet)",
+  "quickstartLabel": "SQL Server: appsettings.json and Program.cs",
+  "installNote": "An API needs BifrostQL.Server plus one database package: BifrostQL.SqlServer (shown), BifrostQL.Ngsql for PostgreSQL (the package id is spelled Ngsql), BifrostQL.MySql or BifrostQL.Sqlite. The CLI tool is separate and optional.",
+  "quickInstall": "dotnet add package BifrostQL.Server\ndotnet add package BifrostQL.SqlServer",
+  "quickInstallLabel": "Quick install for SQL Server: two packages",
+  "quickstartIntro": "For a local trial only: DisableAuth turns API authentication off. Point it at a disposable database with a least-privilege login, never sa.",
+  "quickstartParts": [
+    {
+      "label": "appsettings.json",
+      "code": "{\n  \"ConnectionStrings\": {\n    \"bifrost\": \"Server=localhost;Database=mydb;User Id=YOUR_READ_ONLY_LOGIN;Password=YOUR_PASSWORD\"\n  },\n  \"BifrostQL\": { \"Path\": \"/graphql\", \"Playground\": \"/graphiql\", \"DisableAuth\": true }\n}"
+    },
+    {
+      "label": "Program.cs",
+      "code": "using BifrostQL.Core.Model;\nusing BifrostQL.Server;\nusing BifrostQL.SqlServer;\n\nDbConnFactoryResolver.Register(BifrostDbProvider.SqlServer,\n    cs => new SqlServerDbConnFactory(cs));\n\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddBifrostQL(o => o.BindStandardConfig(builder.Configuration));\nvar app = builder.Build();\napp.UseBifrostQL();\nawait app.RunAsync();"
+    }
+  ]
+}

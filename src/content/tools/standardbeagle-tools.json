@@ -1,0 +1,82 @@
+{
+  "slug": "standardbeagle-tools",
+  "name": "Standard Beagle Tools",
+  "repo": "https://github.com/standardbeagle/standardbeagle-tools",
+  "docsUrl": null,
+  "license": "MIT",
+  "language": "TypeScript",
+  "category": "agent-infra",
+  "tagline": "A Claude Code plugin marketplace plus UX-focused MCP server packages",
+  "metaDescription": "Standard Beagle Tools is a Claude Code plugin marketplace (agnt, lci, slop-mcp, dart-query and more) plus npm MCP servers for accessibility, color and tokens.",
+  "primaryKeyword": "Claude Code plugin marketplace",
+  "secondaryKeywords": [
+    "Claude Code plugins",
+    "accessibility audit MCP server",
+    "design token MCP server",
+    "color contrast MCP server",
+    "MCP server skills for Claude Code"
+  ],
+  "keywordNotes": "The repo is literally a Claude Code marketplace, so 'Claude Code plugin marketplace' / 'Claude Code plugins' is the honest primary search. The npm packages answer narrower MCP searches (a11y audit with axe-core, DTCG design tokens, color contrast). No search-volume data was used.",
+  "pitch": [
+    "Standard Beagle Tools is a Claude Code plugin marketplace. Its plugins add skills, commands and agents that teach a coding agent to use Standard Beagle's tools well: agnt for browser debugging, lci for code search, slop-mcp for MCP management, dart-query for Dart tasks, and others for MCP design and testing, UX and accessibility, Figma, tman and ps-bash.",
+    "The same monorepo publishes six npm packages under @standardbeagle: UX-focused MCP servers for accessibility audits (axe-core, WCAG 2.2), color, DTCG design tokens, typography and image processing, plus the shared ux-core library they build on.",
+    "Plugins bring the know-how; the MCP servers and binaries they drive are installed and registered separately, which keeps one registration per server instead of a copy per plugin."
+  ],
+  "features": [
+    {
+      "title": "One marketplace, many plugins",
+      "text": "marketplace.json lists plugins including agnt, lci, slop-mcp, slop-coder, dart-query, dartai, mcp-architect, mcp-tester, figma-query, ux-design, ux-developer, caveman, tman and ps-bash."
+    },
+    {
+      "title": "Accessibility audit MCP server",
+      "text": "@standardbeagle/a11y-audit runs WCAG 2.2 audits over HTML strings with axe-core in jsdom (no browser needed) and over PDF files, as an MCP server or a library."
+    },
+    {
+      "title": "Design and color MCP servers",
+      "text": "@standardbeagle/color (contrast, palettes), @standardbeagle/design-token (DTCG validate, transform, generate), @standardbeagle/typography (modular scale, font pairing) and @standardbeagle/image-processing (sharp, blurhash, svgo)."
+    },
+    {
+      "title": "Shared ux-core library",
+      "text": "@standardbeagle/ux-core is a pure TypeScript library of color types, validators, error classes, reference fixtures and k-means clustering used by the servers."
+    },
+    {
+      "title": "Plugins separate from servers",
+      "text": "Plugins ship skills, commands and agents; MCP servers are registered once via slop-mcp or your own .mcp.json to avoid duplicate registrations."
+    }
+  ],
+  "install": [
+    {
+      "label": "Claude Code: add the marketplace",
+      "command": "claude plugin marketplace add standardbeagle/standardbeagle-tools",
+      "verified_by": "Documented in plugins/agnt/README.md; `claude plugin marketplace add <source>` exists in the Claude Code CLI help; marketplace.json name is 'standardbeagle-tools'."
+    },
+    {
+      "label": "Claude Code: install a plugin (in a session)",
+      "command": "/plugin install agnt@standardbeagle-tools",
+      "verified_by": "Documented in plugins/agnt/README.md; 'agnt' is listed in .claude-plugin/marketplace.json (v0.11.7). Replace agnt with any plugin name from the marketplace."
+    },
+    {
+      "label": "npm: accessibility audit MCP server",
+      "command": "npx -y @standardbeagle/a11y-audit@latest mcp",
+      "verified_by": "Documented in packages/a11y-audit/README.md; `npm view @standardbeagle/a11y-audit` returns version 0.1.0."
+    }
+  ],
+  "quickstart": null,
+  "requirements": "Claude Code for the plugins; Node.js for the npm MCP servers. Each plugin's tool (agnt, lci, ...) is installed separately.",
+  "screenshots": [],
+  "latestRelease": null,
+  "related": [
+    "agnt",
+    "lci",
+    "slop-mcp",
+    "slop",
+    "dart-query",
+    "caveman-mcp",
+    "tman",
+    "ps-bash"
+  ],
+  "cautions": "The root README is stale against marketplace.json: its plugin table has old versions (agnt 0.10.1 vs 0.11.7, lci 0.6.1 vs 0.6.5, etc.) and lists a 'tools' combined plugin that is NOT in marketplace.json; its install step `claude plugin add tools@standardbeagle-tools` uses a subcommand the Claude Code CLI does not have (`claude plugin install` is the real one) for a plugin that does not exist, so it was not used. The README's lci claims ('<5ms', '79.8% context reduction') belong on the lci page, not here, and were not repeated. The docs URL answers 200 but serves only the TypeDoc API page for @standardbeagle/ux-core, not a site for the marketplace; consider setting docsUrl to null or the GitHub repo. No GitHub releases (npm packages are released via Changesets). No product screenshots exist. related: 'slop' is included via the slop-coder plugin (SLOP language) and 'caveman-mcp' via the caveman plugin, whose marketplace description names caveman-mcp; mcp-tui was not included because the mcp-tester plugin is built on mcp-debug, not mcp-tui. The six npm packages are all at 0.1.0.",
+  "order": 9,
+  "featured": false,
+  "h1Sub": "Claude Code plugin marketplace"
+}

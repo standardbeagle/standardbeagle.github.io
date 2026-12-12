@@ -1,0 +1,215 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Command from '../../components/Command.astro';
+import CopyScript from '../../components/CopyScript.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { SITE, abs, CATEGORIES } from '../../lib/site';
+import { screenshot } from '../../lib/screens';
+import { fmt, plain } from '../../lib/fmt';
+
+export async function getStaticPaths() {
+  const tools = await getCollection('tools');
+  return tools.map((tool) => ({ params: { slug: tool.data.slug }, props: { tool, all: tools } }));
+}
+interface Props { tool: CollectionEntry<'tools'>; all: CollectionEntry<'tools'>[] }
+const { tool, all } = Astro.props;
+const t = tool.data;
+const path = `/tools/${t.slug}/`;
+const base = t.title ?? `${t.name}: ${t.primaryKeyword}`;
+const title = base; // one rule for every tool page: the site name rides in og:site_name and the JSON-LD
+const cat = CATEGORIES[t.category];
+const bySlug = new Map(all.map((e) => [e.data.slug, e]));
+const related = t.related.map((s) => bySlug.get(s)).filter((e): e is CollectionEntry<'tools'> => !!e);
+const sameCategory = all
+  .filter((e) => e.data.category === t.category && e.data.slug !== t.slug && !t.related.includes(e.data.slug))
+  .sort((a, b) => a.data.order - b.data.order);
+const shots = t.screenshots.map((s) => ({ ...s, img: screenshot(s.file)! })).filter((s) => s.img);
+const leadShot = t.heroImage ? shots[0] : undefined;
+const laterShots = t.heroImage ? shots.slice(1) : shots;
+const leadFull = leadShot ? await getImage({ src: leadShot.img, format: 'webp' }) : undefined;
+const commands = t.install.filter((i) => i.command);
+const quick = commands[0];
+const linkOnly = t.install.find((i) => !i.command);
+const installHref = linkOnly ? (linkOnly.verified_by.match(/https?:\/\/[^\s)]+/)?.[0] ?? t.docsUrl) : null;
+const licenseUrl = t.license ? `https://spdx.org/licenses/${t.license}.html` : undefined;
+const requirements = t.requirements?.replace(/\.+$/, '');
+const version = t.packageVersion ?? t.latestRelease?.tag;
+const shotImages = await Promise.all(
+  shots.slice(0, 3).map(async (s) => {
+    const img = await getImage({ src: s.img, width: Math.min(1600, s.img.width), format: 'webp' });
+    return { '@type': 'ImageObject', url: abs(img.src), width: img.attributes.width, height: img.attributes.height, caption: s.caption ?? s.alt };
+  }),
+);
+
+const webpage = {
+  '@type': 'WebPage',
+  '@id': `${abs(path)}#webpage`,
+  url: abs(path),
+  name: title,
+  description: t.metaDescription,
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  mainEntity: { '@id': `${abs(path)}#software` },
+  inLanguage: 'en',
+};
+const app = {
+  '@type': ['SoftwareApplication', 'SoftwareSourceCode'],
+  '@id': `${abs(path)}#software`,
+  name: t.name,
+  description: t.metaDescription,
+  url: abs(path),
+  applicationCategory: 'DeveloperApplication',
+  ...(t.platforms ? { operatingSystem: t.platforms } : {}),
+  ...(version ? { softwareVersion: version.replace(/^v/, '').replace(/\s.*$/, '') } : {}),
+  ...(licenseUrl ? { license: licenseUrl } : {}),
+  programmingLanguage: t.language,
+  codeRepository: t.repo,
+  ...(t.docsUrl ? { softwareHelp: { '@type': 'CreativeWork', url: t.docsUrl } } : {}),
+  ...(installHref ? { installUrl: installHref } : {}),
+  ...(requirements ? { softwareRequirements: plain(requirements) } : {}),
+  sameAs: [t.repo, ...(t.homeUrl ? [t.homeUrl] : []), ...(t.docsUrl ? [t.docsUrl] : [])],
+  image: abs(`/og/tools/${t.slug}.png`),
+  ...(shotImages.length ? { screenshot: shotImages } : {}),
+  keywords: [t.primaryKeyword, ...t.secondaryKeywords].join(', '),
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  isAccessibleForFree: true,
+  publisher: { '@id': `${SITE.url}/#org` },
+};
+---
+<Base
+  title={title}
+  description={t.metaDescription}
+  path={path}
+  ogImage={`/og/tools/${t.slug}.png`}
+  crumbs={[{ name: 'Tools', path: '/tools/' }, { name: t.name, path }]}
+  jsonLd={[webpage, app]}
+>
+  <article>
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">{cat.label}</p>
+        <h1>{t.name}{t.h1Sub && <><span class="visually-hidden">: </span><span class="h1-sub">{t.h1Sub}</span></>}</h1>
+        <p class="lead">{t.tagline}</p>
+        <p class="facts-strip">{[t.language, t.license ?? 'No license file', version, t.platforms].filter(Boolean).join(' · ')}</p>
+        {(t.quickInstall || quick) && (
+          <div class="quick">
+            <Command label={t.quickInstallLabel ?? `Quick install: ${quick!.label}`} command={t.quickInstall ?? quick!.command!} compact />
+          </div>
+        )}
+        <div class="actions">
+          {installHref && <a class="btn btn-primary" href={installHref}>Install {t.name}</a>}
+          {t.docsUrl && <a class:list={['btn', installHref ? 'btn-ghost' : 'btn-primary']} href={t.docsUrl}>Read the docs</a>}
+          {commands.length > 1 && <a class="btn btn-ghost" href="#install">All install options</a>}
+          <a class="btn btn-ghost" href={t.repo}>Source on GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap split section">
+      <div class="prose">
+        <details class="toc-mobile">
+          <summary>On this page</summary>
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#install">Install</a></li>
+            {t.quickstart && <li><a href="#first-run">First run</a></li>}
+            {laterShots.length > 0 && <li><a href="#screenshots">Screenshots</a></li>}
+            {related.length > 0 && <li><a href="#related">Related tools</a></li>}
+          </ul>
+        </details>
+        {leadShot && (
+          <figure>
+            <Image src={leadShot.img} alt={leadShot.alt} widths={[...new Set([480, 800, 1200].filter((w) => w < leadShot.img.width).concat(Math.min(1920, leadShot.img.width)))]} sizes="(min-width: 60rem) 46rem, calc(100vw - 2.5rem)" loading="eager" fetchpriority="high" />
+            {leadShot.caption && <figcaption>{leadShot.caption} (<a href={leadFull!.src}>full-size screenshot</a>)</figcaption>}
+          </figure>
+        )}
+        <h2 id="overview">What {t.name} is</h2>
+        {t.pitch.map((p) => <p set:html={fmt(p)} />)}
+
+        <h2 id="features">What {t.name} does</h2>
+        <ul class="features">
+          {t.features.map((f) => (
+            <li><h3>{f.title}</h3><p set:html={fmt(f.text)} /></li>
+          ))}
+        </ul>
+
+        <h2 id="install">Install {t.name}</h2>
+        {requirements && <p class="muted" set:html={`Requires ${fmt(requirements)}.`} />}
+        {commands.map((c) => <Command label={c.label} command={c.command!} />)}
+        {linkOnly && (
+          <p>
+            {t.installNote ?? 'Installers and the steps for each platform are in the install guide.'}{' '}
+            <a href={installHref!}>Open the {t.name} install guide</a>.
+          </p>
+        )}
+        {t.installNote && !linkOnly && <p class="muted">{t.installNote}</p>}
+
+        {t.quickstart && (
+          <>
+            <h2 id="first-run">First run with {t.name}</h2>
+            {t.quickstartIntro && <p class="callout">{t.quickstartIntro}</p>}
+            {t.quickstartParts
+              ? t.quickstartParts.map((q) => <Command label={q.label} command={q.code} />)
+              : <Command label={t.quickstartLabel ?? 'Example'} command={t.quickstart} />}
+            {t.quickstartNote && <p class="muted">{t.quickstartNote}</p>}
+          </>
+        )}
+
+        {laterShots.length > 0 && <h2 id="screenshots">{t.name} screenshots</h2>}
+        {laterShots.map((s) => (
+          <figure>
+            <Image src={s.img} alt={s.alt} widths={[...new Set([480, 800, 1200].filter((w) => w < s.img.width).concat(Math.min(1600, s.img.width)))]} sizes="(min-width: 60rem) 46rem, calc(100vw - 2.5rem)" loading="lazy" />
+            {s.caption && <figcaption>{s.caption}</figcaption>}
+          </figure>
+        ))}
+
+        <p>
+          {t.docsUrl
+            ? <>The full documentation is at <a href={t.docsUrl}>{t.docsUrl.replace('https://', '')}</a>, and the source is on <a href={t.repo}>GitHub</a>.</>
+            : <>The documentation and source are on <a href={t.repo}>GitHub</a>.</>}
+        </p>
+      </div>
+
+      <aside class="aside" aria-labelledby="facts">
+        <h2 id="facts">At a glance</h2>
+        <dl>
+          <dt>Language</dt><dd>{t.language}</dd>
+          <dt>License</dt><dd>{t.license ?? 'No license file'}</dd>
+          {version && (<><dt>Version</dt><dd>{version}{!t.packageVersion && t.latestRelease && <> ({t.latestRelease.date})</>}</dd></>)}
+          {t.platforms && (<><dt>Runs on</dt><dd>{t.platforms}</dd></>)}
+          {t.homeUrl && (<><dt>Home</dt><dd><a href={t.homeUrl}>{t.homeUrl.replace('https://dev.standardbeagle.com', '')}</a></dd></>)}
+          {t.docsUrl && (<><dt>Docs</dt><dd><a href={t.docsUrl}>{t.docsUrl.replace('https://dev.standardbeagle.com', '')}</a></dd></>)}
+          <dt>Source</dt><dd><a href={t.repo}>{t.repo.replace('https://github.com/', '')}</a></dd>
+        </dl>
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#install">Install</a></li>
+            {t.quickstart && <li><a href="#first-run">First run</a></li>}
+            {laterShots.length > 0 && <li><a href="#screenshots">Screenshots</a></li>}
+            {related.length > 0 && <li><a href="#related">Related tools</a></li>}
+          </ul>
+        </nav>
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <section class="wrap section" aria-labelledby="related">
+        <h2 id="related">Related tools</h2>
+        <ul class="grid">{related.map((r) => <ToolCard tool={r} />)}</ul>
+      </section>
+    )}
+    {sameCategory.length > 0 && (
+      <section class="wrap section" aria-labelledby="more">
+        <h2 id="more">More {cat.more}</h2>
+        <ul class="grid">{sameCategory.slice(0, 6).map((r) => <ToolCard tool={r} />)}</ul>
+        <p><a href="/tools/">See every Standard Beagle tool</a></p>
+      </section>
+    )}
+  </article>
+  <CopyScript />
+</Base>

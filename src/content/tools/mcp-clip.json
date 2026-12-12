@@ -1,0 +1,69 @@
+{
+  "slug": "mcp-clip",
+  "name": "MCP Clipboard Server",
+  "repo": "https://github.com/standardbeagle/mcp-clip",
+  "docsUrl": "https://dev.standardbeagle.com/mcp-clip/",
+  "license": "MIT",
+  "language": "Go",
+  "category": "mcp",
+  "tagline": "MCP server for clipboard access, including images from Windows into WSL2",
+  "metaDescription": "mcp-clip is an MCP clipboard server that lets Claude read text and images from your clipboard, including the Windows clipboard from inside WSL2 and VS Code.",
+  "primaryKeyword": "MCP clipboard server",
+  "secondaryKeywords": [
+    "paste image into Claude in WSL2",
+    "WSL2 clipboard image",
+    "Claude Code clipboard",
+    "VS Code WSL clipboard MCP"
+  ],
+  "keywordNotes": "The README targets one concrete pain: pasting images into Claude from VS Code running in WSL2 does not work. People search that symptom ('paste image WSL2 Claude') more than the generic 'MCP clipboard'.",
+  "pitch": [
+    "When Claude runs in VS Code on Windows with WSL2, pasting an image from the clipboard does not work. mcp-clip is a small MCP server that bridges to the Windows clipboard from inside WSL2, using PowerShell, so your assistant can read what you copied, images included.",
+    "Its read_clipboard tool detects text, images (PNG, JPEG, GIF, WebP, BMP) and binary data. Content over 25KB comes back in numbered chunks or as a pointer to the mcp-clip://current resource, or can be written straight to a file, and temporary files are cleaned up after a TTL.",
+    "It also runs natively on Linux, macOS and Windows."
+  ],
+  "features": [
+    {
+      "title": "WSL2 bridge to the Windows clipboard",
+      "text": "Reads the Windows clipboard, including images, from inside WSL2 through PowerShell."
+    },
+    {
+      "title": "Format detection",
+      "text": "read_clipboard handles plain text, PNG, JPEG, GIF, WebP and BMP images, and binary data as base64."
+    },
+    {
+      "title": "Large content handling",
+      "text": "Content over 25KB is returned in numbered chunks or as a resource pointer; format \"file\" or output_path writes it to disk instead."
+    },
+    {
+      "title": "mcp-clip://current resource",
+      "text": "A resource that reflects the current clipboard content, readable by the client directly."
+    },
+    {
+      "title": "Temp file cleanup",
+      "text": "Temporary files expire after a TTL (default 1h, set with MCP_CLEANUP_TTL); MCP_DEBUG=1 turns on debug logging."
+    }
+  ],
+  "install": [
+    {
+      "label": "Go",
+      "command": "go install github.com/standardbeagle/mcp-clip@latest",
+      "verified_by": "README Go Installation; go.mod module github.com/standardbeagle/mcp-clip with main.go at repo root; tag v1.0.0 exists"
+    },
+    {
+      "label": "Build from source",
+      "command": "git clone https://github.com/standardbeagle/mcp-clip.git\ncd mcp-clip\ngo build -o mcp-clip",
+      "verified_by": "README Manual Installation"
+    }
+  ],
+  "quickstart": "{\n  \"mcpServers\": {\n    \"clipboard\": {\n      \"command\": \"mcp-clip\",\n      \"args\": []\n    }\n  }\n}",
+  "requirements": "Go 1.24+ to build; in WSL2, Windows PowerShell reachable from the WSL2 shell",
+  "screenshots": [],
+  "latestRelease": null,
+  "related": [],
+  "cautions": "npm install omitted: @standardbeagle/mcp-clip exists (0.1.0, last published 2025-07-05) and the README recommends it, but its postinstall downloads a binary from GitHub releases/latest and the repo has no GitHub releases, so it falls back to 'go build -o <path> github.com/standardbeagle/mcp-clip@latest', which is not a valid go build invocation; the npm route likely fails or needs Go anyway. Not tested by running it. No GitHub releases; only tag v1.0.0 (commit 2025-07-05) while npm says 0.1.0, so latestRelease is null. Left out unverifiable performance claims ('high-performance', 'lock-free', 'race-condition free under all loads', 'zero race conditions'). README says the server does not push resource-updated notifications, so 'background monitoring' is described only as keeping the resource current. The VS Code config key 'claude-dev.mcpServers' in the README is for the Cline (claude-dev) extension, not Claude Code; left out. The troubleshooting tip 'sudo apt install powershell' installs PowerShell 7 for Linux, not Windows PowerShell; left out. README badge says Go 1.24+, go.mod says 1.24.2 (consistent).",
+  "order": 12,
+  "featured": false,
+  "title": "mcp-clip: an MCP clipboard server for Windows and WSL2",
+  "h1Sub": "MCP clipboard server for Windows and WSL2",
+  "platforms": "Windows, Linux (WSL2)"
+}

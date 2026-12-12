@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { fmtDate } from '../../lib/site';
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base
+  title="Changelog: releases and news from Standard Beagle"
+  description="Release notes and announcements for Standard Beagle's open-source developer tools, starting with the public release of BeagleTerm's source code."
+  path="/blog/"
+  ogImage="/og/blog.png"
+  crumbs={[{ name: 'Changelog', path: '/blog/' }]}
+>
+  <header class="hero"><div class="wrap">
+    <h1>Changelog</h1>
+    <p class="lead">Releases and announcements. Subscribe with <a href="/blog/rss.xml">RSS</a>.</p>
+  </div></header>
+  <div class="wrap section">
+    <ul class="grid">
+      {posts.map((p) => (
+        <li class="card">
+          <h2 style="margin:0;font-size:1.1rem"><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
+          <p>{p.data.description}</p>
+          <p class="post-meta"><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time></p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

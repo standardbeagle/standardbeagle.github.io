@@ -1,0 +1,103 @@
+{
+  "slug": "slop-mcp",
+  "name": "slop-mcp",
+  "repo": "https://github.com/standardbeagle/slop-mcp",
+  "docsUrl": "https://dev.standardbeagle.com/slop-mcp/",
+  "license": "MIT",
+  "language": "Go",
+  "category": "mcp",
+  "tagline": "MCP orchestrator: connect many MCP servers, expose only 8 meta-tools",
+  "metaDescription": "slop-mcp is an MCP orchestrator: connect dozens of MCP servers while your agent sees only 8 meta-tools, so tool definitions stop filling the context window.",
+  "primaryKeyword": "MCP orchestrator",
+  "secondaryKeywords": [
+    "MCP context window bloat",
+    "MCP server aggregator",
+    "MCP gateway",
+    "too many MCP tools",
+    "MCP tool search"
+  ],
+  "keywordNotes": "The problem developers search for is too many MCP tool definitions eating context; aggregator/gateway/proxy are the competing phrasings for this category. The README cites Anthropic's 'Code Execution with MCP' article for the same problem.",
+  "pitch": [
+    "Every MCP server you connect loads its tool definitions into your agent's context up front. slop-mcp sits between your agent and your MCP servers and exposes just 8 meta-tools, however many servers are connected. The agent finds tools with search_tools and runs them with execute_tool.",
+    "Servers connect asynchronously in the background, so slop-mcp is ready to serve at once and tools appear as their servers come online. Tools are indexed locally for fuzzy search with no network calls. run_slop executes SLOP scripts that chain calls across MCPs and keep intermediate data out of the model's context.",
+    "Configuration is KDL at user, project and local scope, and it can import existing Claude Desktop and Claude Code configs. You can also rewrite any MCP's tool descriptions to shorter ones, or wrap a tool in a smaller custom tool, and share those customizations as JSON packs."
+  ],
+  "features": [
+    {
+      "title": "Constant context cost",
+      "text": "Your agent sees 8 meta-tools (search_tools, execute_tool, get_metadata, run_slop, manage_mcps, auth_mcp, slop_reference, slop_help) no matter how many MCPs are connected."
+    },
+    {
+      "title": "Async startup and local tool index",
+      "text": "MCP servers connect in the background; their tools are indexed locally for fuzzy search by name or description, filterable by MCP."
+    },
+    {
+      "title": "Script execution across MCPs",
+      "text": "run_slop executes SLOP scripts that call tools on several MCPs and process intermediate results without passing them back through the model."
+    },
+    {
+      "title": "Rewrite any MCP's metadata",
+      "text": "Replace verbose tool descriptions, document hardcoded parameter values, or wrap a tool in a custom SLOP tool with a minimal schema; export customizations as portable JSON packs."
+    },
+    {
+      "title": "KDL config with three scopes",
+      "text": "User, project (git-tracked) and local (git-ignored) config files, with import of Claude Desktop and Claude Code settings; stdio, SSE and HTTP transports, OAuth via auth_mcp."
+    },
+    {
+      "title": "Event monitoring",
+      "text": "slop-mcp monitor streams events into Claude Code's Monitor tool; slop-mcp message sends them from git hooks, builds, CI or cron."
+    }
+  ],
+  "install": [
+    {
+      "label": "npx (no install)",
+      "command": "npx @standardbeagle/slop-mcp",
+      "verified_by": "README Quick Start; npm view @standardbeagle/slop-mcp -> 0.15.0 (matches GitHub release v0.15.0)"
+    },
+    {
+      "label": "npm",
+      "command": "npm install -g @standardbeagle/slop-mcp",
+      "verified_by": "README Quick Start; npm view @standardbeagle/slop-mcp name version"
+    },
+    {
+      "label": "uvx",
+      "command": "uvx slop-mcp",
+      "verified_by": "README Quick Start; PyPI JSON API reports slop-mcp 0.15.0"
+    },
+    {
+      "label": "pip",
+      "command": "pip install slop-mcp",
+      "verified_by": "README Quick Start; PyPI JSON API reports slop-mcp 0.15.0"
+    },
+    {
+      "label": "Go",
+      "command": "go install github.com/standardbeagle/slop-mcp/cmd/slop-mcp@latest",
+      "verified_by": "README 'From Source'; go.mod module github.com/standardbeagle/slop-mcp, cmd/slop-mcp/main.go exists, tag v0.15.0"
+    }
+  ],
+  "quickstart": "# run as an MCP server over stdio\nslop-mcp serve\n\n# or over HTTP\nslop-mcp serve --port 8080",
+  "requirements": null,
+  "screenshots": [
+    {
+      "file": "slop-mcp-1.png",
+      "source": "https://github.com/standardbeagle/slop-mcp/blob/main/demo/monitor-demo.gif",
+      "alt": "Terminal showing slop-mcp monitor receiving commit, lint, build, test and deploy messages sent with slop-mcp message, including a failed test and an error-rate alert",
+      "caption": "slop-mcp monitor collecting events from hooks, builds and CI"
+    }
+  ],
+  "latestRelease": {
+    "tag": "v0.15.0",
+    "date": "2026-09-05"
+  },
+  "related": [
+    "slop",
+    "standardbeagle-tools",
+    "caveman-mcp",
+    "agnt"
+  ],
+  "cautions": "The '50 MCPs x 20 tools = 1000 definitions' and '420-token -> 30-token' figures are illustrative examples in the README, not measurements; left out of features. The GitHub repo homepage field points at standardbeagle.github.io/slop-mcp while the README links dev.standardbeagle.com/slop-mcp/ (which answers 200); used the latter. README's example filesystem package '@anthropic/mcp-filesystem' was kept only in the quickstart as quoted; it was not verified to exist on npm. The 'caveman your MCPs' customization feature shares a name with caveman-mcp but the README does not link them; caveman-mcp in related is an inferred pairing, drop if strict. The Claude Code plugin for slop-mcp exists in standardbeagle-tools' marketplace, but the README gives no install command, so none is listed.",
+  "order": 3,
+  "featured": true,
+  "h1Sub": "MCP orchestrator for many servers, few tools",
+  "platforms": "Windows, Linux, macOS"
+}

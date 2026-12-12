@@ -1,0 +1,73 @@
+{
+  "slug": "caveman-mcp",
+  "name": "Caveman MCP",
+  "repo": "https://github.com/standardbeagle/caveman-mcp",
+  "docsUrl": "https://dev.standardbeagle.com/caveman-mcp/",
+  "license": null,
+  "language": "Go",
+  "category": "mcp",
+  "tagline": "MCP server that compresses pages, files, diffs and logs for your agent",
+  "metaDescription": "Caveman MCP is an MCP server for context compression: web pages, files, git diffs and logs, cut down by filler removal and an LLM pass. Code blocks survive.",
+  "primaryKeyword": "MCP server for context compression",
+  "secondaryKeywords": [
+    "compress web pages for LLM",
+    "summarize git diff MCP",
+    "log compression for AI agents",
+    "reduce LLM token usage",
+    "YouTube transcript MCP"
+  ],
+  "keywordNotes": "Developers look for ways to cut tokens when an agent reads pages, diffs and logs; 'context compression' and 'reduce token usage' are the common phrasings. The Wenyan (classical Chinese) method is unusual enough to mention in copy but is not what people search for.",
+  "pitch": [
+    "Caveman MCP gives your agent five tools that fetch or read content and hand back a compressed version: a web page, a local file, a git diff or log, an error log, or raw text. Compression is two passes: a mechanical pass drops articles and filler words while keeping code blocks, URLs, identifiers and numbers, then an LLM pass rewrites the rest into terse classical Chinese (Wenyan).",
+    "URLs are routed to extractors by pattern: YouTube transcripts, GitHub repos and PRs, arXiv abstracts, top Hacker News and Reddit comments, RSS feeds, and an HTML-to-markdown pipeline for everything else. Files are handled by type, from PDFs and slides to images and audio.",
+    "It works with any OpenAI-compatible endpoint, such as OpenRouter or MiniMax, and runs over stdio."
+  ],
+  "features": [
+    {
+      "title": "condense_url with smart routing",
+      "text": "Fetches a URL and picks an extractor by pattern: YouTube captions, GitHub README and file tree, PR diff, arXiv abstract, top 20 HN or Reddit comments, RSS items, or generic HTML."
+    },
+    {
+      "title": "condense_file for many formats",
+      "text": "Reads local files: images via a vision LLM, audio via Whisper, PPTX slide text and notes, XLSX/CSV column stats, PDF, DOCX, Markdown and HTML."
+    },
+    {
+      "title": "condense_git",
+      "text": "Auto-detects a unified diff, git log, git blame or GitHub PR URL and summarizes it per file, by topic or by authorship."
+    },
+    {
+      "title": "condense_log",
+      "text": "Detects Go, Python, JS, Java or Rust stack traces, strips stdlib frames, deduplicates repeated errors with a count, and keeps exception type, message and file:line exact."
+    },
+    {
+      "title": "Two-pass compression",
+      "text": "Mechanical filler removal, then an LLM pass whose pressure varies by structure (headings lightly, body fully, nav and ads dropped); results report original and compressed character counts."
+    }
+  ],
+  "install": [
+    {
+      "label": "MCP config (npx)",
+      "command": "{\n  \"mcpServers\": {\n    \"caveman\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@standardbeagle/caveman-mcp\"],\n      \"env\": { \"LLM_API_KEY\": \"<your key>\" }\n    }\n  }\n}",
+      "verified_by": "README Setup (Claude Code); npm view @standardbeagle/caveman-mcp -> 0.1.1 (matches GitHub release v0.1.1, which ships prebuilt binaries)"
+    },
+    {
+      "label": "Go",
+      "command": "go install github.com/standardbeagle/caveman-mcp@latest",
+      "verified_by": "README 'Go install'; go.mod module github.com/standardbeagle/caveman-mcp with main.go at repo root, tag v0.1.1"
+    }
+  ],
+  "quickstart": "{\"name\": \"condense_url\", \"arguments\": {\"url\": \"https://modelcontextprotocol.io/introduction\"}}",
+  "requirements": "An API key for an OpenAI-compatible LLM endpoint (LLM_API_KEY); optional yt-dlp for YouTube videos without captions",
+  "screenshots": [],
+  "latestRelease": {
+    "tag": "v0.1.1",
+    "date": "2026-06-25"
+  },
+  "related": [
+    "slop-mcp"
+  ],
+  "cautions": "No LICENSE file in the repo and GitHub reports none, so license is null. The README's 'Typical ratios: 65-80% of original' is unmeasured here and its one example (77.1%) is a single sample, so no compression figure is used. The README's caveman-speak voice ('Me Smash Text') was not carried into the copy. The repo homepage field points at standardbeagle.github.io/caveman-mcp, while dev.standardbeagle.com/caveman-mcp/ answers 200 with the project page; used the latter. 'related: slop-mcp' is inferred (both MCP servers; slop-mcp's README has a 'Caveman your MCPs' section but does not link this repo); drop if strict. Note compressed output is classical Chinese text, which readers should know before use.",
+  "order": 10,
+  "featured": false,
+  "h1Sub": "MCP server for context compression"
+}

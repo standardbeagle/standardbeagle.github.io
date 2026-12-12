@@ -1,0 +1,112 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ToolCard from '../components/ToolCard.astro';
+import { CATEGORIES, CATEGORY_ORDER, fmtDate } from '../lib/site';
+import { fmt } from '../lib/fmt';
+import { Image, getImage } from 'astro:assets';
+import { screenshot } from '../lib/screens';
+
+const tools = (await getCollection('tools')).sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
+const flagship = tools.find((t) => t.data.slug === 'beagle-term')!;
+const f = flagship.data;
+const flagShot = f.screenshots.map((x) => ({ ...x, img: screenshot(x.file) })).find((x) => x.img);
+const flagFull = flagShot ? await getImage({ src: flagShot.img!, format: 'webp' }) : undefined;
+const featured = tools.filter((t) => t.data.featured && t.data.slug !== 'beagle-term');
+// The hero's terminal panel: each featured tool's first verified one-line install command, verbatim.
+const panel = featured
+  .map((t) => ({ slug: t.data.slug, name: t.data.name, cmd: t.data.install.find((i) => i.command && !/update/i.test(i.label) && !i.command.includes('\n') && !i.command.startsWith('{') && i.command.length <= 46)?.command }))
+  .filter((x) => x.cmd)
+  .slice(0, 4);
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: tools.filter((t) => t.data.category === c) })).filter((g) => g.tools.length);
+---
+<Base
+  title="Standard Beagle: developer tools for AI coding agents and MCP"
+  description="Standard Beagle tools for AI coding agents: BeagleTerm, a terminal whose sessions survive the window, plus MCP servers, code search and database APIs."
+  path="/"
+  ogImage="/og/home.png"
+>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Developer tools, source on GitHub</p>
+        <h1>Tools for developers who work alongside AI coding agents</h1>
+        <p class="lead">
+          A terminal that keeps your sessions when the window closes. MCP servers that show your agent the live
+          page in your browser, search your code, and keep dozens of tool definitions out of its context window.
+          APIs over the databases you already run. Source for every tool is on GitHub.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/tools/">Browse the tools</a>
+          <a class="btn btn-ghost" href="https://dev.standardbeagle.com/beagle-term/guide/install/">Install BeagleTerm</a>
+        </div>
+      </div>
+      <figure class="crt" aria-labelledby="crt-cap">
+        <div class="crt-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <ul class="crt-lines">
+          {panel.map((p) => (
+            <li><a href={`/tools/${p.slug}/#install`}><span class="visually-hidden">Install {p.name}: </span><span class="crt-comment" aria-hidden="true"># {p.name}</span><code class:list={[{ ps: /^[A-Z][a-z]+-[A-Z]/.test(p.cmd!) }]}>{p.cmd}</code><span class="crt-go" aria-hidden="true">Install &rarr;</span></a></li>
+          ))}
+        </ul>
+        <figcaption id="crt-cap" class="visually-hidden">Install commands for {panel.map((p) => p.name).join(', ')}; each links to the tool's install section.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section class="wrap section" aria-labelledby="flagship">
+    <div class={flagShot ? 'flagship-grid' : undefined}>
+    <div class="prose">
+      <p class="eyebrow">Flagship</p>
+      <h2 id="flagship" style="margin-top:0">{f.name}: {f.tagline.charAt(0).toLowerCase() + f.tagline.slice(1)}</h2>
+      <p>{f.pitch[0]}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://dev.standardbeagle.com/beagle-term/">Visit the BeagleTerm site</a>
+        {f.docsUrl && <a class="btn btn-ghost" href={f.docsUrl}>Read the guide</a>}
+        </div>
+      <p><a href="/tools/beagle-term/">BeagleTerm at a glance</a>: features, platforms and related tools on one page.</p>
+    </div>
+    {flagShot && (
+      <figure class="flagship-shot">
+        <Image src={flagShot.img!} alt={flagShot.alt} widths={[480, 800, 1200, 1600, 1920].filter((w) => w <= flagShot.img!.width)} sizes="(min-width: 74rem) 70rem, calc(100vw - 2.5rem)" loading="lazy" />
+        {flagShot.caption && <figcaption>{flagShot.caption} (<a href={flagFull!.src}>full-size screenshot</a>)</figcaption>}
+      </figure>
+    )}
+    </div>
+    <ul class="features two" aria-label="BeagleTerm highlights" style="margin-top:2rem">
+      {f.features.slice(0, 4).map((x) => <li><h3>{x.title}</h3><p set:html={fmt(x.text)} /></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="popular">
+    <h2 id="popular" style="margin-top:0">Featured tools</h2>
+    <ul class="grid">{featured.map((t) => <ToolCard tool={t} showInstall />)}</ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="all">
+    <h2 id="all" style="margin-top:0">Every tool, by what it is for</h2>
+    {groups.map((g) => (
+      <>
+        <h3 class="eyebrow" style="margin-top:2rem">{g.label}</h3>
+        <ul class="linklist">
+          {g.tools.map((t) => <li><a href={`/tools/${t.data.slug}/`}>{t.data.name}</a></li>)}
+        </ul>
+      </>
+    ))}
+  </section>
+
+  {posts.length > 0 && (
+    <section class="wrap section" aria-labelledby="news">
+      <h2 id="news" style="margin-top:0">From the changelog</h2>
+      <ul class="grid" style={posts.length < 2 ? "max-width:46rem;grid-template-columns:1fr" : undefined}>
+        {posts.map((p) => (
+          <li class="card">
+            <h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
+            <p>{p.data.description}</p>
+            <p class="post-meta"><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>

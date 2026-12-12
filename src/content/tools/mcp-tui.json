@@ -1,0 +1,103 @@
+{
+  "slug": "mcp-tui",
+  "name": "MCP-TUI",
+  "repo": "https://github.com/standardbeagle/mcp-tui",
+  "docsUrl": "https://dev.standardbeagle.com/mcp-tui/",
+  "license": "MIT",
+  "language": "Go",
+  "category": "mcp",
+  "tagline": "Test, debug and automate MCP servers from your terminal",
+  "metaDescription": "mcp-tui is a terminal UI and CLI for testing MCP servers: run tools from schema-built forms, see why connections fail, and run conformance checks in CI.",
+  "primaryKeyword": "MCP server testing tool",
+  "secondaryKeywords": [
+    "MCP inspector terminal",
+    "debug MCP server",
+    "MCP conformance test",
+    "MCP CLI client",
+    "test MCP tools in CI"
+  ],
+  "keywordNotes": "People debugging a server reach for 'MCP inspector' (the reference tool is a browser app) or search 'how to test an MCP server'; mcp-tui is the terminal and CI answer to the same need. Conformance and CI phrasing comes from the README's verify/conform commands.",
+  "pitch": [
+    "mcp-tui connects to a Model Context Protocol server over stdio, streamable HTTP or SSE, lists what it offers, and runs any tool from a form built from that tool's input schema. Every call you make in the TUI can be copied as the equivalent CLI command, and a whole session can be exported as a replay script.",
+    "When a connection fails it reports the cause instead of a timeout: the HTTP status, the stray line a stdio server printed to stdout, the handshake step the server skipped, a missing OAuth sign-in, and the flag that fixes it.",
+    "For CI, the CLI prints JSON for jq, refuses arguments that break a tool's schema, exits non-zero on tool errors with --strict-errors, and mcp-tui conform writes a JUnit report of protocol scenarios and security probes."
+  ],
+  "features": [
+    {
+      "title": "Schema-built tool forms",
+      "text": "Run any tool from a form generated from its input schema, then press c to copy the same call as a CLI command."
+    },
+    {
+      "title": "Connection failures named",
+      "text": "Wrong path, wrong transport, a stdio server logging to stdout, an ignored server/discover or a missing OAuth sign-in are each reported with cause and fix."
+    },
+    {
+      "title": "From manual check to CI",
+      "text": "Ctrl+E exports a session as a replay script; the CLI emits JSON and fails on schema-violating arguments or, with --strict-errors, on tool errors."
+    },
+    {
+      "title": "Conformance and security probes",
+      "text": "verify checks origin and DNS-rebinding protection, content types, tool names and list order; conform runs every protocol scenario and writes JUnit XML."
+    },
+    {
+      "title": "Broad protocol coverage",
+      "text": "Tools, resources, prompts, completion, progress, logs, tasks and subscriptions, plus elicitation, sampling and roots; MCP 2026-07-28 and earlier, pinnable with --protocol-version."
+    },
+    {
+      "title": "OAuth and wire-level debugging",
+      "text": "Client credentials, PKCE, dynamic registration and a token cache; every JSON-RPC message, HTTP timing and OAuth step is visible with credentials masked."
+    }
+  ],
+  "install": [
+    {
+      "label": "npm",
+      "command": "npm install -g @standardbeagle/mcp-tui",
+      "verified_by": "Documented in README Install; npm view @standardbeagle/mcp-tui returns version 0.11.0."
+    },
+    {
+      "label": "Go",
+      "command": "go install github.com/standardbeagle/mcp-tui@latest",
+      "verified_by": "Documented in README Install; go.mod module line is github.com/standardbeagle/mcp-tui; proxy.golang.org @latest resolves v0.11.0 (tag refs/tags/v0.11.0)."
+    }
+  ],
+  "quickstart": "mcp-tui --url http://localhost:8080/mcp                 # TUI\nmcp-tui --cmd node --args server.js                     # a stdio server\nmcp-tui --url http://localhost:8080/mcp tool list       # CLI\nmcp-tui verify http://localhost:8080/mcp                # spec and security probes",
+  "requirements": "Go 1.26+ to build with go install (go.mod); or Node.js for the npm package",
+  "screenshots": [
+    {
+      "file": "mcp-tui-1.png",
+      "source": "https://raw.githubusercontent.com/standardbeagle/mcp-tui/main/site/src/assets/recordings/verify-a-tool.webp",
+      "alt": "mcp-tui terminal session connecting to an MCP server, filling in a form generated from the search_tickets tool's input schema, and showing the equivalent CLI command",
+      "caption": "Run a tool from its schema and copy the CLI call"
+    },
+    {
+      "file": "mcp-tui-2.png",
+      "source": "https://raw.githubusercontent.com/standardbeagle/mcp-tui/main/site/src/assets/recordings/handshake-errors.webp",
+      "alt": "mcp-tui failing to connect over SSE: the server answered HTTP 400, and mcp-tui suggests the URL is a streamable HTTP endpoint and to retry with --transport http",
+      "caption": "A failed connection, reported with its cause and the flag that fixes it"
+    },
+    {
+      "file": "mcp-tui-3.png",
+      "source": "https://raw.githubusercontent.com/standardbeagle/mcp-tui/main/site/src/assets/recordings/cli-to-ci.webp",
+      "alt": "mcp-tui's tool browser connected to an MCP server, listing seven tools with read-only, destructive and idempotent annotations, and a confirmation that the session was exported as a JSON file and a replay script",
+      "caption": "Browse a server's tools; Ctrl+E exports the session as a replay script"
+    }
+  ],
+  "latestRelease": {
+    "tag": "v0.11.0",
+    "date": "2026-11-27"
+  },
+  "related": [
+    "agnt",
+    "slop-mcp",
+    "lci",
+    "dart-query",
+    "mcp-clip",
+    "caveman-mcp"
+  ],
+  "cautions": "The GitHub repo's homepage field still points to https://standardbeagle.github.io/mcp-tui/ while the README links https://dev.standardbeagle.com/mcp-tui/ (both answer 200); the dev.standardbeagle.com URL is used. Screenshots are animated WebP recordings (959x539) from the README; a generator wanting stills should take the first frame. The npm package's Node.js version requirement was not checked. 'related' lists Standard Beagle MCP servers as things mcp-tui can test; no README cross-links them.",
+  "order": 5,
+  "featured": true,
+  "h1Sub": "MCP server testing tool for the terminal and CI",
+  "platforms": "Windows, Linux, macOS",
+  "title": "MCP-TUI: MCP server testing tool for the terminal and CI"
+}
