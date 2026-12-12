@@ -63,9 +63,10 @@ const current = (p: string) => (path === p ? 'page' : p !== '/' && path.startsWi
       ? <meta name="robots" content="noindex, follow" />
       : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
     {SITE.googleNoindex && <meta name="googlebot" content="noindex, follow" />}
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#070b08" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f6faf7" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#00ac91" />
+    <link rel="preload" href="/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -100,6 +101,7 @@ const current = (p: string) => (path === p ? 'page' : p !== '/' && path.startsWi
         <a class="brand" href="/" aria-label="Standard Beagle developer tools, home"><Logo /></a>
         <nav aria-label="Main">
           <ul>
+            <li><a href="https://dev.standardbeagle.com/beagle-term/">BeagleTerm</a></li>
             <li><a href="/tools/" aria-current={current('/tools/')}>Tools</a></li>
             <li><a href="/blog/" aria-current={current('/blog/')}>Changelog</a></li>
             <li><a href={SITE.github} rel="me">GitHub</a></li>
@@ -124,6 +126,8 @@ const current = (p: string) => (path === p ? 'page' : p !== '/' && path.startsWi
       <div class="wrap foot">
         <p>Standard Beagle builds developer tools in the open. Source, issues and releases are on <a href={SITE.github}>GitHub</a>.</p>
         <ul>
+          <li><a href="https://dev.standardbeagle.com/beagle-term/">BeagleTerm</a></li>
+          <li><a href="https://dev.standardbeagle.com/beagle-term/guide/">BeagleTerm guide</a></li>
           <li><a href="/tools/">All tools</a></li>
           <li><a href="/blog/">Changelog</a></li>
           <li><a href="/blog/rss.xml">RSS</a></li>

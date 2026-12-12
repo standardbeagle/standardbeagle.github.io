@@ -36,7 +36,7 @@ for (const file of pages) {
   if (desc && (desc.length < 70 || desc.length > 170)) problems.push(`${rel}: description is ${desc.length} chars`);
   const noindex = /<meta name="robots" content="noindex/.test(html);
   if (!noindex && !/<link rel="canonical" href="https:\/\/dev\.standardbeagle\.com\//.test(html)) problems.push(`${rel}: no canonical`);
-  for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt="[^"]+"/.test(m[0])) problems.push(`${rel}: img without alt: ${m[0].slice(0, 80)}`);
+  for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt="/.test(m[0])) problems.push(`${rel}: img without alt: ${m[0].slice(0, 80)}`);
   for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
     const href = m[1];
     if (projectPrefixes.some((p) => href.startsWith(p))) continue;

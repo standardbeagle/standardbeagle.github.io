@@ -56,8 +56,9 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
       <h2 id="flagship" style="margin-top:0">{f.name}: {f.tagline.charAt(0).toLowerCase() + f.tagline.slice(1)}</h2>
       <p>{f.pitch[0]}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="/tools/beagle-term/">What BeagleTerm does</a>
+        <a class="btn btn-primary" href="https://dev.standardbeagle.com/beagle-term/">Visit the BeagleTerm site</a>
         {f.docsUrl && <a class="btn btn-ghost" href={f.docsUrl}>Read the guide</a>}
+        <a class="btn btn-ghost" href="/tools/beagle-term/">BeagleTerm at a glance</a>
       </div>
     </div>
     <ul class="features two" aria-label="BeagleTerm highlights" style="margin-top:2rem">

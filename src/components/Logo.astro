@@ -1,9 +1,7 @@
 ---
 import { SITE } from '../lib/site';
-// The logo slot. Files under public/brand/ are the only thing to replace when the brand set lands:
-// lockup.svg (dark backgrounds) and lockup-light.svg (light scheme).
+// The approved green-glow SB mark (public/brand/mark.svg) on its tube, with the wordmark in the
+// brand's uppercase Montserrat, the way standardbeagle.com pairs its mark and name.
 ---
-<picture>
-  <source srcset={SITE.logo.lockupLight} media="(prefers-color-scheme: light)" />
-  <img class="logo" src={SITE.logo.lockup} alt="Standard Beagle" width="163" height="40" />
-</picture>
+<span class="brand-tile"><img src={SITE.logo.mark} alt="" width="40" height="37" /></span>
+<span class="brand-word">Standard Beagle<small>Developer tools</small></span>
