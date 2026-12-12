@@ -57,5 +57,5 @@ brand set is a file replacement.
 
 ## Google
 
-The host carries a googlebot-only `noindex` (added 2026-09-25 after Google froze the host). Build with
-`GOOGLE_NOINDEX=0` to remove it.
+The googlebot-only `noindex` added on 2026-09-25 (after Google froze the host) is lifted: Google may
+index the site. Build with `GOOGLE_NOINDEX=1` to put it back.

@@ -2,10 +2,10 @@ export const SITE = {
   url: 'https://dev.standardbeagle.com',
   name: 'Standard Beagle',
   github: 'https://github.com/standardbeagle',
-  // Google froze this host on 2026-08-18 and it was withdrawn from Google with a googlebot-only
-  // noindex (2026-09-25), keeping it in Bing and the other engines. The rebuild keeps that decision:
-  // set GOOGLE_NOINDEX=0 at build time to let Google index the host again.
-  googleNoindex: (import.meta.env.GOOGLE_NOINDEX ?? process.env.GOOGLE_NOINDEX ?? '1') !== '0',
+  // A googlebot-only noindex (2026-09-25, after Google froze the host on 2026-08-18) withdrew the
+  // host from Google. The rebuild lifts it (decided 2026-12-12): Google may index the site again.
+  // GOOGLE_NOINDEX=1 at build time puts the googlebot noindex back.
+  googleNoindex: (import.meta.env.GOOGLE_NOINDEX ?? process.env.GOOGLE_NOINDEX ?? '0') === '1',
   // Brand assets: one place, so the new logo set drops in by replacing files under public/brand/.
   logo: {
     lockup: '/brand/lockup.svg',
