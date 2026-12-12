@@ -98,5 +98,6 @@
   "order": 5,
   "featured": true,
   "h1Sub": "MCP server testing tool for the terminal and CI",
-  "platforms": "Windows, Linux, macOS"
+  "platforms": "Windows, Linux, macOS",
+  "title": "MCP-TUI: MCP server testing tool for the terminal and CI"
 }

@@ -56,7 +56,7 @@
     }
   ],
   "quickstart": "# a session on your default WSL distro\n/wsl\n# a session on an SSH host\n/workspace user@host\n# bash first, PowerShell objects kept: renders a table\nls -la | Select-Object -First 5",
-  "requirements": "Windows 11 x64 (self-updating installer) or Linux x64 (.NET 10 runtime, WebKitGTK 4.1); macOS is an unsigned preview. Remote hosts: Linux x64",
+  "requirements": "Windows 11 x64 (self-updating installer) or Linux x64 (.NET 10 runtime, WebKitGTK 4.1); macOS: an unsigned, untested preview with no build in this beta. Remote hosts: Linux x64",
   "screenshots": [
     {
       "file": "beagle-term-window.png",

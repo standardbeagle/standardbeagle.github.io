@@ -46,7 +46,7 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
         <div class="crt-bar" aria-hidden="true"><span></span><span></span><span></span></div>
         <ul class="crt-lines">
           {panel.map((p) => (
-            <li><a href={`/tools/${p.slug}/#install`}><span class="crt-comment"># {p.name}</span><code class:list={[{ ps: /^[A-Z][a-z]+-[A-Z]/.test(p.cmd!) }]}>{p.cmd}</code><span class="crt-go" aria-hidden="true">Install &rarr;</span></a></li>
+            <li><a href={`/tools/${p.slug}/#install`}><span class="visually-hidden">Install {p.name}: </span><span class="crt-comment" aria-hidden="true"># {p.name}</span><code class:list={[{ ps: /^[A-Z][a-z]+-[A-Z]/.test(p.cmd!) }]}>{p.cmd}</code><span class="crt-go" aria-hidden="true">Install &rarr;</span></a></li>
           ))}
         </ul>
         <figcaption id="crt-cap" class="visually-hidden">Install commands for {panel.map((p) => p.name).join(', ')}; each links to the tool's install section.</figcaption>

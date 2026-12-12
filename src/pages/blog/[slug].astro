@@ -28,8 +28,8 @@ const article = {
   author: { '@id': `${SITE.url}/#org` },
   publisher: { '@id': `${SITE.url}/#org` },
   // Self-contained nodes: the @id matches the tool page's, and the name and url make sense on their own.
-  about: mentioned.slice(0, 1).map((t) => ({ '@type': 'SoftwareApplication', '@id': `${abs(`/tools/${t!.data.slug}/`)}#software`, name: t!.data.name, url: abs(`/tools/${t!.data.slug}/`) })),
-  mentions: mentioned.slice(1).map((t) => ({ '@type': 'SoftwareApplication', '@id': `${abs(`/tools/${t!.data.slug}/`)}#software`, name: t!.data.name, url: abs(`/tools/${t!.data.slug}/`) })),
+  about: mentioned.slice(0, 1).map((t) => ({ '@type': 'SoftwareApplication', '@id': `${abs(`/tools/${t!.data.slug}/`)}#software`, name: t!.data.name, url: abs(`/tools/${t!.data.slug}/`), applicationCategory: 'DeveloperApplication', ...(t!.data.platforms ? { operatingSystem: t!.data.platforms } : {}) })),
+  mentions: mentioned.slice(1).map((t) => ({ '@type': 'SoftwareApplication', '@id': `${abs(`/tools/${t!.data.slug}/`)}#software`, name: t!.data.name, url: abs(`/tools/${t!.data.slug}/`), applicationCategory: 'DeveloperApplication', ...(t!.data.platforms ? { operatingSystem: t!.data.platforms } : {}) })),
 };
 ---
 <Base title={post.data.title} description={post.data.description} path={path} ogImage={`/og/blog/${post.id}.png`} ogType="article"

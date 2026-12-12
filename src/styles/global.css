@@ -191,8 +191,8 @@ pre.code { background: #071c17; color: #e9f5ef; border: 1px solid var(--border);
 .crt { box-shadow: 0 18px 40px rgb(8 49 42 / 0.25); }
 
 .cmd .copy, .linklist a { border-color: var(--control-border); }
-.site-footer a { display: inline-block; padding: 0.35rem 0; }
-.cmd pre code.shell { white-space: pre-wrap; overflow-wrap: anywhere; }
+.site-footer li a { display: inline-block; padding: 0.35rem 0; }
+.cmd pre code.shell { white-space: pre-wrap; overflow-wrap: break-word; }
 .card-links { list-style: none; margin: 0.5rem 0 0; padding: 0.6rem 0 0; display: flex; gap: 0.5rem; border-top: 1px solid var(--border); position: relative; z-index: 1; }
 .card-links a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 36px; padding: 0.2rem 0.75rem; border: 1px solid var(--control-border);
   border-radius: 4px; font-family: var(--sans); font-weight: 700; font-size: 0.9rem; text-decoration: none; color: var(--forest); background: #fff; }
@@ -221,7 +221,8 @@ pre.code { background: #071c17; color: #e9f5ef; border: 1px solid var(--border);
 .crt-lines .crt-go { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: #a8c9bd; font-size: 0.85rem; white-space: nowrap; }
 .crt-lines a:hover .crt-go, .crt-lines a:focus-visible .crt-go { color: #5dff94; }
 .crt-lines code::before { user-select: none; }
-.cmd pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.cmd pre code { white-space: pre-wrap; overflow-wrap: break-word; }
 .callout { background: var(--surface-2); border-left: 4px solid var(--orange); padding: 0.75rem 1rem; border-radius: 0 4px 4px 0; }
 /* A section with one card: a single readable column, not one card beside two empty ones. */
 .grid:has(> :only-child) { grid-template-columns: minmax(0, 40rem); }
+article > header .actions { margin-bottom: 2rem; }

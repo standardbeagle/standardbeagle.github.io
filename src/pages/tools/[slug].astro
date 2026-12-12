@@ -121,7 +121,7 @@ const app = {
         </details>
         {leadShot && (
           <figure>
-            <Image src={leadShot.img} alt={leadShot.alt} widths={[...new Set([480, 800, 1200].filter((w) => w < leadShot.img.width).concat(Math.min(1600, leadShot.img.width)))]} sizes="(min-width: 60rem) 46rem, calc(100vw - 2.5rem)" loading="eager" fetchpriority="high" />
+            <Image src={leadShot.img} alt={leadShot.alt} widths={[...new Set([480, 800, 1200].filter((w) => w < leadShot.img.width).concat(Math.min(1920, leadShot.img.width)))]} sizes="(min-width: 60rem) 46rem, calc(100vw - 2.5rem)" loading="eager" fetchpriority="high" />
             {leadShot.caption && <figcaption>{leadShot.caption} (<a href={leadFull!.src}>full-size screenshot</a>)</figcaption>}
           </figure>
         )}

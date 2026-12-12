@@ -126,5 +126,6 @@
     }
   ],
   "quickstartIntro": "Run it in your project directory.",
-  "quickstartNote": "Open the proxy URL from agnt's status bar, then ask your AI: \"Check this page for layout problems.\""
+  "quickstartNote": "Open the proxy URL from agnt's status bar, then ask your AI: \"Check this page for layout problems.\"",
+  "title": "agnt: MCP server for browser debugging with AI coding tools"
 }
