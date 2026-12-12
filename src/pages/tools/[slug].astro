@@ -1,12 +1,13 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Command from '../../components/Command.astro';
 import CopyScript from '../../components/CopyScript.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import { SITE, abs, CATEGORIES } from '../../lib/site';
 import { screenshot } from '../../lib/screens';
+import { fmt, plain } from '../../lib/fmt';
 
 export async function getStaticPaths() {
   const tools = await getCollection('tools');
@@ -24,28 +25,41 @@ const related = t.related.map((s) => bySlug.get(s)).filter((e): e is CollectionE
 const sameCategory = all
   .filter((e) => e.data.category === t.category && e.data.slug !== t.slug && !t.related.includes(e.data.slug))
   .sort((a, b) => a.data.order - b.data.order);
-const shots = t.screenshots.map((s) => ({ ...s, img: screenshot(s.file) })).filter((s) => s.img);
-const [hero, ...moreShots] = shots;
+const shots = t.screenshots.map((s) => ({ ...s, img: screenshot(s.file)! })).filter((s) => s.img);
+const leadShot = t.heroImage ? shots[0] : undefined;
+const laterShots = t.heroImage ? shots.slice(1) : shots;
 const commands = t.install.filter((i) => i.command);
+const quick = commands[0];
 const linkOnly = t.install.find((i) => !i.command);
-const installHref = linkOnly ? (linkOnly.verified_by.match(/https?:\/\/\S+/)?.[0] ?? t.docsUrl) : null;
+const installHref = linkOnly ? (linkOnly.verified_by.match(/https?:\/\/[^\s)]+/)?.[0] ?? t.docsUrl) : null;
 const licenseUrl = t.license ? `https://spdx.org/licenses/${t.license}.html` : undefined;
+const requirements = t.requirements?.replace(/\.+$/, '');
+const version = t.packageVersion ?? t.latestRelease?.tag;
+const shotImages = await Promise.all(
+  shots.slice(0, 3).map(async (s) => {
+    const img = await getImage({ src: s.img, width: Math.min(1200, s.img.width), format: 'webp' });
+    return { '@type': 'ImageObject', url: abs(img.src), width: img.attributes.width, height: img.attributes.height, caption: s.caption ?? s.alt };
+  }),
+);
 
 const app = {
-  '@type': 'SoftwareApplication',
+  '@type': ['SoftwareApplication', 'SoftwareSourceCode'],
   '@id': `${abs(path)}#software`,
   name: t.name,
   description: t.metaDescription,
   url: abs(path),
   applicationCategory: 'DeveloperApplication',
   ...(t.platforms ? { operatingSystem: t.platforms } : {}),
-  ...(t.latestRelease ? { softwareVersion: t.latestRelease.tag.replace(/^v/, '') } : {}),
+  ...(t.packageVersion ? {} : t.latestRelease ? { softwareVersion: t.latestRelease.tag.replace(/^v/, '') } : {}),
   ...(licenseUrl ? { license: licenseUrl } : {}),
+  programmingLanguage: t.language,
+  codeRepository: t.repo,
   ...(t.docsUrl ? { softwareHelp: { '@type': 'CreativeWork', url: t.docsUrl } } : {}),
   ...(installHref ? { installUrl: installHref } : {}),
+  ...(requirements ? { softwareRequirements: plain(requirements) } : {}),
   sameAs: [t.repo, ...(t.docsUrl ? [t.docsUrl] : [])],
   image: abs(`/og/tools/${t.slug}.png`),
-  ...(hero ? { screenshot: abs(hero.img!.src) } : {}),
+  ...(shotImages.length ? { screenshot: shotImages } : {}),
   keywords: [t.primaryKeyword, ...t.secondaryKeywords].join(', '),
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   isAccessibleForFree: true,
@@ -64,13 +78,17 @@ const app = {
     <header class="hero">
       <div class="wrap">
         <p class="eyebrow">{cat.label}</p>
-        <h1>{t.name}</h1>
+        <h1>{t.name}{t.h1Sub && <span class="h1-sub">{t.h1Sub}</span>}</h1>
         <p class="lead">{t.tagline}</p>
+        {quick && (
+          <div class="quick">
+            <Command label={`Install with ${quick.label}`} command={quick.command!} compact />
+          </div>
+        )}
         <div class="actions">
-          {installHref
-            ? <a class="btn btn-primary" href={installHref}>Install {t.name}</a>
-            : <a class="btn btn-primary" href="#install">Install</a>}
-          {t.docsUrl && <a class="btn btn-ghost" href={t.docsUrl}>Read the docs</a>}
+          {installHref && <a class="btn btn-primary" href={installHref}>Install {t.name}</a>}
+          {t.docsUrl && <a class:list={['btn', installHref ? 'btn-ghost' : 'btn-primary']} href={t.docsUrl}>Read the docs</a>}
+          {commands.length > 1 && <a class="btn btn-ghost" href="#install">All install options</a>}
           <a class="btn btn-ghost" href={t.repo}>Source on GitHub</a>
         </div>
       </div>
@@ -78,24 +96,24 @@ const app = {
 
     <div class="wrap split section">
       <div class="prose">
-        {hero && (
+        {leadShot && (
           <figure>
-            <Image src={hero.img!} alt={hero.alt} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 46rem, 100vw" loading="eager" fetchpriority="high" />
-            {hero.caption && <figcaption>{hero.caption}</figcaption>}
+            <Image src={leadShot.img} alt={leadShot.alt} widths={[480, 800, 1200].filter((w) => w <= leadShot.img.width)} sizes="(min-width: 60rem) 46rem, 100vw" loading="eager" fetchpriority="high" />
+            {leadShot.caption && <figcaption>{leadShot.caption}</figcaption>}
           </figure>
         )}
         <h2 id="overview">What {t.name} is</h2>
-        {t.pitch.map((p) => <p>{p}</p>)}
+        {t.pitch.map((p) => <p set:html={fmt(p)} />)}
 
         <h2 id="features">What it does</h2>
         <ul class="features">
           {t.features.map((f) => (
-            <li><h3>{f.title}</h3><p>{f.text}</p></li>
+            <li><h3>{f.title}</h3><p set:html={fmt(f.text)} /></li>
           ))}
         </ul>
 
         <h2 id="install">Install {t.name}</h2>
-        {t.requirements && <p class="muted">Requires {t.requirements}.</p>}
+        {requirements && <p class="muted" set:html={`Requires ${fmt(requirements)}.`} />}
         {commands.map((c) => <Command label={c.label} command={c.command!} />)}
         {linkOnly && (
           <p>
@@ -108,13 +126,14 @@ const app = {
         {t.quickstart && (
           <>
             <h2 id="first-run">First run</h2>
-            <pre class="code"><code>{t.quickstart}</code></pre>
+            <Command label="Example" command={t.quickstart} />
           </>
         )}
 
-        {moreShots.map((s) => (
+        {laterShots.length > 0 && <h2 id="screenshots">Screenshots</h2>}
+        {laterShots.map((s) => (
           <figure>
-            <Image src={s.img!} alt={s.alt} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 46rem, 100vw" loading="lazy" />
+            <Image src={s.img} alt={s.alt} widths={[480, 800, 1200].filter((w) => w <= s.img.width)} sizes="(min-width: 60rem) 46rem, 100vw" loading="lazy" />
             {s.caption && <figcaption>{s.caption}</figcaption>}
           </figure>
         ))}
@@ -130,21 +149,36 @@ const app = {
         <h2 id="facts">At a glance</h2>
         <dl>
           <dt>Language</dt><dd>{t.language}</dd>
-          <dt>License</dt><dd>{t.license ?? 'Not stated'}</dd>
-          {t.latestRelease && (<><dt>Release</dt><dd>{t.latestRelease.tag} ({t.latestRelease.date})</dd></>)}
+          <dt>License</dt><dd>{t.license ?? 'None in the repository'}</dd>
+          {version && (<><dt>Version</dt><dd>{version}{!t.packageVersion && t.latestRelease && <> ({t.latestRelease.date})</>}</dd></>)}
           {t.platforms && (<><dt>Runs on</dt><dd>{t.platforms}</dd></>)}
           {t.docsUrl && (<><dt>Docs</dt><dd><a href={t.docsUrl}>{t.docsUrl.replace('https://dev.standardbeagle.com', '')}</a></dd></>)}
           <dt>Source</dt><dd><a href={t.repo}>{t.repo.replace('https://github.com/', '')}</a></dd>
         </dl>
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#install">Install</a></li>
+            {t.quickstart && <li><a href="#first-run">First run</a></li>}
+            {laterShots.length > 0 && <li><a href="#screenshots">Screenshots</a></li>}
+            {related.length > 0 && <li><a href="#related">Works with {t.name}</a></li>}
+          </ul>
+        </nav>
       </aside>
     </div>
 
-    {(related.length > 0 || sameCategory.length > 0) && (
+    {related.length > 0 && (
       <section class="wrap section" aria-labelledby="related">
-        <h2 id="related">{related.length ? `Works with ${t.name}` : `More ${cat.label.toLowerCase()}`}</h2>
-        <ul class="grid">
-          {[...related, ...sameCategory].slice(0, 6).map((r) => <ToolCard tool={r} />)}
-        </ul>
+        <h2 id="related">Works with {t.name}</h2>
+        <ul class="grid">{related.map((r) => <ToolCard tool={r} />)}</ul>
+      </section>
+    )}
+    {sameCategory.length > 0 && (
+      <section class="wrap section" aria-labelledby="more">
+        <h2 id="more">More {cat.more}</h2>
+        <ul class="grid">{sameCategory.slice(0, 6).map((r) => <ToolCard tool={r} />)}</ul>
         <p><a href="/tools/">See every Standard Beagle tool</a></p>
       </section>
     )}

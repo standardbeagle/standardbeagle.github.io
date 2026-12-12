@@ -63,5 +63,7 @@
   "cautions": "npm install omitted: @standardbeagle/mcp-clip exists (0.1.0, last published 2025-07-05) and the README recommends it, but its postinstall downloads a binary from GitHub releases/latest and the repo has no GitHub releases, so it falls back to 'go build -o <path> github.com/standardbeagle/mcp-clip@latest', which is not a valid go build invocation; the npm route likely fails or needs Go anyway. Not tested by running it. No GitHub releases; only tag v1.0.0 (commit 2025-07-05) while npm says 0.1.0, so latestRelease is null. Left out unverifiable performance claims ('high-performance', 'lock-free', 'race-condition free under all loads', 'zero race conditions'). README says the server does not push resource-updated notifications, so 'background monitoring' is described only as keeping the resource current. The VS Code config key 'claude-dev.mcpServers' in the README is for the Cline (claude-dev) extension, not Claude Code; left out. The troubleshooting tip 'sudo apt install powershell' installs PowerShell 7 for Linux, not Windows PowerShell; left out. README badge says Go 1.24+, go.mod says 1.24.2 (consistent).",
   "order": 12,
   "featured": false,
-  "title": "mcp-clip: an MCP clipboard server for Windows and WSL2"
+  "title": "mcp-clip: an MCP clipboard server for Windows and WSL2",
+  "h1Sub": "MCP clipboard server for Windows and WSL2",
+  "platforms": "Windows, Linux (WSL2)"
 }

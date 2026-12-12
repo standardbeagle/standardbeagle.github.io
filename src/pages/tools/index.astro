@@ -14,7 +14,7 @@ const list = {
 ---
 <Base
   title="Developer tools for AI coding agents and MCP | Standard Beagle"
-  description={`All ${tools.length} open-source Standard Beagle tools: a persistent terminal, MCP servers, an MCP orchestrator and tester, code search for agents, and database APIs.`}
+  description={`All ${tools.length} Standard Beagle developer tools: a persistent terminal, MCP servers, an MCP orchestrator and tester, code search for AI agents, and database APIs.`}
   path="/tools/"
   ogImage="/og/tools.png"
   crumbs={[{ name: 'Tools', path: '/tools/' }]}
@@ -22,10 +22,10 @@ const list = {
 >
   <header class="hero">
     <div class="wrap">
-      <h1>Developer tools</h1>
+      <h1>Developer tools for AI coding agents and MCP</h1>
       <p class="lead">
-        Every tool here is open source and in use on our own machines. Each page has what the tool does,
-        how to install it, and where its documentation lives.
+        Source for every tool is on GitHub, and most are MIT or Apache-2.0 licensed. Each page has what the
+        tool does, how to install it, and where its documentation lives.
       </p>
     </div>
   </header>
@@ -34,6 +34,7 @@ const list = {
       <label for="q" class="visually-hidden">Filter tools</label>
       <input id="q" name="q" type="search" placeholder="Filter: MCP, terminal, GraphQL…" autocomplete="off" />
     </form>
+    <p id="filter-status" class="muted filter-status" role="status" aria-live="polite"></p>
     <p id="no-match" class="muted" hidden>No tool matches that filter. <a href="/tools/">Show all tools</a>.</p>
     {groups.map((g) => (
       <section aria-labelledby={`cat-${g.key}`} data-group>
@@ -43,7 +44,6 @@ const list = {
       </section>
     ))}
   </div>
-  <style is:global>.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
   <script is:inline>
     (() => {
       const input = document.getElementById('q');
@@ -60,6 +60,7 @@ const list = {
           g.hidden = n === 0; shown += n;
         }
         none.hidden = shown > 0;
+        document.getElementById('filter-status').textContent = q ? `${shown} ${shown === 1 ? 'tool matches' : 'tools match'} “${input.value.trim()}”.` : '';
       };
       input.value = new URLSearchParams(location.search).get('q') ?? '';
       input.addEventListener('input', apply);

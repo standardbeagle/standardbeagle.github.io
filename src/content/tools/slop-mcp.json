@@ -97,5 +97,7 @@
   ],
   "cautions": "The '50 MCPs x 20 tools = 1000 definitions' and '420-token -> 30-token' figures are illustrative examples in the README, not measurements; left out of features. The GitHub repo homepage field points at standardbeagle.github.io/slop-mcp while the README links dev.standardbeagle.com/slop-mcp/ (which answers 200); used the latter. README's example filesystem package '@anthropic/mcp-filesystem' was kept only in the quickstart as quoted; it was not verified to exist on npm. The 'caveman your MCPs' customization feature shares a name with caveman-mcp but the README does not link them; caveman-mcp in related is an inferred pairing, drop if strict. The Claude Code plugin for slop-mcp exists in standardbeagle-tools' marketplace, but the README gives no install command, so none is listed.",
   "order": 3,
-  "featured": true
+  "featured": true,
+  "h1Sub": "MCP orchestrator for many servers, few tools",
+  "platforms": "Windows, Linux, macOS"
 }

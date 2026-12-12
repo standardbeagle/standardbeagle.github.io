@@ -58,5 +58,6 @@
   "cautions": "license is null: the README says MIT, but the repo has no LICENSE file, the virtual-router package.json has no license field, npm shows none, and GitHub reports none. The repo also holds a data-router package (@standardbeagle/data-router 1.2.0 on npm) that the README does not mention, so I left it out. v1.2.0 is a git tag, not a GitHub Release; the date is the tag's commit and matches npm's publish time. The peer dependency range is react ^18.2.0, and I made no claim about React 19 support. The repo has no project images.",
   "order": 17,
   "featured": false,
-  "title": "Virtual Router: memory-only, hook-based routing for React"
+  "title": "Virtual Router: memory-only, hook-based routing for React",
+  "h1Sub": "Memory-only routing for React"
 }

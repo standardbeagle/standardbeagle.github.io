@@ -65,5 +65,6 @@
   "cautions": "License: README and badge say MIT, but the repo has no LICENSE file and GitHub reports no license, so license is null. No GitHub releases exist; latest tag is v0.4.0 (commit dated 2026-08-02), so latestRelease is null. Go version conflict: README badge 1.21+ vs go.mod 1.23.0. No npm/pip package (@standardbeagle/slop 404s) and README documents no go install command, so only build-from-source is listed. Left out: '200+ unit tests' (unverified count), the chat-app example's 'Beautiful modern UI' and Vercel AI SDK claims, the 'What Can You Build' marketing list, and 'Modular / reusable agents and modules' (not explained in README). The docs site home page title still reads 'Hello from SLOP' (template default).",
   "order": 13,
   "featured": false,
-  "title": "SLOP: a sandboxed scripting language for LLM-written code"
+  "title": "SLOP: a sandboxed scripting language for LLM-written code",
+  "h1Sub": "Sandboxed scripting language for LLM code"
 }

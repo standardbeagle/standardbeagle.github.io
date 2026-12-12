@@ -17,7 +17,10 @@ const tools = defineCollection({
     language: z.string(),
     category: z.enum(['terminal', 'agent-infra', 'mcp', 'shell', 'database', 'library']),
     tagline: z.string(),
-    title: z.string().optional(),          // page <title> override; defaults to "<name>: <primaryKeyword>"
+    title: z.string().optional(),
+    h1Sub: z.string().optional(),          // descriptor shown in the h1 after the name
+    packageVersion: z.string().optional(), // what the install command delivers, when it differs from the tag
+    heroImage: z.boolean().default(true),  // false: screenshots go after the features, not in the lead          // page <title> override; defaults to "<name>: <primaryKeyword>"
     metaDescription: z.string(),
     primaryKeyword: z.string(),
     secondaryKeywords: z.array(z.string()).default([]),

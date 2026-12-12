@@ -80,5 +80,7 @@
   ],
   "cautions": "The npm package is at 0.7.17 while GitHub releases are at v0.14.0, so the npm install currently gives an older version; prefer the script or release binaries until npm catches up (or say so on the page). The README's '~3.8 MB native binary' figure was left out because it was not checked against the current release assets. install.ps1 exists in the repo but the README does not document a Windows one-liner, so none is listed (Windows users can take tman-win-x64.zip from releases). The README has a very long reference section (queues, holds, reservations, budgets); only the core features are summarised. related: beagle-term uses tman as its build/test runner (BeagleTerm README); standardbeagle-tools carries a tman plugin in its marketplace.json.",
   "order": 6,
-  "featured": false
+  "featured": false,
+  "h1Sub": "Process supervisor for AI agent test runs",
+  "platforms": "Windows, Linux, macOS"
 }

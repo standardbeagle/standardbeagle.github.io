@@ -112,5 +112,7 @@
   ],
   "cautions": "The demo numbers (14 layout problems, F to A grade, 588 of 765 px) come from scripted demos; the README says the AI steps are scripted but agnt's findings are real measurements. Left them only in screenshot alt text/captions, not as general claims. Channel mode is marked beta and left out. agnt was formerly devtool-mcp (README migration note). The 'related' link to slop-mcp is from the project's CLAUDE.md guidance (agnt may be registered through slop-mcp), not from agnt's README; drop it if a README-only standard is required.",
   "order": 2,
-  "featured": true
+  "featured": true,
+  "h1Sub": "MCP server for browser debugging",
+  "platforms": "macOS, Linux, Windows"
 }

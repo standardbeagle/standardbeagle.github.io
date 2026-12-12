@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { fmtDate } from '../../lib/site';
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
 ---
 <Base
@@ -20,7 +21,7 @@ const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.dat
         <li class="card">
           <h2 style="margin:0;font-size:1.1rem"><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
           <p>{p.data.description}</p>
-          <p class="post-meta"><time datetime={p.data.date.toISOString().slice(0, 10)}>{p.data.date.toISOString().slice(0, 10)}</time></p>
+          <p class="post-meta"><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time></p>
         </li>
       ))}
     </ul>

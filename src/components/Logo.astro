@@ -1,5 +1,9 @@
 ---
 import { SITE } from '../lib/site';
-// The logo slot. The file under public/brand/ is the only thing to replace when the brand set lands.
+// The logo slot. Files under public/brand/ are the only thing to replace when the brand set lands:
+// lockup.svg (dark backgrounds) and lockup-light.svg (light scheme).
 ---
-<img class="logo" src={SITE.logo.lockup} alt="Standard Beagle" width="232" height="40" />
+<picture>
+  <source srcset={SITE.logo.lockupLight} media="(prefers-color-scheme: light)" />
+  <img class="logo" src={SITE.logo.lockup} alt="Standard Beagle" width="232" height="40" />
+</picture>

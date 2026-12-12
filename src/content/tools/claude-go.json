@@ -66,5 +66,6 @@
   "cautions": "The README's Requirements say Go 1.21 or later, but go.mod declares go 1.24.0, so requirements uses 1.24. The only GitHub Release is v1.0.0 (2025-07-26); later versions exist only as tags (v1.1.0-v1.3.0), and latestRelease uses v1.3.0 from the Go module proxy, which is what go get resolves. The README's multi-turn example sets an Interactive field that does not appear in its own AgentOptions listing; that example was not reproduced. Not affiliated with Anthropic; avoid wording that implies an official SDK. No product images published.",
   "order": 15,
   "featured": false,
-  "title": "claude-go: a Go library for automating the Claude Code CLI"
+  "title": "claude-go: a Go library for automating the Claude Code CLI",
+  "h1Sub": "Go library for the Claude Code CLI"
 }

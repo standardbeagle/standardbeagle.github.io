@@ -19,7 +19,7 @@
   "keywordNotes": "Developers wiring code search into Claude Code or other agents search for 'code search MCP server' and 'semantic code search'; competing tools describe themselves as code-context or codebase-indexing MCP servers. lci's own README frames the goal as cutting the context an assistant reads compared with grep, so the keywords stay on search and context.",
   "pitch": [
     "lci (Lightning Code Index) indexes a codebase with tree-sitter and answers search, definition, reference and call-hierarchy questions from an in-memory index. Its stated aim is to make semantic code search fast enough for interactive use and to cut how much an AI assistant has to read compared with grep.",
-    "The same engine is reachable four ways: the lci CLI, lci mcp (an MCP server over stdio with 15 tools), and lci server, a long-running HTTP server over a Unix socket. Any command that needs an index starts a background server for that root and reuses it, with idle, instance-count and memory limits so stale servers do not pile up.",
+    "The same engine is reachable three ways: the lci CLI, lci mcp (an MCP server over stdio with 15 tools), and lci server, a long-running HTTP server over a Unix socket. Any command that needs an index starts a background server for that root and reuses it, with idle, instance-count and memory limits so stale servers do not pile up.",
     "lci is written in C++ and ships prebuilt binaries for Linux x86_64, Windows x86_64 and Apple Silicon macOS."
   ],
   "features": [
@@ -76,5 +76,7 @@
   "cautions": "This page describes lci-cpp. The older Go repository (standardbeagle/lci, and its npm/pip packages such as @standardbeagle/lci) is retired as of 2026-10-03 and names lci-cpp as its successor; do not point readers at its install commands. The latest published GitHub release is v0.7.0 (2026-06-20), which is what install.sh installs, but git tags run to v0.10.5 (2026-09-28) without releases, and the README refers to behaviour 'from before 0.8.0' (the server instance registry, lci servers/shutdown), so those commands may need a version newer than the latest release; worth confirming before publishing. The repo has a Formula/lci.rb pointing at v0.6.0 with a PLACEHOLDER sha256 and no documented tap, so no Homebrew install is listed. The README makes no performance numbers claim beyond CI benchmark gating, and none were added. No README or docs-site product images exist, so screenshots is empty.",
   "order": 4,
   "featured": true,
-  "title": "lci: semantic code search MCP server for AI agents"
+  "title": "lci: semantic code search MCP server for AI agents",
+  "h1Sub": "Semantic code search MCP server",
+  "platforms": "Linux, Windows, macOS"
 }

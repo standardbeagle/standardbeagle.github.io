@@ -68,5 +68,6 @@
   ],
   "cautions": "No LICENSE file in the repo and GitHub reports none, so license is null. The README's 'Typical ratios: 65-80% of original' is unmeasured here and its one example (77.1%) is a single sample, so no compression figure is used. The README's caveman-speak voice ('Me Smash Text') was not carried into the copy. The repo homepage field points at standardbeagle.github.io/caveman-mcp, while dev.standardbeagle.com/caveman-mcp/ answers 200 with the project page; used the latter. 'related: slop-mcp' is inferred (both MCP servers; slop-mcp's README has a 'Caveman your MCPs' section but does not link this repo); drop if strict. Note compressed output is classical Chinese text, which readers should know before use.",
   "order": 10,
-  "featured": false
+  "featured": false,
+  "h1Sub": "MCP server for context compression"
 }

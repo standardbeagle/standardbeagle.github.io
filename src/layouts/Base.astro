@@ -48,7 +48,8 @@ const breadcrumb = crumbs.length
     }
   : null;
 const graph = { '@context': 'https://schema.org', '@graph': [org, website, ...(breadcrumb ? [breadcrumb] : []), ...jsonLd] };
-const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) ? 'page' : undefined);
+// The exact page is "page"; a section's index while inside it is "true" (the user is somewhere under it).
+const current = (p: string) => (path === p ? 'page' : p !== '/' && path.startsWith(p) ? 'true' : undefined);
 ---
 <!doctype html>
 <html lang="en">
@@ -57,7 +58,7 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     {noindex
       ? <meta name="robots" content="noindex, follow" />
       : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
@@ -70,6 +71,8 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="alternate" type="application/rss+xml" title="Standard Beagle changelog" href="/blog/rss.xml" />
 
+    {!noindex && (
+      <>
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
@@ -84,6 +87,8 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
     <meta name="twitter:image:alt" content={title} />
+      </>
+    )}
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     <slot name="head" />
   </head>
@@ -116,7 +121,7 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
     </main>
     <footer class="site-footer">
       <div class="wrap foot">
-        <p>Standard Beagle builds open-source developer tools. Source, issues and releases are on <a href={SITE.github}>GitHub</a>.</p>
+        <p>Standard Beagle builds developer tools in the open. Source, issues and releases are on <a href={SITE.github}>GitHub</a>.</p>
         <ul>
           <li><a href="/tools/">All tools</a></li>
           <li><a href="/blog/">Changelog</a></li>

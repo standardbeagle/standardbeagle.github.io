@@ -63,5 +63,6 @@
   "cautions": "The repo has no tags or releases, so latestRelease is null. The README and docs say to deploy with `npm run deploy`, but that script runs `devkey run cloudflare -- wrangler deploy`, which needs a `devkey` tool neither document mentions. I left deploy out of the install command; a plain `npx wrangler deploy` is presumably the alternative but is not documented. Node 22+ comes from the docs site; the README gives no version. The only image is src/assets/og.png, a social card rather than a product screenshot, so there are no screenshots. The license (MIT) matches the LICENSE file, the README and GitHub.",
   "order": 14,
   "featured": false,
-  "title": "feedforge: a FeedBurner alternative on Cloudflare Workers"
+  "title": "feedforge: a FeedBurner alternative on Cloudflare Workers",
+  "h1Sub": "FeedBurner alternative on Cloudflare Workers"
 }

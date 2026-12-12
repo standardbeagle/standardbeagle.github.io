@@ -96,5 +96,7 @@
   ],
   "cautions": "The GitHub repo's homepage field still points to https://standardbeagle.github.io/mcp-tui/ while the README links https://dev.standardbeagle.com/mcp-tui/ (both answer 200); the dev.standardbeagle.com URL is used. Screenshots are animated WebP recordings (959x539) from the README; a generator wanting stills should take the first frame. The npm package's Node.js version requirement was not checked. 'related' lists Standard Beagle MCP servers as things mcp-tui can test; no README cross-links them.",
   "order": 5,
-  "featured": true
+  "featured": true,
+  "h1Sub": "MCP server testing tool for the terminal and CI",
+  "platforms": "Windows, Linux, macOS"
 }

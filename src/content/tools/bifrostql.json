@@ -95,5 +95,8 @@
   "cautions": "The README's 'Current release: tag v0.4.28 = NuGet 0.4.740, npm @bifrostql/react 0.4.0' line is out of date: the newest tag is v0.4.47 and nuget.org/npm both carry 0.4.989, so I left the version numbers out. The GitHub Releases page shows only v0.4.1 (2026-05-19) as 'Latest'. latestRelease uses the newest git tag, v0.4.47, which is not a GitHub Release. BifrostQL.Mcp and BifrostQL.Aws are not on NuGet (the README says so too), so there is no install command for the MCP server. I did not use the N+1 comparison table as a benchmark: it counts queries by construction, not measured performance. The README's MIT license matches LICENSE.txt and the GitHub metadata.",
   "order": 8,
   "featured": true,
-  "title": "BifrostQL: a GraphQL API for your existing database"
+  "title": "BifrostQL: a GraphQL API for your existing database",
+  "h1Sub": "GraphQL API for your existing database",
+  "platforms": "Windows, Linux, macOS",
+  "packageVersion": "0.4.989 (NuGet)"
 }

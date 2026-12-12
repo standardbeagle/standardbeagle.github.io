@@ -63,5 +63,6 @@
   "related": [],
   "cautions": "The README Quick Start uses an `AgeSchemaClient` facade class, but CHANGELOG [Unreleased] says that class was removed (BREAKING) and the library now exports separate components (PgConnectionManager, QueryBuilder, QueryExecutor, SchemaLoader, SQLGenerator). examples/basic-usage.ts uses those components. I therefore set quickstart to null rather than publish a snippet that may not compile. Versions disagree: npm has 0.6.0 (2025-08-02), package.json on main says 0.5.0, and the docs site's version picker shows 0.3.0. The repo has no tags or GitHub Releases, so latestRelease is null. The README's 'Node.js 16+' conflicts with package.json engines `node >=18`; I used 18. The README's clone URL (github.com/beagle/age-schema-client) is wrong. Three docs-site homepage feature headings are leftover Docusaurus template text ('Easy to Use', 'Focus on What Matters', 'Powered by React'). The only images are Docusaurus defaults, so there are no screenshots. The license comes from package.json and npm (MIT); the repo has no LICENSE file and GitHub reports none. I left out the README claim of browser support because I could not verify it.",
   "order": 16,
-  "featured": false
+  "featured": false,
+  "h1Sub": "TypeScript client for Apache AGE"
 }

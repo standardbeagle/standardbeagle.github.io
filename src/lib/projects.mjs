@@ -4,7 +4,9 @@
 // live, and never before: a hub pointing at 404s is worse than no hub, because it is trusted.
 export const projects = [
   { path: '/beagle-term/guide/', sitemaps: ['https://dev.standardbeagle.com/beagle-term/guide/sitemap-0.xml'] },
-  { path: '/beagle-term/', sitemaps: ['https://dev.standardbeagle.com/beagle-term/sitemap.xml'], homeServes: false },
+  // /beagle-term/ is BeagleTerm's landing page (the repo homepage); it answered 404 on 2026-12-12 and is being
+  // fixed in standardbeagle/beagle-term (docs PR). Linked deliberately so the hub is right once that lands.
+  { path: '/beagle-term/', sitemaps: ['https://dev.standardbeagle.com/beagle-term/sitemap.xml'] },
   { path: '/agnt/', sitemaps: ['https://dev.standardbeagle.com/agnt/sitemap.xml'] },
   { path: '/slop-mcp/', sitemaps: ['https://dev.standardbeagle.com/slop-mcp/sitemap.xml'] },
   { path: '/slop/', sitemaps: ['https://dev.standardbeagle.com/slop/sitemap.xml'] },

@@ -77,5 +77,6 @@
   ],
   "cautions": "The root README is stale against marketplace.json: its plugin table has old versions (agnt 0.10.1 vs 0.11.7, lci 0.6.1 vs 0.6.5, etc.) and lists a 'tools' combined plugin that is NOT in marketplace.json; its install step `claude plugin add tools@standardbeagle-tools` uses a subcommand the Claude Code CLI does not have (`claude plugin install` is the real one) for a plugin that does not exist, so it was not used. The README's lci claims ('<5ms', '79.8% context reduction') belong on the lci page, not here, and were not repeated. The docs URL answers 200 but serves only the TypeDoc API page for @standardbeagle/ux-core, not a site for the marketplace; consider setting docsUrl to null or the GitHub repo. No GitHub releases (npm packages are released via Changesets). No product screenshots exist. related: 'slop' is included via the slop-coder plugin (SLOP language) and 'caveman-mcp' via the caveman plugin, whose marketplace description names caveman-mcp; mcp-tui was not included because the mcp-tester plugin is built on mcp-debug, not mcp-tui. The six npm packages are all at 0.1.0.",
   "order": 9,
-  "featured": false
+  "featured": false,
+  "h1Sub": "Claude Code plugin marketplace"
 }

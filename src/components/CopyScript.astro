@@ -1,11 +1,22 @@
+<p class="visually-hidden" role="status" aria-live="polite" id="copy-status"></p>
 <script is:inline>
-  for (const b of document.querySelectorAll('button[data-copy]')) {
-    if (!navigator.clipboard) continue;
-    b.hidden = false;
-    b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
-      catch { b.textContent = 'Select'; }
-      setTimeout(() => (b.textContent = 'Copy'), 1600);
-    });
-  }
+  (() => {
+    const status = document.getElementById('copy-status');
+    const say = (t) => { status.textContent = ''; setTimeout(() => (status.textContent = t), 30); };
+    for (const b of document.querySelectorAll('button[data-copy]')) {
+      b.hidden = false;
+      b.addEventListener('click', async () => {
+        const code = b.closest('.cmd')?.querySelector('code');
+        try {
+          await navigator.clipboard.writeText(b.dataset.copy);
+          b.textContent = 'Copied'; say('Command copied to the clipboard.');
+        } catch {
+          // No clipboard access: select the text so the device's own copy works.
+          if (code) { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+          b.textContent = 'Selected'; say('Command selected. Use your device’s copy command.');
+        }
+        setTimeout(() => (b.textContent = 'Copy'), 1800);
+      });
+    }
+  })();
 </script>

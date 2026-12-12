@@ -64,5 +64,6 @@
   "cautions": "The GitHub Releases page's latest is v0.7.0 (2026-02-17), but npm and git tags are at 0.12.1 (published 2026-06-09); latestRelease uses the npm version that npx installs. The '~30K tokens vs ~200 tokens' figure is the README's own estimate, quoted as such and not independently measured. The repo description's 'Production-ready' and 'zero context rot' were left out as unverifiable marketing. The README does not give a tool count, so none is stated. No product images published.",
   "order": 11,
   "featured": false,
-  "title": "dart-query: an MCP server for Dart AI task management"
+  "title": "dart-query: an MCP server for Dart AI task management",
+  "h1Sub": "MCP server for Dart AI tasks"
 }

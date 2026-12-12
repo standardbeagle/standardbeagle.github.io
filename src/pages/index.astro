@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ToolCard from '../components/ToolCard.astro';
-import { CATEGORIES, CATEGORY_ORDER } from '../lib/site';
+import { CATEGORIES, CATEGORY_ORDER, fmtDate } from '../lib/site';
 
 const tools = (await getCollection('tools')).sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
 const flagship = tools.find((t) => t.data.slug === 'beagle-term')!;
@@ -24,11 +24,11 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
       <p class="lead">
         A terminal that keeps your sessions when the window closes. MCP servers that show your agent the live
         page in your browser, search your code, and keep dozens of tool definitions out of its context window.
-        APIs over the databases you already run. All of it open source.
+        APIs over the databases you already run. Source for every tool is on GitHub.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="/tools/">Browse the tools</a>
-        <a class="btn btn-ghost" href="/tools/beagle-term/">Meet BeagleTerm</a>
+        <a class="btn btn-ghost" href="https://dev.standardbeagle.com/beagle-term/guide/install/">Install BeagleTerm</a>
       </div>
     </div>
   </header>
@@ -43,14 +43,14 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
         {f.docsUrl && <a class="btn btn-ghost" href={f.docsUrl}>Read the guide</a>}
       </div>
     </div>
-    <ul class="features" aria-label="BeagleTerm highlights" style="margin-top:2rem">
+    <ul class="features two" aria-label="BeagleTerm highlights" style="margin-top:2rem">
       {f.features.slice(0, 4).map((x) => <li><h3>{x.title}</h3><p>{x.text}</p></li>)}
     </ul>
   </section>
 
   <section class="wrap section" aria-labelledby="popular">
-    <h2 id="popular" style="margin-top:0">Start here</h2>
-    <ul class="grid">{featured.map((t) => <ToolCard tool={t} />)}</ul>
+    <h2 id="popular" style="margin-top:0">Popular tools: MCP servers, code search, bash on Windows and GraphQL</h2>
+    <ul class="grid">{featured.map((t) => <ToolCard tool={t} showInstall />)}</ul>
   </section>
 
   <section class="wrap section" aria-labelledby="all">
@@ -58,7 +58,7 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
     {groups.map((g) => (
       <>
         <h3 class="eyebrow" style="margin-top:2rem">{g.label}</h3>
-        <ul class="tags" style="font-size:1rem">
+        <ul class="linklist">
           {g.tools.map((t) => <li><a href={`/tools/${t.data.slug}/`}>{t.data.name}</a></li>)}
         </ul>
       </>
@@ -73,7 +73,7 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
           <li class="card">
             <h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
             <p>{p.data.description}</p>
-            <p class="post-meta"><time datetime={p.data.date.toISOString().slice(0, 10)}>{p.data.date.toISOString().slice(0, 10)}</time></p>
+            <p class="post-meta"><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time></p>
           </li>
         ))}
       </ul>

@@ -85,5 +85,7 @@
   ],
   "cautions": "The README demo GIF shows an older build: it says '68 commands' and lists a PsBash.psm1 script module, while the README now describes compiled .NET cmdlets; the image is real and project-published but dated, and the '68 commands' figure was not used. The README's install-size row cites v0.15.6 figures (about 144 MB unpacked, 3.4 MB module); left out as version-specific. The repo homepage field points at standardbeagle.github.io/ps-bash, which redirects to dev.standardbeagle.com/ps-bash/ (200). install.sh only supports linux-x64 and osx-arm64 (no linux-arm64 or osx-x64 archives). related: beagle-term's README says it runs bash through PsBash; standardbeagle-tools carries a ps-bash plugin in its marketplace.json.",
   "order": 7,
-  "featured": true
+  "featured": true,
+  "h1Sub": "Run bash scripts on Windows",
+  "platforms": "Windows, Linux, macOS"
 }
