@@ -3,6 +3,9 @@ title: "BeagleTerm is public: source on GitHub and a 1.2 beta"
 description: "BeagleTerm, a desktop terminal whose sessions outlive the window, is now open source under Apache-2.0, with a 1.2.0 beta for Windows and Linux."
 date: 2026-12-12
 tools: [beagle-term, ps-bash, tman]
+cta:
+  - { label: "Install BeagleTerm", href: "/beagle-term/guide/install/" }
+  - { label: "Source on GitHub", href: "https://github.com/standardbeagle/beagle-term" }
 ---
 
 BeagleTerm's source is now public at [github.com/standardbeagle/beagle-term](https://github.com/standardbeagle/beagle-term),
@@ -30,8 +33,8 @@ terminal or agent that needs your input shows up in the dock instead of waiting 
 
 - **Windows 11 x64**: a per-user installer that updates itself.
 - **Linux x64**: a release archive; it needs the .NET 10 runtime and WebKitGTK 4.1.
-- **macOS**: a preview. It is unsigned and not yet tested on a Mac, and this beta has no macOS archive;
-  archives ship from the first release built after the repository went public.
+- **macOS**: a preview. It is unsigned and not yet tested on a Mac, and this beta ships no macOS
+  archive; one is planned for a later release.
 - **Remote hosts** reached over WSL or SSH must be Linux x64.
 
 The Windows installer is not yet code-signed, so SmartScreen warns on first install.

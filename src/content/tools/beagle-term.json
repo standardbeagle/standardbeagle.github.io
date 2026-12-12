@@ -55,7 +55,7 @@
       "verified_by": "link only: https://dev.standardbeagle.com/beagle-term/guide/install/ (curl: HTTP 200 on 2026-12-12)"
     }
   ],
-  "quickstart": "/wsl                       # a session on your default WSL distro\n/workspace user@host       # a session on an SSH host\nls -la | Select-Object -First 5",
+  "quickstart": "# a session on your default WSL distro\n/wsl\n# a session on an SSH host\n/workspace user@host\n# bash first, PowerShell objects kept: renders a table\nls -la | Select-Object -First 5",
   "requirements": "Windows 11 x64 (self-updating installer) or Linux x64 (.NET 10 runtime, WebKitGTK 4.1); macOS is an unsigned preview. Remote hosts: Linux x64",
   "screenshots": [
     {
@@ -88,5 +88,6 @@
   "installNote": "BeagleTerm ships a self-updating Windows installer and a Linux x64 archive; the install steps change with each release, so they live in one place.",
   "h1Sub": "Persistent terminal sessions for Windows, WSL and SSH",
   "heroImage": true,
-  "homeUrl": "https://dev.standardbeagle.com/beagle-term/"
+  "homeUrl": "https://dev.standardbeagle.com/beagle-term/",
+  "title": "BeagleTerm at a glance: persistent Windows, WSL and SSH terminal"
 }

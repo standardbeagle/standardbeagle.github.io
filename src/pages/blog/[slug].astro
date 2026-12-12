@@ -32,7 +32,7 @@ const article = {
   mentions: mentioned.slice(1).map((t) => ({ '@type': 'SoftwareApplication', '@id': `${abs(`/tools/${t!.data.slug}/`)}#software`, name: t!.data.name, url: abs(`/tools/${t!.data.slug}/`) })),
 };
 ---
-<Base title={post.data.title.length <= 50 ? `${post.data.title} | Standard Beagle` : post.data.title} description={post.data.description} path={path} ogImage={`/og/blog/${post.id}.png`} ogType="article"
+<Base title={post.data.title} description={post.data.description} path={path} ogImage={`/og/blog/${post.id}.png`} ogType="article"
   crumbs={[{ name: 'Changelog', path: '/blog/' }, { name: post.data.title, path }]} jsonLd={[article]}>
   <meta slot="head" property="article:published_time" content={iso} />
   <article class="wrap section">
@@ -40,6 +40,11 @@ const article = {
       <p class="post-meta"><time datetime={date}>{fmtDate(post.data.date)}</time></p>
       <h1>{post.data.title}</h1>
       <p class="lead">{post.data.description}</p>
+      {post.data.cta && (
+        <div class="actions">
+          {post.data.cta.map((c, i) => <a class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']} href={c.href}>{c.label}</a>)}
+        </div>
+      )}
     </header>
     <div class="prose"><Content /></div>
     {mentioned.length > 0 && (

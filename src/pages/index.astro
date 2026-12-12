@@ -68,7 +68,7 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
     </div>
     {flagShot && (
       <figure class="flagship-shot">
-        <a href={flagFull!.src}><Image src={flagShot.img!} alt={flagShot.alt} widths={[480, 800, 1200, 1600, 1920].filter((w) => w <= flagShot.img!.width)} sizes="(min-width: 74rem) 70rem, calc(100vw - 2.5rem)" loading="lazy" /></a>
+        <Image src={flagShot.img!} alt={flagShot.alt} widths={[480, 800, 1200, 1600, 1920].filter((w) => w <= flagShot.img!.width)} sizes="(min-width: 74rem) 70rem, calc(100vw - 2.5rem)" loading="lazy" />
         {flagShot.caption && <figcaption>{flagShot.caption} (<a href={flagFull!.src}>full-size screenshot</a>)</figcaption>}
       </figure>
     )}

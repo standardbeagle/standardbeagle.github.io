@@ -18,7 +18,7 @@ const { tool, all } = Astro.props;
 const t = tool.data;
 const path = `/tools/${t.slug}/`;
 const base = t.title ?? `${t.name}: ${t.primaryKeyword}`;
-const title = base.length <= 47 ? `${base} | Standard Beagle` : base; // titles stay within ~65 chars
+const title = base; // one rule for every tool page: the site name rides in og:site_name and the JSON-LD
 const cat = CATEGORIES[t.category];
 const bySlug = new Map(all.map((e) => [e.data.slug, e]));
 const related = t.related.map((s) => bySlug.get(s)).filter((e): e is CollectionEntry<'tools'> => !!e);
@@ -28,6 +28,7 @@ const sameCategory = all
 const shots = t.screenshots.map((s) => ({ ...s, img: screenshot(s.file)! })).filter((s) => s.img);
 const leadShot = t.heroImage ? shots[0] : undefined;
 const laterShots = t.heroImage ? shots.slice(1) : shots;
+const leadFull = leadShot ? await getImage({ src: leadShot.img, format: 'webp' }) : undefined;
 const commands = t.install.filter((i) => i.command);
 const quick = commands[0];
 const linkOnly = t.install.find((i) => !i.command);
@@ -121,13 +122,13 @@ const app = {
         {leadShot && (
           <figure>
             <Image src={leadShot.img} alt={leadShot.alt} widths={[...new Set([480, 800, 1200].filter((w) => w < leadShot.img.width).concat(Math.min(1600, leadShot.img.width)))]} sizes="(min-width: 60rem) 46rem, calc(100vw - 2.5rem)" loading="eager" fetchpriority="high" />
-            {leadShot.caption && <figcaption>{leadShot.caption}</figcaption>}
+            {leadShot.caption && <figcaption>{leadShot.caption} (<a href={leadFull!.src}>full-size screenshot</a>)</figcaption>}
           </figure>
         )}
         <h2 id="overview">What {t.name} is</h2>
         {t.pitch.map((p) => <p set:html={fmt(p)} />)}
 
-        <h2 id="features">What it does</h2>
+        <h2 id="features">What {t.name} does</h2>
         <ul class="features">
           {t.features.map((f) => (
             <li><h3>{f.title}</h3><p set:html={fmt(f.text)} /></li>
@@ -147,7 +148,7 @@ const app = {
 
         {t.quickstart && (
           <>
-            <h2 id="first-run">First run</h2>
+            <h2 id="first-run">First run with {t.name}</h2>
             {t.quickstartIntro && <p class="callout">{t.quickstartIntro}</p>}
             {t.quickstartParts
               ? t.quickstartParts.map((q) => <Command label={q.label} command={q.code} />)
@@ -156,7 +157,7 @@ const app = {
           </>
         )}
 
-        {laterShots.length > 0 && <h2 id="screenshots">Screenshots</h2>}
+        {laterShots.length > 0 && <h2 id="screenshots">{t.name} screenshots</h2>}
         {laterShots.map((s) => (
           <figure>
             <Image src={s.img} alt={s.alt} widths={[...new Set([480, 800, 1200].filter((w) => w < s.img.width).concat(Math.min(1600, s.img.width)))]} sizes="(min-width: 60rem) 46rem, calc(100vw - 2.5rem)" loading="lazy" />

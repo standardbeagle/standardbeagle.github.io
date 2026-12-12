@@ -11,7 +11,7 @@ const search = [t.name, t.tagline, t.primaryKeyword, ...t.secondaryKeywords, t.l
 <li class="card" data-search={searchable ? search : undefined}>
   <H><a href={`/tools/${t.slug}/`}>{t.name}</a></H>
   <p>{t.tagline}</p>
-  {install && <p class="card-install">Install: {install}</p>}
+  {install ? <p class="card-install">Install: {install}</p> : showInstall && t.platforms && <p class="card-install">Install: {t.platforms}, from the install guide</p>}
   <ul class="tags" aria-label="Details">
     <li>{t.language}</li>
     <li>{t.license ?? 'No license file'}</li>

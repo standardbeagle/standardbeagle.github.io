@@ -114,5 +114,17 @@
   "order": 2,
   "featured": true,
   "h1Sub": "MCP server for browser debugging",
-  "platforms": "macOS, Linux, Windows"
+  "platforms": "macOS, Linux, Windows",
+  "quickstartParts": [
+    {
+      "label": "Start your dev server behind agnt's proxy, then your AI coding tool",
+      "code": "npx -y @standardbeagle/agnt"
+    },
+    {
+      "label": "Or name the AI coding tool (codex, opencode, cursor-agent, aider)",
+      "code": "npx -y @standardbeagle/agnt run claude"
+    }
+  ],
+  "quickstartIntro": "Run it in your project directory.",
+  "quickstartNote": "Open the proxy URL from agnt's status bar, then ask your AI: \"Check this page for layout problems.\""
 }

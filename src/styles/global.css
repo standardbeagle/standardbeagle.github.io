@@ -48,7 +48,7 @@ code, pre, kbd { font-family: var(--mono); font-size: 0.92em; }
 :not(pre) > code { background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px; padding: 0.05em 0.35em; }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -0.01em; font-family: var(--display); color: var(--forest); }
 h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); color: var(--fg); margin: 0 0 1rem; font-weight: 900; }
-h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 900; margin: 3rem 0 1rem; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 900; color: var(--fg); margin: 3rem 0 1rem; }
 h3 { font-size: 1.1rem; font-weight: 700; margin: 0 0 0.4rem; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--phosphor); color: var(--on-phosphor); padding: 0.5rem 1rem; z-index: 10; }
@@ -204,7 +204,7 @@ pre.code { background: #071c17; color: #e9f5ef; border: 1px solid var(--border);
 .brand { align-items: center; gap: 0.7rem; text-decoration: none; color: var(--fg); }
 .brand-tile { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; background: #030604; }
 .brand-tile img { width: 40px; height: auto; }
-.brand-word { font-family: var(--display); font-weight: 700; font-size: 1.02rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; }
+.brand-word { font-family: var(--display); font-weight: 700; font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; }
 .brand-word small { display: block; font-family: var(--sans); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: none; color: var(--dim); }
 .site-footer .foot p, .site-footer { color: #f1faf7; }
 .hero .lead { color: #1f2523; }
@@ -216,10 +216,12 @@ pre.code { background: #071c17; color: #e9f5ef; border: 1px solid var(--border);
 
 /* Focus on dark surfaces: the link green is under 3:1 there, the terminal green is over 10:1. */
 .site-footer a:focus-visible, .crt-lines a:focus-visible, .cmd pre:focus-visible { outline: 2px solid #5dff94; outline-offset: 3px; }
-.crt-lines a { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+.crt-lines a { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: end; }
 .crt-lines a > * { grid-column: 1; }
 .crt-lines .crt-go { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: #a8c9bd; font-size: 0.85rem; white-space: nowrap; }
 .crt-lines a:hover .crt-go, .crt-lines a:focus-visible .crt-go { color: #5dff94; }
 .crt-lines code::before { user-select: none; }
-@media (max-width: 40rem) { .cmd pre code { white-space: pre-wrap; overflow-wrap: anywhere; } }
+.cmd pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .callout { background: var(--surface-2); border-left: 4px solid var(--orange); padding: 0.75rem 1rem; border-radius: 0 4px 4px 0; }
+/* A section with one card: a single readable column, not one card beside two empty ones. */
+.grid:has(> :only-child) { grid-template-columns: minmax(0, 40rem); }

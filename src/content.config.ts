@@ -49,6 +49,7 @@ const tools = defineCollection({
 const blog = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/blog' }),
   schema: z.object({
+    cta: z.array(z.object({ label: z.string(), href: z.string() })).optional(), // buttons under the lead
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
