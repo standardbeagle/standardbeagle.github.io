@@ -13,6 +13,7 @@ const tools = defineCollection({
     featured: z.boolean().default(false),
     repo: z.string(),
     docsUrl: z.string().nullable(),
+    homeUrl: z.string().optional(),        // the project's own landing page on this host, when it is not the docs
     license: z.string().nullable(),
     language: z.string(),
     category: z.enum(['terminal', 'agent-infra', 'mcp', 'shell', 'database', 'library']),
@@ -30,6 +31,7 @@ const tools = defineCollection({
     install: z.array(z.object({ label: z.string(), command: z.string().nullable(), verified_by: z.string() })),
     installNote: z.string().optional(),
     quickstart: z.string().nullable().optional(),
+    quickstartLabel: z.string().optional(),
     requirements: z.string().nullable().optional(),
     platforms: z.string().optional(),
     screenshots: z.array(z.object({ file: z.string(), source: z.string(), alt: z.string(), caption: z.string().optional() })).default([]),

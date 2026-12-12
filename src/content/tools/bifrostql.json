@@ -65,7 +65,7 @@
       "verified_by": "README CLI Tool section documents it; https://api.nuget.org/v3-flatcontainer/bifrostql.tool/index.json lists 18 versions, latest 0.4.989"
     }
   ],
-  "quickstart": "using BifrostQL.Core.Model;\nusing BifrostQL.Server;\nusing BifrostQL.SqlServer;\n\nDbConnFactoryResolver.Register(BifrostDbProvider.SqlServer, cs => new SqlServerDbConnFactory(cs));\n\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddBifrostQL(o => o.BindStandardConfig(builder.Configuration));\nvar app = builder.Build();\napp.UseBifrostQL();\nawait app.RunAsync();",
+  "quickstart": "// appsettings.json\n{\n  \"ConnectionStrings\": {\n    \"bifrost\": \"Server=localhost;Database=mydb;User Id=sa;Password=xxx\"\n  },\n  \"BifrostQL\": { \"Path\": \"/graphql\", \"Playground\": \"/graphiql\", \"DisableAuth\": true }\n}\n\n// Program.cs\nusing BifrostQL.Core.Model;\nusing BifrostQL.Server;\nusing BifrostQL.SqlServer;\n\nDbConnFactoryResolver.Register(BifrostDbProvider.SqlServer, cs => new SqlServerDbConnFactory(cs));\n\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddBifrostQL(o => o.BindStandardConfig(builder.Configuration));\nvar app = builder.Build();\napp.UseBifrostQL();\nawait app.RunAsync();",
   "requirements": ".NET 9, 10 or 11 (the libraries target net9.0, net10.0 and net11.0)",
   "screenshots": [
     {
@@ -98,5 +98,7 @@
   "title": "BifrostQL: a GraphQL API for your existing database",
   "h1Sub": "GraphQL API for your existing database",
   "platforms": "Windows, Linux, macOS",
-  "packageVersion": "0.4.989 (NuGet)"
+  "packageVersion": "0.4.989 (NuGet)",
+  "quickstartLabel": "SQL Server: appsettings.json and Program.cs",
+  "installNote": "An API needs BifrostQL.Server plus one database package: BifrostQL.SqlServer (shown), BifrostQL.Ngsql for PostgreSQL, BifrostQL.MySql or BifrostQL.Sqlite. The CLI tool is separate and optional."
 }

@@ -50,14 +50,14 @@
   ],
   "install": [
     {
-      "label": "Go",
-      "command": "go install github.com/standardbeagle/mcp-tui@latest",
-      "verified_by": "Documented in README Install; go.mod module line is github.com/standardbeagle/mcp-tui; proxy.golang.org @latest resolves v0.11.0 (tag refs/tags/v0.11.0)."
-    },
-    {
       "label": "npm",
       "command": "npm install -g @standardbeagle/mcp-tui",
       "verified_by": "Documented in README Install; npm view @standardbeagle/mcp-tui returns version 0.11.0."
+    },
+    {
+      "label": "Go",
+      "command": "go install github.com/standardbeagle/mcp-tui@latest",
+      "verified_by": "Documented in README Install; go.mod module line is github.com/standardbeagle/mcp-tui; proxy.golang.org @latest resolves v0.11.0 (tag refs/tags/v0.11.0)."
     }
   ],
   "quickstart": "mcp-tui --url http://localhost:8080/mcp                 # TUI\nmcp-tui --cmd node --args server.js                     # a stdio server\nmcp-tui --url http://localhost:8080/mcp tool list       # CLI\nmcp-tui verify http://localhost:8080/mcp                # spec and security probes",

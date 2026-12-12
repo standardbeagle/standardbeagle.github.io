@@ -8,8 +8,9 @@ import path from 'node:path';
 const root = process.cwd();
 const font400 = fs.readFileSync(path.join(root, 'src/fonts/inter-latin-400-normal.woff'));
 const font700 = fs.readFileSync(path.join(root, 'src/fonts/inter-latin-700-normal.woff'));
-const markSvg = fs.readFileSync(path.join(root, 'public/brand/mark.svg'), 'utf8');
-const mark = `data:image/svg+xml;base64,${Buffer.from(markSvg).toString('base64')}`;
+// The brand lockup (mark + wordmark, paths only), so the card carries the real logo.
+const lockupSvg = fs.readFileSync(path.join(root, 'public/brand/lockup.svg'), 'utf8');
+const lockup = `data:image/svg+xml;base64,${Buffer.from(lockupSvg).toString('base64')}`;
 
 const h = (type: string, style: object, children?: unknown, extra: object = {}) => ({ type, props: { style, children, ...extra } });
 
@@ -20,8 +21,7 @@ export async function ogPng({ eyebrow, title, subtitle }: { eyebrow: string; tit
     backgroundImage: 'linear-gradient(rgba(93,255,148,0.06) 1px, transparent 1px)', backgroundSize: '100% 6px',
   }, [
     h('div', { display: 'flex', alignItems: 'center', gap: '20px' }, [
-      h('img', { width: '72px', height: '72px' }, undefined, { src: mark, width: 72, height: 72 }),
-      h('div', { fontSize: '30px', color: '#5dff94', letterSpacing: '0.02em' }, 'standard beagle'),
+      h('img', { width: '406px', height: '100px' }, undefined, { src: lockup, width: 406, height: 100 }),
     ]),
     h('div', { display: 'flex', flexDirection: 'column', gap: '18px' }, [
       h('div', { fontSize: '26px', color: '#ffc857', textTransform: 'uppercase', letterSpacing: '0.08em' }, eyebrow),

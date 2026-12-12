@@ -45,7 +45,7 @@
     },
     {
       "title": "Bounded background servers",
-      "text": "Per-root index servers exit when idle, cap how many run at once and how much memory each uses, and stop when their root is deleted; lci servers and lci shutdown manage them."
+      "text": "Per-root index servers exit when idle, cap how many run at once and how much memory each uses, and stop when their root is deleted."
     }
   ],
   "install": [

@@ -3,33 +3,50 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ToolCard from '../components/ToolCard.astro';
 import { CATEGORIES, CATEGORY_ORDER, fmtDate } from '../lib/site';
+import { fmt } from '../lib/fmt';
 
 const tools = (await getCollection('tools')).sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
 const flagship = tools.find((t) => t.data.slug === 'beagle-term')!;
 const f = flagship.data;
 const featured = tools.filter((t) => t.data.featured && t.data.slug !== 'beagle-term');
+// The hero's terminal panel: each featured tool's first verified one-line install command, verbatim.
+const panel = featured
+  .map((t) => ({ slug: t.data.slug, name: t.data.name, cmd: t.data.install.find((i) => i.command && !/update/i.test(i.label) && !i.command.includes('\n') && !i.command.startsWith('{') && i.command.length <= 46)?.command }))
+  .filter((x) => x.cmd)
+  .slice(0, 4);
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: tools.filter((t) => t.data.category === c) })).filter((g) => g.tools.length);
 ---
 <Base
-  title="Standard Beagle: developer tools, MCP servers and agent infrastructure"
+  title="Standard Beagle: developer tools for AI coding agents and MCP"
   description="Open-source tools for developers working with AI coding agents: BeagleTerm, a terminal whose sessions survive the window, plus MCP servers, code search and database APIs."
   path="/"
   ogImage="/og/home.png"
 >
   <header class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Open-source developer tools</p>
-      <h1>Tools for developers who work alongside AI coding agents</h1>
-      <p class="lead">
-        A terminal that keeps your sessions when the window closes. MCP servers that show your agent the live
-        page in your browser, search your code, and keep dozens of tool definitions out of its context window.
-        APIs over the databases you already run. Source for every tool is on GitHub.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/tools/">Browse the tools</a>
-        <a class="btn btn-ghost" href="https://dev.standardbeagle.com/beagle-term/guide/install/">Install BeagleTerm</a>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Open-source developer tools</p>
+        <h1>Tools for developers who work alongside AI coding agents</h1>
+        <p class="lead">
+          A terminal that keeps your sessions when the window closes. MCP servers that show your agent the live
+          page in your browser, search your code, and keep dozens of tool definitions out of its context window.
+          APIs over the databases you already run. Source for every tool is on GitHub.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/tools/">Browse the tools</a>
+          <a class="btn btn-ghost" href="https://dev.standardbeagle.com/beagle-term/guide/install/">Install BeagleTerm</a>
+        </div>
       </div>
+      <figure class="crt" aria-labelledby="crt-cap">
+        <div class="crt-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <ul class="crt-lines">
+          {panel.map((p) => (
+            <li><a href={`/tools/${p.slug}/#install`}><span class="crt-comment"># {p.name}</span><code>{p.cmd}</code></a></li>
+          ))}
+        </ul>
+        <figcaption id="crt-cap" class="visually-hidden">Install commands for {panel.map((p) => p.name).join(', ')}; each links to the tool's install section.</figcaption>
+      </figure>
     </div>
   </header>
 
@@ -44,12 +61,12 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
       </div>
     </div>
     <ul class="features two" aria-label="BeagleTerm highlights" style="margin-top:2rem">
-      {f.features.slice(0, 4).map((x) => <li><h3>{x.title}</h3><p>{x.text}</p></li>)}
+      {f.features.slice(0, 4).map((x) => <li><h3>{x.title}</h3><p set:html={fmt(x.text)} /></li>)}
     </ul>
   </section>
 
   <section class="wrap section" aria-labelledby="popular">
-    <h2 id="popular" style="margin-top:0">Popular tools: MCP servers, code search, bash on Windows and GraphQL</h2>
+    <h2 id="popular" style="margin-top:0">Popular tools</h2>
     <ul class="grid">{featured.map((t) => <ToolCard tool={t} showInstall />)}</ul>
   </section>
 

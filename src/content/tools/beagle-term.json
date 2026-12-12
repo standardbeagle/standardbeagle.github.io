@@ -2,7 +2,7 @@
   "slug": "beagle-term",
   "name": "BeagleTerm",
   "repo": "https://github.com/standardbeagle/beagle-term",
-  "docsUrl": "https://dev.standardbeagle.com/beagle-term/",
+  "docsUrl": "https://dev.standardbeagle.com/beagle-term/guide/",
   "license": "Apache-2.0",
   "language": "C#",
   "category": "terminal",
@@ -81,5 +81,6 @@
   "platforms": "Windows 11 x64, Linux x64",
   "installNote": "BeagleTerm ships a self-updating Windows installer and a Linux x64 archive; the install steps change with each release, so they live in one place.",
   "h1Sub": "Persistent terminal sessions for Windows, WSL and SSH",
-  "heroImage": false
+  "heroImage": false,
+  "homeUrl": "https://dev.standardbeagle.com/beagle-term/"
 }

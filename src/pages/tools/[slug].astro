@@ -18,7 +18,7 @@ const { tool, all } = Astro.props;
 const t = tool.data;
 const path = `/tools/${t.slug}/`;
 const base = t.title ?? `${t.name}: ${t.primaryKeyword}`;
-const title = base.length <= 50 ? `${base} | Standard Beagle` : base; // keep titles under ~68 chars
+const title = base.length <= 47 ? `${base} | Standard Beagle` : base; // titles stay within ~65 chars
 const cat = CATEGORIES[t.category];
 const bySlug = new Map(all.map((e) => [e.data.slug, e]));
 const related = t.related.map((s) => bySlug.get(s)).filter((e): e is CollectionEntry<'tools'> => !!e);
@@ -37,11 +37,21 @@ const requirements = t.requirements?.replace(/\.+$/, '');
 const version = t.packageVersion ?? t.latestRelease?.tag;
 const shotImages = await Promise.all(
   shots.slice(0, 3).map(async (s) => {
-    const img = await getImage({ src: s.img, width: Math.min(1200, s.img.width), format: 'webp' });
+    const img = await getImage({ src: s.img, width: Math.min(1600, s.img.width), format: 'webp' });
     return { '@type': 'ImageObject', url: abs(img.src), width: img.attributes.width, height: img.attributes.height, caption: s.caption ?? s.alt };
   }),
 );
 
+const webpage = {
+  '@type': 'WebPage',
+  '@id': `${abs(path)}#webpage`,
+  url: abs(path),
+  name: title,
+  description: t.metaDescription,
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  mainEntity: { '@id': `${abs(path)}#software` },
+  inLanguage: 'en',
+};
 const app = {
   '@type': ['SoftwareApplication', 'SoftwareSourceCode'],
   '@id': `${abs(path)}#software`,
@@ -50,14 +60,14 @@ const app = {
   url: abs(path),
   applicationCategory: 'DeveloperApplication',
   ...(t.platforms ? { operatingSystem: t.platforms } : {}),
-  ...(t.packageVersion ? {} : t.latestRelease ? { softwareVersion: t.latestRelease.tag.replace(/^v/, '') } : {}),
+  ...(version ? { softwareVersion: version.replace(/^v/, '').replace(/\s.*$/, '') } : {}),
   ...(licenseUrl ? { license: licenseUrl } : {}),
   programmingLanguage: t.language,
   codeRepository: t.repo,
   ...(t.docsUrl ? { softwareHelp: { '@type': 'CreativeWork', url: t.docsUrl } } : {}),
   ...(installHref ? { installUrl: installHref } : {}),
   ...(requirements ? { softwareRequirements: plain(requirements) } : {}),
-  sameAs: [t.repo, ...(t.docsUrl ? [t.docsUrl] : [])],
+  sameAs: [t.repo, ...(t.homeUrl ? [t.homeUrl] : []), ...(t.docsUrl ? [t.docsUrl] : [])],
   image: abs(`/og/tools/${t.slug}.png`),
   ...(shotImages.length ? { screenshot: shotImages } : {}),
   keywords: [t.primaryKeyword, ...t.secondaryKeywords].join(', '),
@@ -72,13 +82,13 @@ const app = {
   path={path}
   ogImage={`/og/tools/${t.slug}.png`}
   crumbs={[{ name: 'Tools', path: '/tools/' }, { name: t.name, path }]}
-  jsonLd={[app]}
+  jsonLd={[webpage, app]}
 >
   <article>
     <header class="hero">
       <div class="wrap">
         <p class="eyebrow">{cat.label}</p>
-        <h1>{t.name}{t.h1Sub && <span class="h1-sub">{t.h1Sub}</span>}</h1>
+        <h1>{t.name}{t.h1Sub && <><span class="visually-hidden">: </span><span class="h1-sub">{t.h1Sub}</span></>}</h1>
         <p class="lead">{t.tagline}</p>
         {quick && (
           <div class="quick">
@@ -98,7 +108,7 @@ const app = {
       <div class="prose">
         {leadShot && (
           <figure>
-            <Image src={leadShot.img} alt={leadShot.alt} widths={[480, 800, 1200].filter((w) => w <= leadShot.img.width)} sizes="(min-width: 60rem) 46rem, 100vw" loading="eager" fetchpriority="high" />
+            <Image src={leadShot.img} alt={leadShot.alt} widths={[...new Set([480, 800, 1200].filter((w) => w < leadShot.img.width).concat(Math.min(1600, leadShot.img.width)))]} sizes="(min-width: 60rem) 46rem, calc(100vw - 2.5rem)" loading="eager" fetchpriority="high" />
             {leadShot.caption && <figcaption>{leadShot.caption}</figcaption>}
           </figure>
         )}
@@ -126,14 +136,14 @@ const app = {
         {t.quickstart && (
           <>
             <h2 id="first-run">First run</h2>
-            <Command label="Example" command={t.quickstart} />
+            <Command label={t.quickstartLabel ?? 'Example'} command={t.quickstart} />
           </>
         )}
 
         {laterShots.length > 0 && <h2 id="screenshots">Screenshots</h2>}
         {laterShots.map((s) => (
           <figure>
-            <Image src={s.img} alt={s.alt} widths={[480, 800, 1200].filter((w) => w <= s.img.width)} sizes="(min-width: 60rem) 46rem, 100vw" loading="lazy" />
+            <Image src={s.img} alt={s.alt} widths={[...new Set([480, 800, 1200].filter((w) => w < s.img.width).concat(Math.min(1600, s.img.width)))]} sizes="(min-width: 60rem) 46rem, calc(100vw - 2.5rem)" loading="lazy" />
             {s.caption && <figcaption>{s.caption}</figcaption>}
           </figure>
         ))}
@@ -149,9 +159,10 @@ const app = {
         <h2 id="facts">At a glance</h2>
         <dl>
           <dt>Language</dt><dd>{t.language}</dd>
-          <dt>License</dt><dd>{t.license ?? 'None in the repository'}</dd>
+          <dt>License</dt><dd>{t.license ?? 'No license file'}</dd>
           {version && (<><dt>Version</dt><dd>{version}{!t.packageVersion && t.latestRelease && <> ({t.latestRelease.date})</>}</dd></>)}
           {t.platforms && (<><dt>Runs on</dt><dd>{t.platforms}</dd></>)}
+          {t.homeUrl && (<><dt>Home</dt><dd><a href={t.homeUrl}>{t.homeUrl.replace('https://dev.standardbeagle.com', '')}</a></dd></>)}
           {t.docsUrl && (<><dt>Docs</dt><dd><a href={t.docsUrl}>{t.docsUrl.replace('https://dev.standardbeagle.com', '')}</a></dd></>)}
           <dt>Source</dt><dd><a href={t.repo}>{t.repo.replace('https://github.com/', '')}</a></dd>
         </dl>

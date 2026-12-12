@@ -9,7 +9,7 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
 const list = {
   '@type': 'ItemList',
   name: 'Standard Beagle developer tools',
-  itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/tools/${t.data.slug}/`), name: t.data.name })),
+  itemListElement: groups.flatMap((g) => g.tools).map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/tools/${t.data.slug}/`), name: t.data.name })),
 };
 ---
 <Base
@@ -30,8 +30,8 @@ const list = {
     </div>
   </header>
   <div class="wrap section">
-    <form class="search" role="search" action="/tools/" method="get">
-      <label for="q" class="visually-hidden">Filter tools</label>
+    <form class="search" role="search" action="/tools/" method="get" aria-label="Filter tools">
+      <label for="q" class="search-label">Filter tools</label>
       <input id="q" name="q" type="search" placeholder="Filter: MCP, terminal, GraphQL…" autocomplete="off" />
     </form>
     <p id="filter-status" class="muted filter-status" role="status" aria-live="polite"></p>
@@ -40,7 +40,7 @@ const list = {
       <section aria-labelledby={`cat-${g.key}`} data-group>
         <h2 id={`cat-${g.key}`}>{g.label}</h2>
         <p class="muted">{g.blurb}</p>
-        <ul class="grid">{g.tools.map((t) => <ToolCard tool={t} />)}</ul>
+        <ul class="grid">{g.tools.map((t) => <ToolCard tool={t} searchable />)}</ul>
       </section>
     ))}
   </div>

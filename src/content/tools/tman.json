@@ -50,14 +50,14 @@
   ],
   "install": [
     {
-      "label": "npm",
-      "command": "npm install -g @standardbeagle/tman",
-      "verified_by": "Documented in README; `npm view @standardbeagle/tman` returns the package (version 0.7.17, published 2026-11-25), which lags the latest GitHub release v0.14.0."
-    },
-    {
       "label": "Shell script (Linux, macOS)",
       "command": "curl -fsSL https://raw.githubusercontent.com/standardbeagle/tman/main/install.sh | sh",
       "verified_by": "Documented in README; install.sh answers 200 on main and downloads tman-<os>-<arch>.tar.gz from the latest release; v0.14.0 carries linux-x64, linux-arm64, osx-x64, osx-arm64 and win-x64 assets."
+    },
+    {
+      "label": "npm (0.7.17, behind the latest release)",
+      "command": "npm install -g @standardbeagle/tman",
+      "verified_by": "Documented in README; `npm view @standardbeagle/tman` returns the package (version 0.7.17, published 2026-11-25), which lags the latest GitHub release v0.14.0."
     }
   ],
   "quickstart": "# supervise anything\ntman run --max-time 10m --max-mem 2g -- npm test\n\n# adopt in a project (auto-detects npm / pytest / go / make)\ncd your-project\ntman init --shims --gitignore\n./test        # now supervised: stall backstop, dedup + parallel gating",

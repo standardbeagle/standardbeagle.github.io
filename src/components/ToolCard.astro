@@ -1,18 +1,19 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-interface Props { tool: CollectionEntry<'tools'>; level?: 'h2' | 'h3'; showInstall?: boolean }
-const { tool, level = 'h3', showInstall = false } = Astro.props;
+interface Props { tool: CollectionEntry<'tools'>; level?: 'h2' | 'h3'; showInstall?: boolean; searchable?: boolean }
+const { tool, level = 'h3', showInstall = false, searchable = false } = Astro.props;
 const t = tool.data;
 const H = level;
-const install = showInstall ? t.install.find((i) => i.command && !i.command.includes('\n') && !i.command.startsWith('{'))?.command : undefined;
+// The install methods, named: the commands themselves are on the tool page, one click away.
+const install = showInstall ? t.install.filter((i) => i.command && !/update/i.test(i.label)).map((i) => i.label.replace(/\s*\(.*\)$/, '')).filter((v, i, a) => a.indexOf(v) === i).slice(0, 4).join(' · ') : undefined;
 const search = [t.name, t.tagline, t.primaryKeyword, ...t.secondaryKeywords, t.language, t.category].join(' ').toLowerCase();
 ---
-<li class="card" data-search={search}>
+<li class="card" data-search={searchable ? search : undefined}>
   <H><a href={`/tools/${t.slug}/`}>{t.name}</a></H>
   <p>{t.tagline}</p>
-  {install && <code class="card-cmd">{install}</code>}
+  {install && <p class="card-install">Install: {install}</p>}
   <ul class="tags" aria-label="Details">
     <li>{t.language}</li>
-    {t.license && <li>{t.license}</li>}
+    <li>{t.license ?? 'No license file'}</li>
   </ul>
 </li>
