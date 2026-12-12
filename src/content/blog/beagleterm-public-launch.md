@@ -13,7 +13,8 @@ under the Apache-2.0 license, and the first beta built from it is out:
 
 BeagleTerm is a desktop terminal whose sessions live on a server process, not in the window. Close the
 window and your shells, running commands and agent chats are still there when you open it again. Closing
-a single tab detaches it: the work keeps running, and the tab comes back from the Detached list.
+a single tab detaches it: the work keeps running, and the tab comes back from the
+sidebar's list of closed desktops.
 
 If you have used tmux, the model is familiar: the session server is the source of truth and the window
 is a client that attaches and detaches. The difference is that BeagleTerm does it on Windows, with a GUI,
@@ -28,7 +29,7 @@ terminal or agent that needs your input shows up in the dock instead of waiting 
 ## What is in the beta
 
 - **Windows 11 x64**: a per-user installer that updates itself.
-- **Linux x64**: a release archive; it needs the .NET 10 runtime.
+- **Linux x64**: a release archive; it needs the .NET 10 runtime and WebKitGTK 4.1.
 - **macOS**: a preview. It is unsigned and not yet tested on a Mac, and this beta has no macOS archive;
   archives ship from the first release built after the repository went public.
 - **Remote hosts** reached over WSL or SSH must be Linux x64.

@@ -24,7 +24,7 @@ const org = {
   name: SITE.name,
   url: `${SITE.url}/`,
   logo: { '@type': 'ImageObject', url: abs(SITE.logo.raster), width: 512, height: 512 },
-  sameAs: [SITE.github],
+  sameAs: ['https://standardbeagle.com/', SITE.github],
 };
 const website = {
   '@type': 'WebSite',
@@ -33,11 +33,12 @@ const website = {
   name: 'Standard Beagle developer tools',
   publisher: { '@id': `${SITE.url}/#org` },
   inLanguage: 'en',
-  potentialAction: {
+  // The search box lives on the home page's graph only, where the site name is described.
+  ...(path === '/' ? { potentialAction: {
     '@type': 'SearchAction',
     target: { '@type': 'EntryPoint', urlTemplate: `${SITE.url}/tools/?q={search_term_string}` },
     'query-input': 'required name=search_term_string',
-  },
+  } } : {}),
 };
 const breadcrumb = crumbs.length
   ? {
@@ -47,7 +48,7 @@ const breadcrumb = crumbs.length
       })),
     }
   : null;
-const graph = { '@context': 'https://schema.org', '@graph': [org, website, ...(breadcrumb ? [breadcrumb] : []), ...jsonLd] };
+const graph = { '@context': 'https://schema.org', '@graph': noindex ? [org] : [org, website, ...(breadcrumb ? [breadcrumb] : []), ...jsonLd] };
 // The exact page is "page"; a section's index while inside it is "true" (the user is somewhere under it).
 const current = (p: string) => (path === p ? 'page' : p !== '/' && path.startsWith(p) ? 'true' : undefined);
 ---
@@ -67,6 +68,7 @@ const current = (p: string) => (path === p ? 'page' : p !== '/' && path.startsWi
     <meta name="theme-color" content="#00ac91" />
     <link rel="preload" href="/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/nunito-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -82,13 +84,13 @@ const current = (p: string) => (path === p ? 'page' : p !== '/' && path.startsWi
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${title}: card on a green phosphor terminal background`} />
+    <meta property="og:image:alt" content={`${title}. ${description}`} />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
-    <meta name="twitter:image:alt" content={`${title}: card on a green phosphor terminal background`} />
+    <meta name="twitter:image:alt" content={`${title}. ${description}`} />
       </>
     )}
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
@@ -98,7 +100,7 @@ const current = (p: string) => (path === p ? 'page' : p !== '/' && path.startsWi
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap bar">
-        <a class="brand" href="/" aria-label="Standard Beagle developer tools, home"><Logo /></a>
+        <a class="brand" href="/"><Logo /></a>
         <nav aria-label="Main">
           <ul>
             <li><a href="https://dev.standardbeagle.com/beagle-term/">BeagleTerm</a></li>
@@ -124,7 +126,7 @@ const current = (p: string) => (path === p ? 'page' : p !== '/' && path.startsWi
     </main>
     <footer class="site-footer">
       <div class="wrap foot">
-        <p>Standard Beagle builds developer tools in the open. Source, issues and releases are on <a href={SITE.github}>GitHub</a>.</p>
+        <p><a href="https://standardbeagle.com/">Standard Beagle</a> builds developer tools in the open. Source, issues and releases are on <a href={SITE.github}>GitHub</a>.</p>
         <ul>
           <li><a href="https://dev.standardbeagle.com/beagle-term/">BeagleTerm</a></li>
           <li><a href="https://dev.standardbeagle.com/beagle-term/guide/">BeagleTerm guide</a></li>
@@ -132,6 +134,7 @@ const current = (p: string) => (path === p ? 'page' : p !== '/' && path.startsWi
           <li><a href="/blog/">Changelog</a></li>
           <li><a href="/blog/rss.xml">RSS</a></li>
           <li><a href="/sitemap.xml">Sitemap</a></li>
+          <li><a href="https://standardbeagle.com/">standardbeagle.com</a></li>
         </ul>
       </div>
     </footer>

@@ -11,5 +11,5 @@ const isShell = !command.includes('\n') && !command.trimStart().startsWith('{');
     <span class="cmd-label">{label ?? ''}</span>
     <button class="copy" type="button" data-copy={command} aria-label={`Copy ${label ? label + ' ' : ''}command`} hidden>Copy</button>
   </div>
-  <pre tabindex="0" role="region" aria-label={`${label ?? 'Command'} (code)`}><code class:list={[{ shell: isShell }]}>{command}</code></pre>
+  <pre tabindex="0" role="group" aria-label={`${label ?? 'Command'} (code)`}><code class:list={[{ shell: isShell }]}>{command}</code></pre>
 </div>

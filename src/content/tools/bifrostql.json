@@ -65,7 +65,7 @@
       "verified_by": "README CLI Tool section documents it; https://api.nuget.org/v3-flatcontainer/bifrostql.tool/index.json lists 18 versions, latest 0.4.989"
     }
   ],
-  "quickstart": "// appsettings.json\n{\n  \"ConnectionStrings\": {\n    \"bifrost\": \"Server=localhost;Database=mydb;User Id=sa;Password=xxx\"\n  },\n  \"BifrostQL\": { \"Path\": \"/graphql\", \"Playground\": \"/graphiql\", \"DisableAuth\": true }\n}\n\n// Program.cs\nusing BifrostQL.Core.Model;\nusing BifrostQL.Server;\nusing BifrostQL.SqlServer;\n\nDbConnFactoryResolver.Register(BifrostDbProvider.SqlServer, cs => new SqlServerDbConnFactory(cs));\n\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddBifrostQL(o => o.BindStandardConfig(builder.Configuration));\nvar app = builder.Build();\napp.UseBifrostQL();\nawait app.RunAsync();",
+  "quickstart": "// appsettings.json\n{\n  \"ConnectionStrings\": {\n    \"bifrost\": \"Server=localhost;Database=mydb;User Id=YOUR_READ_ONLY_LOGIN;Password=YOUR_PASSWORD\"\n  },\n  \"BifrostQL\": { \"Path\": \"/graphql\", \"Playground\": \"/graphiql\", \"DisableAuth\": true }\n}\n\n// Program.cs\nusing BifrostQL.Core.Model;\nusing BifrostQL.Server;\nusing BifrostQL.SqlServer;\n\nDbConnFactoryResolver.Register(BifrostDbProvider.SqlServer,\n    cs => new SqlServerDbConnFactory(cs));\n\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddBifrostQL(o => o.BindStandardConfig(builder.Configuration));\nvar app = builder.Build();\napp.UseBifrostQL();\nawait app.RunAsync();",
   "requirements": ".NET 9, 10 or 11 (the libraries target net9.0, net10.0 and net11.0)",
   "screenshots": [
     {
@@ -103,5 +103,15 @@
   "installNote": "An API needs BifrostQL.Server plus one database package: BifrostQL.SqlServer (shown), BifrostQL.Ngsql for PostgreSQL, BifrostQL.MySql or BifrostQL.Sqlite. The CLI tool is separate and optional.",
   "quickInstall": "dotnet add package BifrostQL.Server\ndotnet add package BifrostQL.SqlServer",
   "quickInstallLabel": "Quick install for SQL Server: two packages",
-  "quickstartNote": "For a local trial only: DisableAuth turns authentication off. Point it at a disposable database with a least-privilege login, not sa."
+  "quickstartIntro": "For a local trial only: DisableAuth turns API authentication off. Point it at a disposable database with a least-privilege login, never sa.",
+  "quickstartParts": [
+    {
+      "label": "appsettings.json",
+      "code": "{\n  \"ConnectionStrings\": {\n    \"bifrost\": \"Server=localhost;Database=mydb;User Id=YOUR_READ_ONLY_LOGIN;Password=YOUR_PASSWORD\"\n  },\n  \"BifrostQL\": { \"Path\": \"/graphql\", \"Playground\": \"/graphiql\", \"DisableAuth\": true }\n}"
+    },
+    {
+      "label": "Program.cs",
+      "code": "using BifrostQL.Core.Model;\nusing BifrostQL.Server;\nusing BifrostQL.SqlServer;\n\nDbConnFactoryResolver.Register(BifrostDbProvider.SqlServer,\n    cs => new SqlServerDbConnFactory(cs));\n\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddBifrostQL(o => o.BindStandardConfig(builder.Configuration));\nvar app = builder.Build();\napp.UseBifrostQL();\nawait app.RunAsync();"
+    }
+  ]
 }

@@ -26,7 +26,7 @@
   --orange: #e36b26;         /* brand button orange (palette6): black text on it is 6.4:1 */
   --amber: #b82105;          /* palette13: eyebrows; 6.5:1 on white */
   --glow: none;
-  --on-phosphor: #000000;
+  --on-phosphor: #ffffff;
   --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
   --sans: "Nunito", "Nunito Fallback", system-ui, sans-serif;
   --display: "Montserrat", "Montserrat Fallback", system-ui, sans-serif;
@@ -211,6 +211,15 @@ pre.code { background: #071c17; color: #e9f5ef; border: 1px solid var(--border);
 
 /* Home flagship: pitch beside a real BeagleTerm window on wide screens. */
 .flagship-grid { display: grid; gap: 2rem; align-items: center; }
-@media (min-width: 64rem) { .flagship-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 36rem); } }
-.flagship-shot { margin: 0; }
+.flagship-shot { margin: 0.5rem 0 0; }
 .flagship-shot img { width: 100%; height: auto; box-shadow: 0 12px 32px rgba(8, 49, 42, .18); }
+
+/* Focus on dark surfaces: the link green is under 3:1 there, the terminal green is over 10:1. */
+.site-footer a:focus-visible, .crt-lines a:focus-visible, .cmd pre:focus-visible { outline: 2px solid #5dff94; outline-offset: 3px; }
+.crt-lines a { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+.crt-lines a > * { grid-column: 1; }
+.crt-lines .crt-go { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: #a8c9bd; font-size: 0.85rem; white-space: nowrap; }
+.crt-lines a:hover .crt-go, .crt-lines a:focus-visible .crt-go { color: #5dff94; }
+.crt-lines code::before { user-select: none; }
+@media (max-width: 40rem) { .cmd pre code { white-space: pre-wrap; overflow-wrap: anywhere; } }
+.callout { background: var(--surface-2); border-left: 4px solid var(--orange); padding: 0.75rem 1rem; border-radius: 0 4px 4px 0; }

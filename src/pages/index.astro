@@ -4,13 +4,14 @@ import Base from '../layouts/Base.astro';
 import ToolCard from '../components/ToolCard.astro';
 import { CATEGORIES, CATEGORY_ORDER, fmtDate } from '../lib/site';
 import { fmt } from '../lib/fmt';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { screenshot } from '../lib/screens';
 
 const tools = (await getCollection('tools')).sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
 const flagship = tools.find((t) => t.data.slug === 'beagle-term')!;
 const f = flagship.data;
 const flagShot = f.screenshots.map((x) => ({ ...x, img: screenshot(x.file) })).find((x) => x.img);
+const flagFull = flagShot ? await getImage({ src: flagShot.img!, format: 'webp' }) : undefined;
 const featured = tools.filter((t) => t.data.featured && t.data.slug !== 'beagle-term');
 // The hero's terminal panel: each featured tool's first verified one-line install command, verbatim.
 const panel = featured
@@ -22,7 +23,7 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
 ---
 <Base
   title="Standard Beagle: developer tools for AI coding agents and MCP"
-  description="Open-source tools for developers working with AI coding agents: BeagleTerm, a terminal whose sessions survive the window, plus MCP servers, code search and database APIs."
+  description="Standard Beagle tools for AI coding agents: BeagleTerm, a terminal whose sessions survive the window, plus MCP servers, code search and database APIs."
   path="/"
   ogImage="/og/home.png"
 >
@@ -45,7 +46,7 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
         <div class="crt-bar" aria-hidden="true"><span></span><span></span><span></span></div>
         <ul class="crt-lines">
           {panel.map((p) => (
-            <li><a href={`/tools/${p.slug}/#install`}><span class="crt-comment"># {p.name}</span><code class:list={[{ ps: /^[A-Z][a-z]+-[A-Z]/.test(p.cmd!) }]}>{p.cmd}</code></a></li>
+            <li><a href={`/tools/${p.slug}/#install`}><span class="crt-comment"># {p.name}</span><code class:list={[{ ps: /^[A-Z][a-z]+-[A-Z]/.test(p.cmd!) }]}>{p.cmd}</code><span class="crt-go" aria-hidden="true">Install &rarr;</span></a></li>
           ))}
         </ul>
         <figcaption id="crt-cap" class="visually-hidden">Install commands for {panel.map((p) => p.name).join(', ')}; each links to the tool's install section.</figcaption>
@@ -62,13 +63,13 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
       <div class="actions">
         <a class="btn btn-primary" href="https://dev.standardbeagle.com/beagle-term/">Visit the BeagleTerm site</a>
         {f.docsUrl && <a class="btn btn-ghost" href={f.docsUrl}>Read the guide</a>}
-        <a class="btn btn-ghost" href="/tools/beagle-term/">BeagleTerm at a glance</a>
-      </div>
+        </div>
+      <p><a href="/tools/beagle-term/">BeagleTerm at a glance</a>: features, platforms and related tools on one page.</p>
     </div>
     {flagShot && (
       <figure class="flagship-shot">
-        <Image src={flagShot.img!} alt={flagShot.alt} widths={[480, 800, 1200, 1440].filter((w) => w <= flagShot.img!.width)} sizes="(min-width: 64rem) 36rem, calc(100vw - 2.5rem)" loading="lazy" />
-        {flagShot.caption && <figcaption>{flagShot.caption}</figcaption>}
+        <a href={flagFull!.src}><Image src={flagShot.img!} alt={flagShot.alt} widths={[480, 800, 1200, 1600, 1920].filter((w) => w <= flagShot.img!.width)} sizes="(min-width: 74rem) 70rem, calc(100vw - 2.5rem)" loading="lazy" /></a>
+        {flagShot.caption && <figcaption>{flagShot.caption} (<a href={flagFull!.src}>full-size screenshot</a>)</figcaption>}
       </figure>
     )}
     </div>

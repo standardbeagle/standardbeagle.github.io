@@ -115,7 +115,7 @@ const app = {
             <li><a href="#install">Install</a></li>
             {t.quickstart && <li><a href="#first-run">First run</a></li>}
             {laterShots.length > 0 && <li><a href="#screenshots">Screenshots</a></li>}
-            {related.length > 0 && <li><a href="#related">Works with {t.name}</a></li>}
+            {related.length > 0 && <li><a href="#related">Related tools</a></li>}
           </ul>
         </details>
         {leadShot && (
@@ -148,7 +148,10 @@ const app = {
         {t.quickstart && (
           <>
             <h2 id="first-run">First run</h2>
-            <Command label={t.quickstartLabel ?? 'Example'} command={t.quickstart} />
+            {t.quickstartIntro && <p class="callout">{t.quickstartIntro}</p>}
+            {t.quickstartParts
+              ? t.quickstartParts.map((q) => <Command label={q.label} command={q.code} />)
+              : <Command label={t.quickstartLabel ?? 'Example'} command={t.quickstart} />}
             {t.quickstartNote && <p class="muted">{t.quickstartNote}</p>}
           </>
         )}
@@ -187,7 +190,7 @@ const app = {
             <li><a href="#install">Install</a></li>
             {t.quickstart && <li><a href="#first-run">First run</a></li>}
             {laterShots.length > 0 && <li><a href="#screenshots">Screenshots</a></li>}
-            {related.length > 0 && <li><a href="#related">Works with {t.name}</a></li>}
+            {related.length > 0 && <li><a href="#related">Related tools</a></li>}
           </ul>
         </nav>
       </aside>
@@ -195,7 +198,7 @@ const app = {
 
     {related.length > 0 && (
       <section class="wrap section" aria-labelledby="related">
-        <h2 id="related">Works with {t.name}</h2>
+        <h2 id="related">Related tools</h2>
         <ul class="grid">{related.map((r) => <ToolCard tool={r} />)}</ul>
       </section>
     )}

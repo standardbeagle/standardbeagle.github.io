@@ -27,8 +27,9 @@ const article = {
   image: abs(`/og/blog/${post.id}.png`),
   author: { '@id': `${SITE.url}/#org` },
   publisher: { '@id': `${SITE.url}/#org` },
-  about: mentioned.slice(0, 1).map((t) => ({ '@id': `${abs(`/tools/${t!.data.slug}/`)}#software` })),
-  mentions: mentioned.slice(1).map((t) => ({ '@type': 'Thing', name: t!.data.name, url: abs(`/tools/${t!.data.slug}/`) })),
+  // Self-contained nodes: the @id matches the tool page's, and the name and url make sense on their own.
+  about: mentioned.slice(0, 1).map((t) => ({ '@type': 'SoftwareApplication', '@id': `${abs(`/tools/${t!.data.slug}/`)}#software`, name: t!.data.name, url: abs(`/tools/${t!.data.slug}/`) })),
+  mentions: mentioned.slice(1).map((t) => ({ '@type': 'SoftwareApplication', '@id': `${abs(`/tools/${t!.data.slug}/`)}#software`, name: t!.data.name, url: abs(`/tools/${t!.data.slug}/`) })),
 };
 ---
 <Base title={post.data.title.length <= 50 ? `${post.data.title} | Standard Beagle` : post.data.title} description={post.data.description} path={path} ogImage={`/og/blog/${post.id}.png`} ogType="article"

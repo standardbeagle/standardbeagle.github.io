@@ -33,6 +33,8 @@ const tools = defineCollection({
     quickstart: z.string().nullable().optional(),
     quickstartLabel: z.string().optional(),
     quickstartNote: z.string().optional(),
+    quickstartIntro: z.string().optional(),   // shown above the first-run code, for what a reader must know before copying
+    quickstartParts: z.array(z.object({ label: z.string(), code: z.string() })).optional(), // several files: one Copy each
     quickInstall: z.string().optional(),      // hero command when the first install entry alone is not enough
     quickInstallLabel: z.string().optional(),
     requirements: z.string().nullable().optional(),

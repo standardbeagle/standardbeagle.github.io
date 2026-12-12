@@ -50,7 +50,7 @@
   ],
   "install": [
     {
-      "label": "Self-host on Cloudflare Workers",
+      "label": "Clone the repository and create the KV namespace",
       "command": "git clone https://github.com/standardbeagle/feedforge.git && cd feedforge && npm install && npx wrangler kv namespace create FEEDS",
       "verified_by": "Docs site Getting Started steps 1-2 and README Setup steps 1-2; the repo is public. feedforge is not published to npm (package.json is private; `npm view feedforge` returns 404), so cloning is the only install route."
     }
@@ -64,5 +64,7 @@
   "order": 14,
   "featured": false,
   "title": "feedforge: a FeedBurner alternative on Cloudflare Workers",
-  "h1Sub": "FeedBurner alternative on Cloudflare Workers"
+  "h1Sub": "FeedBurner alternative on Cloudflare Workers",
+  "quickstartIntro": "These commands manage the feeds of a deployed Worker; deploying it is covered in the project's setup docs.",
+  "quickstartLabel": "After deployment: add and list feeds"
 }
