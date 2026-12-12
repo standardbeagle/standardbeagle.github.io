@@ -90,9 +90,10 @@ const app = {
         <p class="eyebrow">{cat.label}</p>
         <h1>{t.name}{t.h1Sub && <><span class="visually-hidden">: </span><span class="h1-sub">{t.h1Sub}</span></>}</h1>
         <p class="lead">{t.tagline}</p>
-        {quick && (
+        <p class="facts-strip">{[t.language, t.license ?? 'No license file', version, t.platforms].filter(Boolean).join(' · ')}</p>
+        {(t.quickInstall || quick) && (
           <div class="quick">
-            <Command label={`Install with ${quick.label}`} command={quick.command!} compact />
+            <Command label={t.quickInstallLabel ?? `Quick install: ${quick!.label}`} command={t.quickInstall ?? quick!.command!} compact />
           </div>
         )}
         <div class="actions">
@@ -106,6 +107,17 @@ const app = {
 
     <div class="wrap split section">
       <div class="prose">
+        <details class="toc-mobile">
+          <summary>On this page</summary>
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#install">Install</a></li>
+            {t.quickstart && <li><a href="#first-run">First run</a></li>}
+            {laterShots.length > 0 && <li><a href="#screenshots">Screenshots</a></li>}
+            {related.length > 0 && <li><a href="#related">Works with {t.name}</a></li>}
+          </ul>
+        </details>
         {leadShot && (
           <figure>
             <Image src={leadShot.img} alt={leadShot.alt} widths={[...new Set([480, 800, 1200].filter((w) => w < leadShot.img.width).concat(Math.min(1600, leadShot.img.width)))]} sizes="(min-width: 60rem) 46rem, calc(100vw - 2.5rem)" loading="eager" fetchpriority="high" />
@@ -137,6 +149,7 @@ const app = {
           <>
             <h2 id="first-run">First run</h2>
             <Command label={t.quickstartLabel ?? 'Example'} command={t.quickstart} />
+            {t.quickstartNote && <p class="muted">{t.quickstartNote}</p>}
           </>
         )}
 

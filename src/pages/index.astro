@@ -26,7 +26,7 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
   <header class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Open-source developer tools</p>
+        <p class="eyebrow">Developer tools, source on GitHub</p>
         <h1>Tools for developers who work alongside AI coding agents</h1>
         <p class="lead">
           A terminal that keeps your sessions when the window closes. MCP servers that show your agent the live
@@ -42,7 +42,7 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
         <div class="crt-bar" aria-hidden="true"><span></span><span></span><span></span></div>
         <ul class="crt-lines">
           {panel.map((p) => (
-            <li><a href={`/tools/${p.slug}/#install`}><span class="crt-comment"># {p.name}</span><code>{p.cmd}</code></a></li>
+            <li><a href={`/tools/${p.slug}/#install`}><span class="crt-comment"># {p.name}</span><code class:list={[{ ps: /^[A-Z][a-z]+-[A-Z]/.test(p.cmd!) }]}>{p.cmd}</code></a></li>
           ))}
         </ul>
         <figcaption id="crt-cap" class="visually-hidden">Install commands for {panel.map((p) => p.name).join(', ')}; each links to the tool's install section.</figcaption>
@@ -66,7 +66,7 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
   </section>
 
   <section class="wrap section" aria-labelledby="popular">
-    <h2 id="popular" style="margin-top:0">Popular tools</h2>
+    <h2 id="popular" style="margin-top:0">Featured tools</h2>
     <ul class="grid">{featured.map((t) => <ToolCard tool={t} showInstall />)}</ul>
   </section>
 
@@ -85,7 +85,7 @@ const groups = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], tools: too
   {posts.length > 0 && (
     <section class="wrap section" aria-labelledby="news">
       <h2 id="news" style="margin-top:0">From the changelog</h2>
-      <ul class="grid">
+      <ul class="grid" style={posts.length < 2 ? "max-width:46rem;grid-template-columns:1fr" : undefined}>
         {posts.map((p) => (
           <li class="card">
             <h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>

@@ -100,5 +100,8 @@
   "platforms": "Windows, Linux, macOS",
   "packageVersion": "0.4.989 (NuGet)",
   "quickstartLabel": "SQL Server: appsettings.json and Program.cs",
-  "installNote": "An API needs BifrostQL.Server plus one database package: BifrostQL.SqlServer (shown), BifrostQL.Ngsql for PostgreSQL, BifrostQL.MySql or BifrostQL.Sqlite. The CLI tool is separate and optional."
+  "installNote": "An API needs BifrostQL.Server plus one database package: BifrostQL.SqlServer (shown), BifrostQL.Ngsql for PostgreSQL, BifrostQL.MySql or BifrostQL.Sqlite. The CLI tool is separate and optional.",
+  "quickInstall": "dotnet add package BifrostQL.Server\ndotnet add package BifrostQL.SqlServer",
+  "quickInstallLabel": "Quick install for SQL Server: two packages",
+  "quickstartNote": "For a local trial only: DisableAuth turns authentication off. Point it at a disposable database with a least-privilege login, not sa."
 }

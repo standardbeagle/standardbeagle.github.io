@@ -32,6 +32,9 @@ const tools = defineCollection({
     installNote: z.string().optional(),
     quickstart: z.string().nullable().optional(),
     quickstartLabel: z.string().optional(),
+    quickstartNote: z.string().optional(),
+    quickInstall: z.string().optional(),      // hero command when the first install entry alone is not enough
+    quickInstallLabel: z.string().optional(),
     requirements: z.string().nullable().optional(),
     platforms: z.string().optional(),
     screenshots: z.array(z.object({ file: z.string(), source: z.string(), alt: z.string(), caption: z.string().optional() })).default([]),

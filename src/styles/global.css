@@ -5,6 +5,7 @@
   --surface: #0e1510;
   --surface-2: #131c16;
   --border: #22322a;
+  --control-border: #5c7a68; /* 3:1+ boundary for inputs and buttons (WCAG 1.4.11) */
   --fg: #e7efe9;
   --dim: #a3b4a8;          /* 8.9:1 on --bg */
   --phosphor: #5dff94;     /* 14:1 on --bg */
@@ -19,7 +20,7 @@
 }
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f6faf7; --surface: #ffffff; --surface-2: #edf4ef; --border: #cfdcd3;
+    --bg: #f6faf7; --surface: #ffffff; --surface-2: #edf4ef; --border: #cfdcd3; --control-border: #6b8475;
     --fg: #0d1a12; --dim: #3f5446; --phosphor: #07672f; --phosphor-dim: #07672f; --amber: #8a5a00;
     --glow: none; --on-phosphor: #ffffff;
   }
@@ -124,7 +125,7 @@ figcaption { color: var(--dim); font-size: 0.9rem; margin-top: 0.5rem; }
 .search { display: flex; flex-direction: column; gap: 0.4rem; margin: 0 0 2rem; max-width: 32rem; }
 .search-label { font-family: var(--mono); font-size: 0.9rem; color: var(--dim); }
 .search input::placeholder { color: var(--dim); opacity: 1; }
-.search input { flex: 1; min-height: 44px; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.85rem; }
+.search input { flex: 1; min-height: 44px; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--control-border); border-radius: 8px; padding: 0.5rem 0.85rem; }
 .search input:focus-visible { border-color: var(--phosphor); }
 
 .site-footer { border-top: 1px solid var(--border); margin-top: 4rem; color: var(--dim); font-size: 0.92rem; }
@@ -152,13 +153,13 @@ pre.code { background: var(--surface); border: 1px solid var(--border); border-r
 .features.two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
 @media (min-width: 48rem) { .features.two { grid-template-columns: 1fr 1fr; } }
 .filter-status { margin: -1rem 0 1.5rem; }
-.card-cmd { display: block; margin-top: 0.6rem; font-size: 0.8rem; color: var(--fg); background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 0.35rem 0.55rem; overflow-x: auto; white-space: nowrap; }
-.card-cmd::before { content: "$ "; color: var(--phosphor); }
-.card-cmd { position: relative; z-index: 1; user-select: all; cursor: text; }
-@media (max-width: 59.99rem) {
-  .split > .aside { order: -1; }
-  .toc { display: none; }
-}
+@media (max-width: 59.99rem) { .toc { display: none; } }
+.facts-strip { font-family: var(--mono); font-size: 0.85rem; color: var(--dim); margin: 0.75rem 0 0; }
+.toc-mobile { margin: 0 0 1.5rem; border: 1px solid var(--control-border); border-radius: 8px; padding: 0.5rem 0.9rem; }
+.toc-mobile summary { cursor: pointer; font-family: var(--mono); min-height: 32px; display: flex; align-items: center; }
+.toc-mobile ul { list-style: none; margin: 0.4rem 0 0.2rem; padding: 0; display: grid; gap: 0.1rem; }
+.toc-mobile a { display: inline-block; padding: 0.3rem 0; }
+@media (min-width: 60rem) { .facts-strip, .toc-mobile { display: none; } }
 .card-install { font-family: var(--mono); font-size: 0.8rem !important; color: var(--dim); margin-top: 0.4rem !important; flex: 0 !important; }
 .crumbs a { display: inline-block; padding: 0.25rem 0; }
 
@@ -175,7 +176,11 @@ pre.code { background: var(--surface); border: 1px solid var(--border); border-r
 .crt-lines a { display: grid; gap: 0.1rem; padding: 0.55rem 0.7rem; border-radius: 8px; text-decoration: none; position: relative; z-index: 1; }
 .crt-lines a:hover, .crt-lines a:focus-visible { background: rgb(93 255 148 / 0.07); text-shadow: none; }
 .crt-comment { font-family: var(--mono); font-size: 0.8rem; color: #7fa88d; }
-.crt-lines code { background: transparent; border: 0; padding: 0; font-size: 0.92rem; color: #5dff94; text-shadow: 0 0 8px rgb(93 255 148 / 0.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.crt-lines code { background: transparent; border: 0; padding: 0; font-size: 0.92rem; color: #5dff94; text-shadow: 0 0 8px rgb(93 255 148 / 0.55); white-space: pre-wrap; overflow-wrap: anywhere; display: block; }
+.crt-lines code.ps::before { content: "PS> "; }
 .crt-lines code::before { content: "$ "; color: #3ccf72; }
 @media (prefers-color-scheme: light) { .crt { box-shadow: 0 10px 30px rgb(0 0 0 / 0.18); } }
 .logo { display: block; height: 40px; width: auto; }
+.cmd .copy, .linklist a, .cmd pre { border-color: var(--control-border); }
+.site-footer a { display: inline-block; padding: 0.35rem 0; }
+.cmd pre code.shell { white-space: pre-wrap; overflow-wrap: anywhere; }

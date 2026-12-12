@@ -50,7 +50,7 @@
   ],
   "install": [
     {
-      "label": "npx (no install)",
+      "label": "npx, no global install",
       "command": "npx -y @standardbeagle/agnt",
       "verified_by": "README Quickstart; npm view @standardbeagle/agnt -> version 0.16.0 (matches GitHub release v0.16.0)"
     },
