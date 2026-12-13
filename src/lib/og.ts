@@ -23,7 +23,7 @@ export async function ogPng({ eyebrow, title, subtitle }: { eyebrow: string; tit
     borderTop: '14px solid #00ac91',
   }, [
     h('div', { display: 'flex', alignItems: 'center', gap: '20px' }, [
-      h('img', { width: '406px', height: '100px' }, undefined, { src: lockup, width: 406, height: 100 }),
+      h('img', { width: '406px', height: '77px' }, undefined, { src: lockup, width: 406, height: 77 }),
     ]),
     h('div', { display: 'flex', flexDirection: 'column', gap: '18px' }, [
       h('div', { fontSize: '26px', fontWeight: 700, color: '#f5a524', textTransform: 'uppercase', letterSpacing: '0.08em' }, eyebrow),

@@ -1,7 +1,7 @@
 /* Standard Beagle brand, as standardbeagle.com sets it (Kadence global palette and fonts):
    Montserrat 900/700 for headings, Nunito 400/700 for text, ink on white and mint, forest green,
    the brand orange on buttons, teal as an accent rule. The dev site's own accent is the terminal:
-   install commands sit in dark panels with phosphor text, under the green-glow SB mark.
+   install commands sit in dark panels with phosphor text, under the Standard Beagle color logo.
    Every text pairing clears WCAG AA (ratios beside each token). Fonts are self-hosted (OFL-1.1),
    Latin subset WOFF2, font-display: swap, with metric-matched fallbacks so the swap does not shift. */
 @font-face { font-family: "Nunito"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/nunito-latin-400-normal.woff2) format("woff2"); }
@@ -199,13 +199,10 @@ pre.code { background: #071c17; color: #e9f5ef; border: 1px solid var(--border);
 .card-links a:hover { border-color: var(--phosphor); }
 .card-links svg { flex: none; }
 
-/* Header lockup: the green-glow SB mark (the approved logo) on its tube, set beside the wordmark in
-   the brand's uppercase Montserrat, as standardbeagle.com sets its own. */
+/* Header lockup: the color logo, then what this site is. */
 .brand { align-items: center; gap: 0.7rem; text-decoration: none; color: var(--fg); }
-.brand-tile { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; background: #030604; }
-.brand-tile img { width: 40px; height: auto; }
-.brand-word { font-family: var(--display); font-weight: 700; font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; }
-.brand-word small { display: block; font-family: var(--sans); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: none; color: var(--dim); }
+.brand-lockup { display: block; height: 40px; width: auto; }
+.brand-word { padding-left: 0.7rem; border-left: 1px solid var(--border); font-family: var(--sans); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em; line-height: 1.1; color: var(--dim); }
 .site-footer .foot p, .site-footer { color: #f1faf7; }
 .hero .lead { color: #1f2523; }
 
