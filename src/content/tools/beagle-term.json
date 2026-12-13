@@ -19,7 +19,7 @@
   "keywordNotes": "The guide's own comparison pages frame BeagleTerm against tmux/Zellij (persistence), Windows Terminal/WezTerm (terminals) and Claude Code/Codex CLI (agent hosts), so the keywords follow those comparisons. 'tmux on Windows' is the obvious search for 'sessions that survive closing the window' on Windows. No search-volume data was used.",
   "pitch": [
     "BeagleTerm is a desktop terminal whose sessions live on a server process, not in the window. Close the window and your shells, running commands and agent chats are still there when you open it again. Closing a single tab detaches it; the work keeps running and the tab comes back from the sidebar's list of closed desktops. If you know tmux, the model is the same: the server owns the sessions and the window attaches to them.",
-    "The same model applies to WSL and SSH hosts. `/wsl` and `/workspace user@host` open sessions served by a daemon on that machine, which BeagleTerm uploads on first connect and redeploys when the app changes. Files and folders dropped on a listing or the terminal go to the host, and new listening ports on an SSH workspace can be forwarded from the Ports drawer.",
+    "The same model applies to WSL and SSH hosts. `/wsl` and `/workspace user@host` open sessions served by a daemon on that machine, which BeagleTerm uploads on first connect and redeploys when the app changes. Start a dev server on an SSH host and BeagleTerm spots the new port within seconds and puts it on `localhost` on your machine, so you test remote work in your own browser as if it ran locally.",
     "Each command line is tried as bash first and falls back to PowerShell, so `ls -la | Select-Object -First 5` still renders as a table. Claude Code, GitHub Copilot and ACP agents run as daemon-owned chats that survive a reload and show up in the dock when they need input."
   ],
   "features": [
@@ -29,11 +29,11 @@
     },
     {
       "title": "Remoting to WSL and SSH",
-      "text": "`/wsl` and `/workspace user@host` open sessions served by a daemon on that host. BeagleTerm uploads the daemon the first time and redeploys it when the app changes; remote hosts must be Linux x64."
+      "text": "`/wsl` and `/workspace user@host` open sessions served by a daemon on that host. BeagleTerm uploads the daemon the first time and redeploys it when the app changes; remote hosts must be Linux x64. Drop files and folders on a directory listing or the terminal to send them to the host, or use `/upload` and `/sync up`."
     },
     {
-      "title": "File drops and port forwarding",
-      "text": "Drop files and folders on a directory listing or the terminal, or use `/upload` and `/sync up`. On SSH workspaces the daemon notices new listening TCP ports and offers Forward, Always, Ignore or Never."
+      "title": "Remote dev servers on your localhost",
+      "text": "On an SSH workspace the daemon notices a new listening port within 1.5 seconds. One click forwards it to the same `localhost` port on your machine, and Always forwards it every time it comes back. Opening a remote `localhost` link, from `beaglectl open` or a dev server's `--open`, forwards the port for you. WSL already shares `localhost` with Windows."
     },
     {
       "title": "Live output",
