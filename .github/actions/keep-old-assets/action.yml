@@ -1,0 +1,31 @@
+name: Keep old site assets
+description: >-
+  Adds the hashed script and style files of the last deploys to a built site, so that a page an edge cache
+  still serves from an earlier deploy finds its files. Run it after the build and before upload-pages-artifact.
+inputs:
+  site-dir:
+    description: Folder of the built site, as it will be uploaded.
+    required: true
+  site-url:
+    description: Address the site is served at, e.g. https://dev.standardbeagle.com/agnt/
+    required: true
+  assets-dir:
+    description: Folder inside site-dir whose file names carry a content hash (Docusaurus "assets", Astro "_astro").
+    required: true
+  days:
+    description: How long a file stays after the deploy that stopped using it.
+    default: '14'
+  max-mb:
+    description: Limit for all kept files together. Over it, the files replaced longest ago go first.
+    default: '20'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        SITE_DIR: ${{ inputs.site-dir }}
+        SITE_URL: ${{ inputs.site-url }}
+        ASSETS_DIR: ${{ inputs.assets-dir }}
+        KEEP_DAYS: ${{ inputs.days }}
+        MAX_MB: ${{ inputs.max-mb }}
+      run: node "$GITHUB_ACTION_PATH/keep.mjs"
