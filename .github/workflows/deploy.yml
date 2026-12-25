@@ -30,6 +30,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Test the shared keep-old-assets step
+        run: node --test .github/actions/keep-old-assets/keep.test.mjs
       - run: npm ci
       # Builds and then runs scripts/check-dist.mjs: one h1 per page, unique titles and descriptions,
       # canonicals, alt text, internal links and the host files (CNAME, verification files, sitemaps).
