@@ -14,6 +14,7 @@ one host: `/agnt/`, `/beagle-term/`, `/mcp-tui/`, and so on. Some things are rea
 | --- | --- |
 | `robots.txt` | Crawlers read it only from `/robots.txt`. A copy at `/tman/robots.txt` is ignored. |
 | `sitemap.xml` | The one URL submitted to search engines: a sitemap index of this site's pages, `sitemap-sites.xml` and every project's own sitemaps. |
+| `.well-known/ai-catalog.json` | The catalogue for [Agentic Resource Discovery](https://agenticresourcediscovery.org/spec/) is read from the root. An entry points to the document in the project's own site, such as `/slop-mcp/server-card.json`. |
 | `404.html` | The user site's 404 page is served for unmatched paths across the whole host, including paths under a project that has no 404 of its own. |
 
 **Never emit a path a project site serves.** Tool pages live under `/tools/<slug>/`, never at
