@@ -1,0 +1,25 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Standard Beagle",
+    "documentationUrl": "https://dev.standardbeagle.com/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:dev.standardbeagle.com:slop-mcp:server",
+      "displayName": "slop-mcp",
+      "type": "application/mcp-server-card+json",
+      "url": "https://dev.standardbeagle.com/slop-mcp/server-card.json",
+      "description": "An MCP server that runs on your machine and puts many other MCP servers behind a few tools. An agent searches for a tool when it needs one instead of loading every definition, and scripts can call tools on several servers in one step.",
+      "capabilities": ["search_tools", "get_metadata", "execute_tool", "run_slop", "manage_mcps", "auth_mcp"],
+      "tags": ["mcp", "orchestrator", "tool-search"],
+      "representativeQueries": [
+        "connect many MCP servers without filling the context window",
+        "search the tools of all my MCP servers",
+        "run a script that calls tools on several MCP servers",
+        "add an MCP server while the agent is running",
+        "sign in to an MCP server with OAuth"
+      ]
+    }
+  ]
+}

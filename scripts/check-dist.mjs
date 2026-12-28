@@ -44,7 +44,7 @@ for (const file of pages) {
     if (!fs.existsSync(target)) problems.push(`${rel}: broken link ${href}`);
   }
 }
-for (const f of ['CNAME', 'robots.txt', 'sitemap.xml', 'sitemap-index.xml', 'sitemap-sites.xml', 'googlea98a65695e331336.html',
+for (const f of ['CNAME', 'robots.txt', '.well-known/ai-catalog.json', 'sitemap.xml', 'sitemap-index.xml', 'sitemap-sites.xml', 'googlea98a65695e331336.html',
   '941ab5d89b8b298e70264fa3115b1484.txt', '404.html', 'favicon.ico', 'favicon.svg', 'brand/logo-512.png', 'og/home.png'])
   if (!fs.existsSync(path.join(dist, f))) problems.push(`missing host file: ${f}`);
 if (problems.length) {
